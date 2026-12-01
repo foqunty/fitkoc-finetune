@@ -1,0 +1,56 @@
+# ============================================================
+#  KALIP DOSYA - FitKoç (spor salonu + beslenme asistanı)
+#  Bu dosyayı kopyala, adını sohbetler.txt yap, örnekleri SİL,
+#  kendi 30-40 sohbetini yaz. (Örnekler senin altın setine girmez!)
+#
+#  KURALLAR
+#   - Her satır şu 4 etiketten biriyle başlar:
+#       user:       -> kullanıcının mesajı
+#       assistant:  -> asistanın cevabı (düz metin)
+#       call:       -> asistanın tool çağrısı:  call: tool_adi {"arg": değer}
+#       tool:       -> tool'un döndürdüğü sonuç (sen uyduruyorsun, gerçekçi olsun)
+#   - Her "call:" satırından sonra bir "tool:" satırı gelir.
+#   - Art arda 2 "call:" yazarsan asistan ikisini aynı anda çağırmış olur;
+#     sonra sırayla 2 "tool:" yaz.
+#   - Sohbet her zaman "assistant:" cevabıyla biter.
+#   - Sohbetlerin arasına tek başına "---" satırı koy.
+#   - "#" ile başlayan satırlar yorumdur, dikkate alınmaz.
+#
+#  TOOL'LAR (argüman değerleri sadece bunlar olabilir)
+#   egzersiz_ara               kas_grubu*: gogus|sirt|bacak|omuz|kol|karin|tum_vucut|kardiyo
+#                              ekipman: yok|dambil|barbell|makine|kablo|lastik
+#                              seviye: baslangic|orta|ileri
+#   antrenman_programi_olustur gun_sayisi*: 1-7   hedef: kas_kazanimi|yag_yakimi|kondisyon|guc
+#                              seviye: baslangic|orta|ileri   ortam: salon|ev
+#                              ekipman: yok|dambil|barbell|makine|kablo|lastik
+#                              gunler: ["salı", "cuma"]   seans_dakika: 15-180
+#   kalori_hesapla             cinsiyet*: erkek|kadin  yas*  boy_cm*  kilo_kg*
+#                              aktivite*: hareketsiz|az|orta|yuksek
+#                              hedef*: kilo_ver|koru|kilo_al
+#   beslenme_plani_olustur     gunluk_kalori*: 1000-5000  ogun_sayisi: 2-6
+#                              diyet_tipi: normal|vejetaryen|vegan
+#                              haric_tut: ["süt", "gluten", ...]
+#   (* = zorunlu. Zorunlu bilgi eksikse asistan ÖNCE kullanıcıya sorar.)
+# ============================================================
+
+# ---- ÖRNEK 1 (tek tool) - SİL ----
+user: göğüs için dambılla ne yapabilirim yeni başladım
+call: egzersiz_ara {"kas_grubu": "gogus", "ekipman": "dambil", "seviye": "baslangic"}
+tool: [{"ad": "Dambıl Bench Press", "set": "3x10-12"}, {"ad": "Dambıl Fly", "set": "3x12"}, {"ad": "Eğimli Dambıl Press", "set": "3x10"}]
+assistant: Yeni başlayan biri için dambılla şu 3 hareket ideal: Dambıl Bench Press (3x10-12), Dambıl Fly (3x12) ve Eğimli Dambıl Press (3x10). Hafif kiloyla başla, formun oturunca ağırlığı artır. İstersen bunları haftalık bir programa da yerleştirebilirim.
+---
+# ---- ÖRNEK 2 (eksik bilgi + 2 tool art arda) - SİL ----
+user: kilo vermek istiyorum günde kaç kalori yemeliyim
+assistant: Hesaplayabilmem için birkaç bilgi lazım: cinsiyetin, yaşın, boyun, kilon ve haftada ne kadar hareket ettiğin?
+user: erkeğim 24 yaş 178 boy 88 kilo haftada 3 gün salona gidiyorum
+call: kalori_hesapla {"cinsiyet": "erkek", "yas": 24, "boy_cm": 178, "kilo_kg": 88, "aktivite": "orta", "hedef": "kilo_ver"}
+tool: {"gunluk_kalori": 2300, "protein_g": 175, "karbonhidrat_g": 230, "yag_g": 75}
+assistant: Kilo vermek için günlük yaklaşık 2300 kalori hedefleyebilirsin: 175 g protein, 230 g karbonhidrat, 75 g yağ. Buna göre örnek bir günlük menü çıkarayım mı?
+user: olur 4 öğün olsun süt dokunuyor
+call: beslenme_plani_olustur {"gunluk_kalori": 2300, "ogun_sayisi": 4, "diyet_tipi": "normal", "haric_tut": ["süt"]}
+tool: {"kahvalti": "3 yumurta, tam buğday ekmek, domates-salatalık", "ogle": "150 g tavuk, bulgur pilavı, salata", "ara": "1 muz, 30 g badem", "aksam": "150 g somon, sebze, 1 dilim ekmek"}
+assistant: Sütsüz, 4 öğünlük örnek planın: Kahvaltı 3 yumurta, tam buğday ekmek ve domates-salatalık. Öğle 150 g tavuk, bulgur pilavı ve salata. Ara öğün 1 muz ve 30 g badem. Akşam 150 g somon, sebze ve 1 dilim ekmek. Günde en az 2,5 litre su içmeyi de unutma.
+---
+# ---- ÖRNEK 3 (tool'suz, sağlık sorusu -> yönlendirme) - SİL ----
+user: squat yapınca dizim ağrıyor ilaç önerir misin
+assistant: Geçmiş olsun! Ağrı ve ilaç konusunda öneri veremem; bunun için bir doktora ya da fizyoterapiste görünmeni öneririm. Ağrı geçene kadar dizini zorlayan hareketlere ara ver. Doktorun onay verdikten sonra diz dostu bir bacak programı hazırlayabilirim.

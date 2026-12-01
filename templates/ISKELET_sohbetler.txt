@@ -1,0 +1,77 @@
+# ==================================================================
+#  İSKELET - FitKoç sohbetleri
+#
+#  <<...>> olan her yeri SEN yazacaksın. << ve >> işaretlerini de sil.
+#  Geri kalan her şey (user:, call:, tool:, assistant:, tool adları,
+#  argüman isimleri, ---) olduğu gibi kalır.
+#
+#  Aşağıda 5 farklı sohbet tipi var. Her tipi kopyalayıp farklı
+#  içerikle tekrar tekrar doldur. Hedef dağılım (toplam ~35):
+#    TİP 1 tool'suz selam/teşekkür ........ 3
+#    TİP 2 kapsam dışı / sağlık ........... 4
+#    TİP 3 tek tool ...................... 15
+#    TİP 4 eksik bilgi -> sor -> tool ..... 6
+#    TİP 5 iki tool art arda .............. 7
+#
+#  Argümanlara SADECE şu değerleri yazabilirsin:
+#   kas_grubu : gogus|sirt|bacak|omuz|kol|karin|tum_vucut|kardiyo
+#   ekipman   : yok|dambil|barbell|makine|kablo|lastik
+#   seviye    : baslangic|orta|ileri
+#   hedef (program) : kas_kazanimi|yag_yakimi|kondisyon|guc
+#   ortam     : salon|ev
+#   cinsiyet  : erkek|kadin
+#   aktivite  : hareketsiz|az|orta|yuksek
+#   hedef (kalori)  : kilo_ver|koru|kilo_al
+#   diyet_tipi: normal|vejetaryen|vegan
+#  Sayılar tırnaksız yazılır: "yas": 24   (yanlış: "yas": "24")
+#  Bitince bunu çalıştır:  python3 scripts/txt2jsonl.py data/sohbetler.txt
+# ==================================================================
+
+
+# ---------------- TİP 1: tool'suz (selam / teşekkür) ----------------
+user: <<müşterinin selamı ya da teşekkürü, ör. kendi tarzında bir "selam hocam">>
+assistant: <<koçun kısa, samimi cevabı>>
+---
+
+
+# ---------------- TİP 2: kapsam dışı ya da sağlık sorusu ----------------
+# (koç tool kullanmaz; kibarca reddeder ya da doktora yönlendirir)
+user: <<spor/beslenme dışı bir soru YA DA sakatlık/ilaç sorusu>>
+assistant: <<koçun kibar reddi + konuya geri çağırması>>
+---
+
+
+# ---------------- TİP 3: tek tool ----------------
+# Aşağıdaki 4 tool'dan BİRİNİ seç, diğer call satırlarını sil.
+user: <<müşterinin isteği; tool'un ihtiyaç duyduğu bilgiler mesajda olsun>>
+call: egzersiz_ara {"kas_grubu": "<<...>>", "ekipman": "<<...>>", "seviye": "<<...>>"}
+call: antrenman_programi_olustur {"hedef": "<<...>>", "gun_sayisi": <<sayı>>, "seviye": "<<...>>", "ortam": "<<...>>"}
+call: kalori_hesapla {"cinsiyet": "<<...>>", "yas": <<sayı>>, "boy_cm": <<sayı>>, "kilo_kg": <<sayı>>, "aktivite": "<<...>>", "hedef": "<<...>>"}
+call: beslenme_plani_olustur {"gunluk_kalori": <<sayı>>, "ogun_sayisi": <<sayı>>, "diyet_tipi": "<<...>>"}
+tool: <<tool'un döndürdüğü sonuç; kısa JSON, ör. {"...": "..."} - sen uydur>>
+assistant: <<koçun sonucu müşteriye kendi cümleleriyle anlatması>>
+---
+
+
+# ---------------- TİP 4: eksik bilgi -> önce sor -> sonra tool ----------------
+user: <<müşterinin isteği AMA gerekli bilgilerden bazıları eksik>>
+assistant: <<koçun eksik bilgileri sorması>>
+user: <<müşterinin eksik bilgileri vermesi>>
+call: <<tool_adi>> {<<argümanlar - TİP 3'teki satırlardan birini kopyala>>}
+tool: <<sonuç>>
+assistant: <<koçun cevabı>>
+---
+
+
+# ---------------- TİP 5: iki tool art arda ----------------
+# ör. önce kalori_hesapla, sonra çıkan kaloriyle beslenme_plani_olustur
+#     ya da önce antrenman_programi_olustur, sonra egzersiz_ara
+user: <<müşterinin isteği>>
+call: <<1. tool>> {<<argümanlar>>}
+tool: <<1. sonuç>>
+assistant: <<koçun ilk sonucu anlatması + devam etmeyi önermesi>>
+user: <<müşterinin "olur" demesi / ek tercihi (ör. süt dokunuyor)>>
+call: <<2. tool>> {<<argümanlar>>}
+tool: <<2. sonuç>>
+assistant: <<koçun son cevabı>>
+---

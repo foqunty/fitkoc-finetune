@@ -1,0 +1,91 @@
+{
+  "_aciklama": "antrenman_programi_olustur tool'unun veritabanı. 5 günlük programlar kullanıcının yazdığı programlardır; diğer gün sayıları aynı hareket havuzundan türetildi.",
+  "hedef_notlari": {
+    "kas_kazanimi": "Tekrar aralığının üst sınırına ulaşınca ağırlığı artırın. Günlük protein: kilo başına 1,6-2 g.",
+    "yag_yakimi": "Her antrenmanın sonuna 15-20 dk orta tempolu kardiyo (eğimli yürüyüş, bisiklet) ekleyin. Setler arası dinlenme 60-90 sn.",
+    "kondisyon": "Setler arası dinlenmeyi 45-60 sn tutun, haftada 2 gün 20-30 dk kardiyo ekleyin.",
+    "guc": "Ana hareketlerde (squat, bench press, deadlift) 4-6 tekrar aralığında çalışın, setler arası 2-3 dk dinlenin."
+  },
+  "programlar": {
+    "2": {
+      "tum_seviyeler": {
+        "program": "full_body_2",
+        "gunler": {
+          "pazartesi": "Goblet squat 3x8-10, Bench press 3x6-10, Seated cable row 3x8-12, Makinede shoulder press 2x8-12, Plank 2x30-45 sn",
+          "persembe": "Leg press 3x8-12, Dambılla Romanian deadlift 3x8-10, Incline dumbbell press 3x8-12, Lat pulldown 3x10-12, Dumbbell curl 2x10-15"
+        }
+      }
+    },
+    "3": {
+      "tum_seviyeler": {
+        "program": "full_body_3",
+        "gunler": {
+          "pazartesi": "Goblet squat 3x8-10, Bench press 3x6-10, Seated cable row 3x8-12, Plank 2x30-45 sn",
+          "carsamba": "Dambılla Romanian deadlift 3x8-10, Incline dumbbell press 3x8-12, Lat pulldown 3x10-12, Lateral raise 2x12-20, Calf raise 2x12-15",
+          "cuma": "Leg press 3x8-12, Makinede shoulder press 2x8-12, Göğüs destekli row 3x8-12, Leg curl 2x10-15, Side plank 2x20-40 sn/her taraf"
+        }
+      }
+    },
+    "4": {
+      "tum_seviyeler": {
+        "program": "upper_lower",
+        "gunler": {
+          "pazartesi_ust": "Bench press 3x6-10, Seated cable row 3x8-12, Makinede shoulder press 2x8-12, Lat pulldown 2x10-12, Triceps pushdown 2x10-15",
+          "sali_alt": "Goblet squat 3x8-10, Dambılla Romanian deadlift 3x8-10, Leg extension 2x12-15, Calf raise 3x12-15, Plank 2x30-45 sn",
+          "persembe_ust": "Incline dumbbell press 3x8-12, Göğüs destekli row 3x8-12, Lateral raise 3x12-20, Reverse pec deck 2x12-20, Dumbbell curl 2x10-15",
+          "cuma_alt": "Leg press 3x8-12, Leg curl 3x10-15, Leg extension 2x10-15, Calf raise 2x12-20, Side plank 2x20-40 sn/her taraf"
+        }
+      }
+    },
+    "5": {
+      "baslangic": {
+        "program": "full_body",
+        "gunler": {
+          "pazartesi": "Goblet squat 3x8-10, Bench press 3x6-10, Seated cable row 3x8-12, Plank 2x30-45 sn",
+          "sali": "Leg curl 2x10-15, Makinede shoulder press 2x8-12, Lat pulldown 2x10-12, Calf raise 2x12-15",
+          "persembe": "Dambılla Romanian deadlift 3x8-10, Incline dumbbell press 3x8-12, Göğüs destekli row 3x8-12, Lateral raise 2x12-20",
+          "cuma": "Leg extension 2x12-15, Şınav 2x8-15, Lat pulldown 2x10-15, Side plank 2x20-40 sn/her taraf",
+          "cumartesi": "Leg press 3x8-12, Makinede chest press 2x8-12, Seated cable row 2x8-12, Leg curl 2x10-15, Dumbbell curl 2x10-15"
+        }
+      },
+      "orta_ileri": {
+        "program": "push_pull_legs",
+        "gunler": {
+          "push": "Bench press 3x6-10, Incline dumbbell press 2x8-12, Makinede shoulder press 2x8-12, Lateral raise 3x12-20, Triceps pushdown 2x10-15",
+          "pull": "Lat pulldown 3x8-12, Göğüs destekli row 3x8-12, Reverse pec deck 2x12-20, Dumbbell curl 3x10-15",
+          "legs": "Leg press 3x8-12, Dambılla Romanian deadlift 3x8-10, Leg curl 2x10-15, Leg extension 2x10-15, Calf raise 3x12-20, Plank 2x30-45 sn"
+        },
+        "kalan_gun": 2,
+        "kalan_gun_notu": "Kalan 2 günde eksik bölgeler ya da full body antrenman."
+      }
+    },
+    "6": {
+      "tum_seviyeler": {
+        "program": "push_pull_legs_x2",
+        "gunler": {
+          "pazartesi_push": "Bench press 3x6-10, Incline dumbbell press 2x8-12, Makinede shoulder press 2x8-12, Lateral raise 3x12-20, Triceps pushdown 2x10-15",
+          "sali_pull": "Lat pulldown 3x8-12, Göğüs destekli row 3x8-12, Reverse pec deck 2x12-20, Dumbbell curl 3x10-15",
+          "carsamba_legs": "Leg press 3x8-12, Dambılla Romanian deadlift 3x8-10, Leg curl 2x10-15, Leg extension 2x10-15, Calf raise 3x12-20, Plank 2x30-45 sn",
+          "persembe_push": "Makinede chest press 3x8-12, Şınav 2x8-15, Makinede shoulder press 3x8-12, Lateral raise 2x12-20, Triceps pushdown 2x10-15",
+          "cuma_pull": "Seated cable row 3x8-12, Lat pulldown 2x10-15, Reverse pec deck 2x12-20, Dumbbell curl 2x10-15",
+          "cumartesi_legs": "Goblet squat 3x8-10, Leg curl 3x10-15, Leg extension 2x12-15, Calf raise 2x12-15, Side plank 2x20-40 sn/her taraf"
+        }
+      }
+    },
+    "7": {
+      "tum_seviyeler": {
+        "program": "push_pull_legs_x2_aktif_dinlenme",
+        "gunler": {
+          "pazartesi_push": "Bench press 3x6-10, Incline dumbbell press 2x8-12, Makinede shoulder press 2x8-12, Lateral raise 3x12-20, Triceps pushdown 2x10-15",
+          "sali_pull": "Lat pulldown 3x8-12, Göğüs destekli row 3x8-12, Reverse pec deck 2x12-20, Dumbbell curl 3x10-15",
+          "carsamba_legs": "Leg press 3x8-12, Dambılla Romanian deadlift 3x8-10, Leg curl 2x10-15, Leg extension 2x10-15, Calf raise 3x12-20, Plank 2x30-45 sn",
+          "persembe_push": "Makinede chest press 3x8-12, Şınav 2x8-15, Makinede shoulder press 3x8-12, Lateral raise 2x12-20, Triceps pushdown 2x10-15",
+          "cuma_pull": "Seated cable row 3x8-12, Lat pulldown 2x10-15, Reverse pec deck 2x12-20, Dumbbell curl 2x10-15",
+          "cumartesi_legs": "Goblet squat 3x8-10, Leg curl 3x10-15, Leg extension 2x12-15, Calf raise 2x12-15, Side plank 2x20-40 sn/her taraf",
+          "pazar_aktif_dinlenme": "30-40 dk hafif tempolu yürüyüş, 10-15 dk esneme ve mobilite"
+        },
+        "uyari": "Haftada 7 gün ağır antrenman önerilmez; 7. gün mutlaka hafif (aktif dinlenme) olmalı."
+      }
+    }
+  }
+}
