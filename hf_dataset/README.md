@@ -18,7 +18,7 @@ configs:
 - config_name: default
   data_files:
   - split: test
-    path: data/test.jsonl
+    path: test.jsonl
 ---
 
 # FitKoç — Turkish Fitness & Nutrition Tool-Calling Conversations

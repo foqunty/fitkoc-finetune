@@ -98,6 +98,6 @@ The validator checks: valid JSON, tool exists, arguments match the schema (requi
 
 ## Links
 
-- Hugging Face dataset: _coming soon_
+- Hugging Face dataset (gated, auto-approved): [foqunty/fitkoc-tool-calling-tr](https://huggingface.co/datasets/foqunty/fitkoc-tool-calling-tr)
 - Fine-tuned models: _coming soon_
 - Demo: _coming soon_
