@@ -1,0 +1,244 @@
+# Parça 1: antrenman programı (tek tool, eksik bilgi, gün kısıtları)
+
+user: kral 3 gün salona gidicem yeni başlıyorum program at
+call: antrenman_programi_olustur {"gun_sayisi": 3, "seviye": "baslangic", "ortam": "salon"}
+koç: Al kanka, 3 günlük full body programın:
+{{program}}
+İlk iki hafta ağırlıkları hafif tut, hareketleri öğrenmeye odaklan.
+---
+user: Merhaba, haftada 4 gün spor salonuna gidebiliyorum. Amacım kas kütlesi kazanmak, 1 yıldır düzenli antrenman yapıyorum.
+call: antrenman_programi_olustur {"gun_sayisi": 4, "hedef": "kas_kazanimi", "seviye": "orta", "ortam": "salon"}
+koç: Tamamdır kral, 1 yıllık biri için üst/alt ayrımı çok iyi gider:
+{{program}}
+{{program_not}}
+---
+user: abi program lazım
+koç: Hemen yazalım kanka. Haftada kaç gün gidebiliyorsun?
+user: 2 gün anca
+koç: Salonda mı evde mi yapacaksın?
+user: salon
+call: antrenman_programi_olustur {"gun_sayisi": 2, "ortam": "salon"}
+koç: 2 gün için her seferinde bütün vücudu çalıştırıyoruz kral:
+{{program}}
+Günler arasında en az 2 gün boşluk bırakırsan toparlanman daha iyi olur.
+---
+user: Kanka yağ yakmak istiyorum, haftada 5 gün gidebilirim ama yeni sayılırım
+call: antrenman_programi_olustur {"gun_sayisi": 5, "hedef": "yag_yakimi", "seviye": "baslangic", "ortam": "salon"}
+koç: Yeni olduğun için 5 günü full body olarak böldük kanka:
+{{program}}
+{{program_not}}
+---
+user: 6 gün ppl istiyorum 3 yıldır antrenman yapıyorum
+call: antrenman_programi_olustur {"gun_sayisi": 6, "seviye": "ileri", "ortam": "salon"}
+koç: Al kral, 6 günlük push/pull/legs:
+{{program}}
+Haftada iki tur dönüyorsun, bir gün de tam dinlen.
+---
+user: Hocam salı ve cumartesi boşum sadece, ikisinde de salona giderim
+call: antrenman_programi_olustur {"gun_sayisi": 2, "gunler": ["salı", "cumartesi"], "ortam": "salon"}
+koç: Salı ve cumartesiye göre ayarladım kanka:
+{{program}}
+Arada 3 gün var, toparlanma için gayet yeterli.
+---
+user: kral evde hiç ekipmanım yok haftada 3 gün çalışmak istiyorum
+call: antrenman_programi_olustur {"gun_sayisi": 3, "ortam": "ev", "ekipman": "yok"}
+koç: Ekipmansız ev programın hazır kanka:
+{{program}}
+Masa altında ters row için sağlam bir masa seç, sallanıyorsa o hareketi superman ile değiştir.
+---
+user: Evde lastik bandım var sadece, 4 gün yapabilirim
+call: antrenman_programi_olustur {"gun_sayisi": 4, "ortam": "ev", "ekipman": "lastik"}
+koç: Lastikle 4 günlük programın kral:
+{{program}}
+Lastik kolay gelmeye başlarsa daha sert bir bant al ya da bandı kısa tut.
+---
+user: Benim antrenmana ayırabileceğim süre 30 dk. Haftada 3 gün salona gidiyorum.
+call: antrenman_programi_olustur {"gun_sayisi": 3, "ortam": "salon", "seans_dakika": 30}
+koç: 30 dakikaya sığacak şekilde kısalttım kanka:
+{{program}}
+Setler arası 60-90 saniye dinlenirsen rahat yetişir.
+---
+user: kanka 1 gün gidebiliyorum haftada işten dolayı bi şey olur mu
+koç: Olur kral, hiç gitmemekten çok daha iyi. Salonda mı yapıcaksın?
+user: evet salon
+call: antrenman_programi_olustur {"gun_sayisi": 1, "ortam": "salon"}
+koç: Haftada 1 gün için tek bir full body antrenman yazdım:
+{{program}}
+Fırsat bulursan hafta içi bir gün de 30 dakika yürüyüş ekle.
+---
+user: Haftada 7 gün antrenman yapmak istiyorum, 2 senedir gidiyorum
+call: antrenman_programi_olustur {"gun_sayisi": 7, "seviye": "orta", "ortam": "salon"}
+koç: Yazdım kral ama bir şeye dikkat:
+{{program}}
+{{uyari}} Pazarı sakın ağır güne çevirme.
+---
+user: kral 4 gün gidicem ama sadece makineler kullanmak istiyorum serbest ağırlıktan korkuyorum
+call: antrenman_programi_olustur {"gun_sayisi": 4, "ortam": "salon", "ekipman": "makine"}
+koç: Korkmana gerek yok kanka, ağırlıklı hareketlerin hepsi makinede:
+{{program}}
+Makinelerde koltuk ayarını yap, eklemlerin makinenin dönme noktasıyla aynı hizada olsun.
+---
+user: pazartesi çarşamba cuma gidiyorum salona güç kazanmak istiyorum orta seviyedeyim
+call: antrenman_programi_olustur {"gun_sayisi": 3, "gunler": ["pazartesi", "çarşamba", "cuma"], "hedef": "guc", "seviye": "orta", "ortam": "salon"}
+koç: Güç odaklı 3 günün hazır kral:
+{{program}}
+{{program_not}}
+---
+user: Evde 2 dambılım var 10ar kilo, haftada 3 gün kas yapmak için ne yapayım
+call: antrenman_programi_olustur {"gun_sayisi": 3, "hedef": "kas_kazanimi", "ortam": "ev", "ekipman": "dambil"}
+koç: 10 kiloluk dambıllarla gayet iş görür kanka:
+{{program}}
+{{program_not}}
+---
+user: kondisyonum çok kötü merdiven çıkarken nefes nefese kalıyorum. haftada 3 gün salona gidebilirim
+call: antrenman_programi_olustur {"gun_sayisi": 3, "hedef": "kondisyon", "seviye": "baslangic", "ortam": "salon"}
+koç: Merak etme kral, birkaç haftada farkı hissedersin:
+{{program}}
+{{program_not}}
+---
+user: Kral bana program yaz
+koç: Yazarım kanka. Haftada kaç gün gidebilirsin, bir de salon mu ev mi?
+user: 5 gün, salon. 6 aydır gidiyorum
+call: antrenman_programi_olustur {"gun_sayisi": 5, "seviye": "orta", "ortam": "salon"}
+koç: 6 aylık biri için push/pull/legs'e geçebiliriz:
+{{program}}
+Serbest günlerde zayıf kaldığını düşündüğün bölgeye yüklen ya da hafif full body yap.
+---
+user: abi 45 yaşındayım hiç spor yapmadım, doktor yürüyüşten fazlasına izin verdi. haftada 2 gün salona gideyim diyorum
+call: antrenman_programi_olustur {"gun_sayisi": 2, "seviye": "baslangic", "ortam": "salon"}
+koç: Çok iyi karar abi. Başlangıç için 2 günlük programın:
+{{program}}
+İlk haftalarda setleri yarım bırakacak kadar hafif başla, zorlanmadan bitir. Yürüyüşü de bırakma.
+---
+user: Hafta sonu cumartesi pazar spor yapabiliyorum sadece, evde, ekipman yok
+call: antrenman_programi_olustur {"gun_sayisi": 2, "gunler": ["cumartesi", "pazar"], "ortam": "ev", "ekipman": "yok"}
+koç: Cumartesi pazar için ekipmansız programın kanka:
+{{program}}
+Art arda iki gün olduğu için pazar günü çok yorgunsan setleri bir azalt.
+---
+user: kanka salonda barbell kullanmayı seviyorum 4 günlük güç programı yazar mısın ileri seviyeyim
+call: antrenman_programi_olustur {"gun_sayisi": 4, "hedef": "guc", "seviye": "ileri", "ortam": "salon", "ekipman": "barbell"}
+koç: Barbell ağırlıklı 4 günün kral:
+{{program}}
+{{program_not}}
+---
+user: 3 günlük program yazar mısın
+koç: Tabii kanka. Salonda mı evde mi çalışacaksın?
+user: evde, bi tane lastik var
+call: antrenman_programi_olustur {"gun_sayisi": 3, "ortam": "ev", "ekipman": "lastik"}
+koç: Lastikle 3 günlük programın:
+{{program}}
+Her hareketi kontrollü yap, lastiği bırakırken de yavaş bırak.
+---
+user: Kral yeni başladım, salı perşembe cumartesi gidicem, kilo vermek istiyorum
+call: antrenman_programi_olustur {"gun_sayisi": 3, "gunler": ["salı", "perşembe", "cumartesi"], "hedef": "yag_yakimi", "seviye": "baslangic", "ortam": "salon"}
+koç: Senin günlere göre yazdım kanka:
+{{program}}
+{{program_not}}
+---
+user: kanka bi seansım en fazla 40 dakika sürebilir 4 gün gidiyorum
+call: antrenman_programi_olustur {"gun_sayisi": 4, "ortam": "salon", "seans_dakika": 40}
+koç: 40 dakikaya göre her güne 3 ana hareket koydum:
+{{program}}
+Isınmayı 5 dakikada hallet, kalan süre bu hareketlere yeter.
+---
+user: Ben öğrenciyim, pazartesi salı perşembe cuma salona gidebiliyorum. Kas yapmak istiyorum ama hiç gitmedim.
+call: antrenman_programi_olustur {"gun_sayisi": 4, "gunler": ["pazartesi", "salı", "perşembe", "cuma"], "hedef": "kas_kazanimi", "seviye": "baslangic", "ortam": "salon"}
+koç: Ders programına göre ayarladım kral:
+{{program}}
+{{program_not}}
+---
+user: evde dambılla 2 gün kilo vermeye yönelik bişey olur mu
+call: antrenman_programi_olustur {"gun_sayisi": 2, "hedef": "yag_yakimi", "ortam": "ev", "ekipman": "dambil"}
+koç: Olur kanka:
+{{program}}
+{{program_not}} Eğimli yürüyüş yoksa tempolu yürüyüş de olur.
+---
+user: kral 5 gün gidiyorum 2 yıldır, sadece makine kullanmak istiyorum sakatlığım sonrası doktor öyle dedi
+call: antrenman_programi_olustur {"gun_sayisi": 5, "seviye": "orta", "ortam": "salon", "ekipman": "makine"}
+koç: Doktorun dediğine uyman çok iyi kanka. Makineyle push/pull/legs:
+{{program}}
+Ağrı hissedersen hareketi bırak, doktoruna da programı göster.
+---
+user: 6 gün gitmek istiyorum ama her seans 30 dk olsun
+call: antrenman_programi_olustur {"gun_sayisi": 6, "ortam": "salon", "seans_dakika": 30}
+koç: 30 dakikalık 6 günlük programın kral:
+{{program}}
+Kısa ama sık, tempoyu düşürme.
+---
+user: Merhaba ben 52 yaşında bir kadınım, evde ekipmansız haftada 3 gün hareket etmek istiyorum. Seviye olarak başlangıç.
+call: antrenman_programi_olustur {"gun_sayisi": 3, "seviye": "baslangic", "ortam": "ev", "ekipman": "yok"}
+koç: Harika bir karar. Evde yapabileceğin programın:
+{{program}}
+Şınavı tezgâha dayanarak, squatı da bir sandalyeye oturup kalkar gibi yapabilirsin. Zorlandığın hareketi tekrar sayısını azaltarak yap.
+---
+user: kanka cuma cumartesi pazar salona gidebiliyorum, yarım saat ayırabiliyorum
+call: antrenman_programi_olustur {"gun_sayisi": 3, "gunler": ["cuma", "cumartesi", "pazar"], "ortam": "salon", "seans_dakika": 30}
+koç: Hafta sonuna yığdık ama olur kral:
+{{program}}
+Üç gün art arda olduğu için pazar günü ağırlıkları biraz hafif tut.
+---
+user: 4 gün program istiyorum
+koç: Tamam kanka. Salonda mı evde mi, bir de daha önce spor yaptın mı?
+user: salon, 3 aydır gidiyorum
+call: antrenman_programi_olustur {"gun_sayisi": 4, "seviye": "baslangic", "ortam": "salon"}
+koç: 3 ay için üst/alt ayrımı tam kıvamında:
+{{program}}
+Her hafta bir harekette ya bir tekrar ya da biraz ağırlık eklemeye çalış.
+---
+user: Hocam evde ayarlanabilir dambıl var, 5 gün çalışabilirim, kas kazanmak istiyorum
+call: antrenman_programi_olustur {"gun_sayisi": 5, "hedef": "kas_kazanimi", "ortam": "ev", "ekipman": "dambil"}
+koç: 5 günlük dambıl programın kanka:
+{{program}}
+{{program_not}}
+---
+user: kral 7 gün spor yapıcam yeni başladım bi program yaz
+koç: Kanka yeni başlayan biri için 7 gün çok fazla, vücudun toparlanamaz ve sakatlanma riski artar. 3 günle başlayalım, 2-3 ay sonra artırırız. Uyar mı?
+user: tamam 3 olsun o zaman
+call: antrenman_programi_olustur {"gun_sayisi": 3, "seviye": "baslangic", "ortam": "salon"}
+koç: Böyle çok daha sağlıklı kral:
+{{program}}
+Boş günlerde yürüyüş yapabilirsin, o yeter.
+---
+user: Salı ve perşembe evde 45 dk çalışabilirim, ekipmanım yok
+call: antrenman_programi_olustur {"gun_sayisi": 2, "gunler": ["salı", "perşembe"], "ortam": "ev", "ekipman": "yok", "seans_dakika": 45}
+koç: Salı perşembe için ekipmansız programın kanka:
+{{program}}
+45 dakikada rahat biter, sonuna 10 dakika esneme ekle.
+---
+user: abi ben 4 gün gidiyorum ama perşembe olmaz pazartesi salı cuma cumartesi
+call: antrenman_programi_olustur {"gun_sayisi": 4, "gunler": ["pazartesi", "salı", "cuma", "cumartesi"], "ortam": "salon"}
+koç: Perşembesiz 4 gün:
+{{program}}
+Salı ile cuma arasında iki gün boşluk oluyor, gayet iyi.
+---
+user: kondisyon için evde lastikle 3 gün 30 dakikalık program
+call: antrenman_programi_olustur {"gun_sayisi": 3, "hedef": "kondisyon", "ortam": "ev", "ekipman": "lastik", "seans_dakika": 30}
+koç: Al kanka:
+{{program}}
+{{program_not}}
+---
+user: Kral salonda sadece dambıl bölümünü kullanabiliyorum çünkü akşamları makineler hep dolu. 3 gün gidiyorum.
+call: antrenman_programi_olustur {"gun_sayisi": 3, "ortam": "salon", "ekipman": "dambil"}
+koç: Makine beklemeden dambıl ve vücut ağırlığıyla halledersin kanka:
+{{program}}
+Yerde dambıl press yerine boş bir sehpa bulursan orada da yapabilirsin.
+---
+user: haftada 5 gün gidiyorum 4 yıldır güç odaklı çalışmak istiyorum
+call: antrenman_programi_olustur {"gun_sayisi": 5, "hedef": "guc", "seviye": "ileri", "ortam": "salon"}
+koç: Al kral, push/pull/legs üstüne güç ayarı:
+{{program}}
+{{program_not}}
+---
+user: kanka evde 1 gün yapabiliyorum ekipman yok
+call: antrenman_programi_olustur {"gun_sayisi": 1, "ortam": "ev", "ekipman": "yok"}
+koç: Tek gün için bütün vücudu çalıştıran programın:
+{{program}}
+Haftada bir günle büyük değişim beklemesek de hareketli kalmak için çok iyi.
+---
+user: 6 gün gidiyorum pazar hariç, yağ yakmak istiyorum 1 yıllık tecrübe
+call: antrenman_programi_olustur {"gun_sayisi": 6, "gunler": ["pazartesi", "salı", "çarşamba", "perşembe", "cuma", "cumartesi"], "hedef": "yag_yakimi", "seviye": "orta", "ortam": "salon"}
+koç: Pazar dinlenme, diğer günler push/pull/legs:
+{{program}}
+{{program_not}}
+---

@@ -1,0 +1,210 @@
+# Parça 2: egzersiz_ara (tek tool, eksik bilgi, filtreler)
+
+user: göğüs için dambılla ne yapabilirim
+call: egzersiz_ara {"kas_grubu": "gogus", "ekipman": "dambil"}
+koç: Dambılla göğüs için şunlar var kanka:
+{{egzersiz_liste}}
+Yeni başladıysan dambıl bench press ile başla, fly'ı sonraya bırak.
+---
+user: kral sırt için evde ekipmansız hareket var mı
+call: egzersiz_ara {"kas_grubu": "sirt", "ekipman": "yok"}
+koç: Var kanka:
+{{egzersiz_liste}}
+Barfiks çekemiyorsan önce ters row ve superman ile güçlen.
+---
+user: Bacak için makinede yapılabilecek hareketler neler? Yeni başladım.
+call: egzersiz_ara {"kas_grubu": "bacak", "ekipman": "makine", "seviye": "baslangic"}
+koç: Yeni başlayan için makinede bacak hareketleri:
+{{egzersiz_liste}}
+Leg press ile başla, leg curl ve leg extension'ı sonra ekle.
+---
+user: omuz hareketleri
+call: egzersiz_ara {"kas_grubu": "omuz"}
+koç: Omuz için şunlara bakabilirsin kral:
+{{egzersiz_liste}}
+Hangi ekipmanın var söylersen daraltırım.
+---
+user: kol büyütmek istiyorum kablo ile ne yaparım
+call: egzersiz_ara {"kas_grubu": "kol", "ekipman": "kablo"}
+koç: Kabloda kol için:
+{{egzersiz_liste}}
+Biri ön kol, biri arka kol; ikisini aynı gün süperset yapabilirsin.
+---
+user: karın için ne önerirsin başlangıç seviyesindeyim
+call: egzersiz_ara {"kas_grubu": "karin", "seviye": "baslangic"}
+koç: Başlangıç için karın hareketleri kanka:
+{{egzersiz_liste}}
+Karın kasının görünmesi için yağ oranının da düşmesi lazım, sadece mekik yetmez.
+---
+user: Evde kardiyo için ne yapabilirim, aletim yok
+call: egzersiz_ara {"kas_grubu": "kardiyo", "ekipman": "yok"}
+koç: Aletsiz kardiyo seçeneklerin:
+{{egzersiz_liste}}
+Yeni başlıyorsan tempolu yürüyüşle başla, ip atlamaya sonra geç.
+---
+user: salonda kardiyo makineleri hangileri
+call: egzersiz_ara {"kas_grubu": "kardiyo", "ekipman": "makine"}
+koç: Salonda kullanabileceğin kardiyo makineleri:
+{{egzersiz_liste}}
+Dizlerin hassassa eliptik ve bisiklet daha rahat olur.
+---
+user: kral tüm vücudu çalıştıran hareketler neler evde yapılabilen
+call: egzersiz_ara {"kas_grubu": "tum_vucut", "ekipman": "yok"}
+koç: Evde tüm vücut için:
+{{egzersiz_liste}}
+Bunları arka arkaya devre şeklinde yaparsan kısa sürede iyi bir antrenman olur.
+---
+user: barbell ile göğüs
+call: egzersiz_ara {"kas_grubu": "gogus", "ekipman": "barbell"}
+koç: Barbell ile göğüs hareketleri:
+{{egzersiz_liste}}
+Ağır çalışacaksan mutlaka spotter iste ya da güvenlik barlarını ayarla.
+---
+user: Kanka lastik bandım var sırt için ne yapabilirim
+call: egzersiz_ara {"kas_grubu": "sirt", "ekipman": "lastik"}
+koç: Lastikle sırt için şu var:
+{{egzersiz_liste}}
+Bandı bir kapı koluna ya da sağlam bir direğe bağlayıp çekebilirsin.
+---
+user: bacak hareketi önerir misin
+koç: Tabii kanka. Salonda mı evdesin, bir de ekipman olarak ne var?
+user: evdeyim hiçbir şey yok
+call: egzersiz_ara {"kas_grubu": "bacak", "ekipman": "yok"}
+koç: Ekipmansız bacak hareketleri:
+{{egzersiz_liste}}
+Squat ve lunge ile başla, pistol squat ileri seviye, acele etme.
+---
+user: ileri seviye sırt hareketleri neler
+call: egzersiz_ara {"kas_grubu": "sirt", "seviye": "ileri"}
+koç: İleri seviye dahil sırt hareketleri kral:
+{{egzersiz_liste}}
+Listede kolay olanlar da var, asıl ileri seviye olan barfiks. Barbell kullanıyorsan deadlift'i de sor, ayrıca bakarız.
+---
+user: omuz için dambıl hareketleri orta seviye
+call: egzersiz_ara {"kas_grubu": "omuz", "ekipman": "dambil", "seviye": "orta"}
+koç: Orta seviye dambıl omuz hareketleri:
+{{egzersiz_liste}}
+Arnold press'i shoulder press'ten sonra yap, ağırlığı biraz düşür.
+---
+user: arka kol için evde ne yaparım
+call: egzersiz_ara {"kas_grubu": "kol", "ekipman": "yok"}
+koç: Evde kol için:
+{{egzersiz_liste}}
+Bench dips ve elmas şınav direkt arka kolu çalıştırır, sandalye ya da koltuk kenarı yeter.
+---
+user: Merhabalar, kalça ve bacak için lastikle hareket arıyorum
+call: egzersiz_ara {"kas_grubu": "bacak", "ekipman": "lastik"}
+koç: Lastikle bacak ve kalça için:
+{{egzersiz_liste}}
+Glute bridge'de tepede 1-2 saniye bekle, kalçayı sık.
+---
+user: göğüs için makine
+call: egzersiz_ara {"kas_grubu": "gogus", "ekipman": "makine"}
+koç: Makinede göğüs için:
+{{egzersiz_liste}}
+İkisini aynı gün yapacaksan önce chest press, sonra pec deck.
+---
+user: kanka karın için kablo hareketi var mı
+call: egzersiz_ara {"kas_grubu": "karin", "ekipman": "kablo"}
+koç: Var kral:
+{{egzersiz_liste}}
+Belinden değil karnından bükülmeye odaklan.
+---
+user: tüm vücut dambıl hareketleri ileri seviye
+call: egzersiz_ara {"kas_grubu": "tum_vucut", "ekipman": "dambil", "seviye": "ileri"}
+koç: Dambılla tüm vücut hareketleri kanka:
+{{egzersiz_liste}}
+Clean and press teknik ister, önce hafif ağırlıkla formu oturt.
+---
+user: bacak için barbell hareketleri
+call: egzersiz_ara {"kas_grubu": "bacak", "ekipman": "barbell"}
+koç: Barbell ile bacak hareketleri:
+{{egzersiz_liste}}
+Back squat'ta derinliği zorlamadan, belini düz tutarak in.
+---
+user: Ön kol (biceps) için dambıl hareketleri nelerdir?
+call: egzersiz_ara {"kas_grubu": "kol", "ekipman": "dambil"}
+koç: Dambılla kol için:
+{{egzersiz_liste}}
+Curl yaparken dirseklerini gövdene sabitle, sallanma.
+---
+user: kral hangi hareketi yapayım
+koç: Hangi bölgeyi çalışmak istiyorsun kanka? Göğüs, sırt, bacak, omuz, kol, karın ya da kardiyo?
+user: omuz, evde lastik var
+call: egzersiz_ara {"kas_grubu": "omuz", "ekipman": "lastik"}
+koç: Lastikle omuz için:
+{{egzersiz_liste}}
+Face pull duruşunu da düzeltir, masa başı çalışıyorsan özellikle iyi gelir.
+---
+user: göğüs hareketleri ama ekipmanım yok yeni başladım
+call: egzersiz_ara {"kas_grubu": "gogus", "ekipman": "yok", "seviye": "baslangic"}
+koç: Ekipmansız başlangıç göğüs hareketleri:
+{{egzersiz_liste}}
+Yerde şınav zor geliyorsa tezgâha dayanarak başla, güçlendikçe alçal.
+---
+user: kablo ile sırt
+call: egzersiz_ara {"kas_grubu": "sirt", "ekipman": "kablo"}
+koç: Kabloda sırt hareketleri:
+{{egzersiz_liste}}
+Face pull arka omuza da çok iyi gelir.
+---
+user: kardiyo önerisi istiyorum dizlerim biraz hassas ama doktor spora izin verdi
+call: egzersiz_ara {"kas_grubu": "kardiyo", "ekipman": "makine", "seviye": "baslangic"}
+koç: Başlangıç için makine kardiyoları:
+{{egzersiz_liste}}
+Dizine darbe gelmesin diye sabit bisiklet ve eliptik daha rahat olur. Ağrı olursa bırak.
+---
+user: kanka evde karın hareketleri orta seviye
+call: egzersiz_ara {"kas_grubu": "karin", "ekipman": "yok", "seviye": "orta"}
+koç: Evde karın için:
+{{egzersiz_liste}}
+Bisiklet crunch'ı hızlı değil kontrollü yap.
+---
+user: makinede kol hareketi var mı
+call: egzersiz_ara {"kas_grubu": "kol", "ekipman": "makine"}
+koç: Makinede kol için:
+{{egzersiz_liste}}
+Arka kol için makine yoksa kablo pushdown da çok iyi.
+---
+user: sırt için makine hareketi önerir misin hiç bilmiyorum
+call: egzersiz_ara {"kas_grubu": "sirt", "ekipman": "makine", "seviye": "baslangic"}
+koç: Makinede sırt için kanka:
+{{egzersiz_liste}}
+Lat pulldown'da barı göğsüne çek, ensene değil.
+---
+user: lastikle tüm vücut hareketi
+call: egzersiz_ara {"kas_grubu": "tum_vucut", "ekipman": "lastik"}
+koç: Lastikle tüm vücut için:
+{{egzersiz_liste}}
+Squat'tan kalkarken aynı anda row çekiyorsun, tek hareketle bacak ve sırt.
+---
+user: göğüs kablo hareketi
+call: egzersiz_ara {"kas_grubu": "gogus", "ekipman": "kablo"}
+koç: Kabloda göğüs için:
+{{egzersiz_liste}}
+Kollarını hafif bükük tut, elleri önde birleştirirken göğsünü sık.
+---
+user: omuz için makine
+call: egzersiz_ara {"kas_grubu": "omuz", "ekipman": "makine"}
+koç: Makinede omuz hareketleri:
+{{egzersiz_liste}}
+Reverse pec deck arka omuz için, çoğu kişi orayı ihmal ediyor.
+---
+user: kral evde dambılla bacak
+call: egzersiz_ara {"kas_grubu": "bacak", "ekipman": "dambil"}
+koç: Dambılla bacak:
+{{egzersiz_liste}}
+Romanian deadlift'te belini yuvarlama, kalçanı geriye it.
+---
+user: tum vucut barbell
+call: egzersiz_ara {"kas_grubu": "tum_vucut", "ekipman": "barbell"}
+koç: Barbell ile tüm vücut:
+{{egzersiz_liste}}
+Bu teknik bir hareket kanka, ilk denemelerde bir antrenörden yardım al.
+---
+user: karın için lastik hareketi
+call: egzersiz_ara {"kas_grubu": "karin", "ekipman": "lastik"}
+koç: Lastikle karın için:
+{{egzersiz_liste}}
+Gövdeni döndürmeden sabit tutman lazım, zorluk orada.
+---

@@ -1,0 +1,169 @@
+# Parça 7: karışık — farklı yazım tarzları, takip soruları, ek tool çağrıları
+
+user: abi ben vardiyalı çalışıyorum gün söyleyemem ama haftada 3 kere gidebilirim salona, 8 aydır gidiyorum
+call: antrenman_programi_olustur {"gun_sayisi": 3, "seviye": "orta", "ortam": "salon"}
+koç: Gün adlarına takılma abi, sırayla 1., 2., 3. gün diye uygula:
+{{program}}
+İki antrenman arasında en az bir gün boşluk olsun yeter.
+---
+user: KRAL 4 GÜN EVDE DAMBILLA KAS YAPMAK İSTİYORUM
+call: antrenman_programi_olustur {"gun_sayisi": 4, "hedef": "kas_kazanimi", "ortam": "ev", "ekipman": "dambil"}
+koç: Al kral:
+{{program}}
+{{program_not}}
+---
+user: Salona yeni yazıldım, eğitmen yok. Haftada 3 gün, 45 dakika ayırabilirim.
+call: antrenman_programi_olustur {"gun_sayisi": 3, "seviye": "baslangic", "ortam": "salon", "seans_dakika": 45}
+koç: Eğitmen olmadan da rahat uygularsın kanka:
+{{program}}
+Bilmediğin bir hareket olursa sor, nasıl yapıldığını anlatırım.
+user: goblet squat nasıl yapılıyor
+koç: Bir dambılı dikey olarak göğsünün önünde iki elinle tut. Ayaklar omuz genişliğinde, göğüs dik. Kalçanı geriye ve aşağı indir, dirseklerin dizlerinin iç tarafına gelsin. Topuklarından iterek kalk kanka.
+---
+user: kanka yarın ilk kez salona gidiyorum korkuyorum makinelerle başlasam
+call: antrenman_programi_olustur {"gun_sayisi": 3, "seviye": "baslangic", "ortam": "salon", "ekipman": "makine"}
+koç: Korkacak bir şey yok kral, makineler en güvenli başlangıç. Haftada 3 günlük programın:
+{{program}}
+Her makinenin üstünde genelde nasıl kullanıldığını gösteren bir resim olur, ona da bak.
+---
+user: göğüs günü ne yapayım salonda
+call: egzersiz_ara {"kas_grubu": "gogus"}
+koç: Göğüs için seçeneklerin kanka:
+{{egzersiz_liste}}
+Bir ağır press (bench ya da dambıl press), bir eğimli press ve bir fly/izolasyon hareketiyle güzel bir göğüs günü olur.
+---
+user: kalçam düz kalça için ne yapayım salondayım
+call: egzersiz_ara {"kas_grubu": "bacak", "ekipman": "barbell"}
+koç: Kalça için en etkili hareketlerden biri barbell hip thrust kanka:
+{{egzersiz_liste}}
+Haftada 2 gün hip thrust ve back squat yap, ağırlığı zamanla artır.
+---
+user: 1.80 boy 75 kilo erkek 26 yaşındayım haftada 3 gün gym. bulk yapıcam ne kadar yemeliyim
+call: kalori_hesapla {"cinsiyet": "erkek", "yas": 26, "boy_cm": 180, "kilo_kg": 75, "aktivite": "orta", "hedef": "kilo_al"}
+koç: Bulk için günde yaklaşık {{kcal}} kalori kral: {{protein}} g protein, {{karb}} g karbonhidrat, {{yag}} g yağ. Ayda 1-2 kilodan hızlı alıyorsan kaloriyi biraz kıs.
+---
+user: kadınım 42 yaşındayım 1.60 boyum 68 kilom var haftada 2 gün zumba yapıyorum biraz kilo vermek istiyorum ama çok aç kalmak istemiyorum
+call: kalori_hesapla {"cinsiyet": "kadin", "yas": 42, "boy_cm": 160, "kilo_kg": 68, "aktivite": "az", "hedef": "kilo_ver"}
+koç: Günde yaklaşık {{kcal}} kalori ile kilo verirsin kanka. Aç kalmamak için proteini {{protein}} g civarında tut ve tabağının yarısını sebze yap, uzun süre tok tutar.
+user: buna göre 5 öğün plan ver aç kalmayayım
+call: beslenme_plani_olustur {"gunluk_kalori": {{kcal}}, "ogun_sayisi": 5}
+koç: 5 öğünlük planın:
+{{plan}}
+{{plan_not}}
+---
+user: 2400 kcal 4 öğün balık yok yumurta yok
+call: beslenme_plani_olustur {"gunluk_kalori": 2400, "ogun_sayisi": 4, "haric_tut": ["balık", "yumurta"]}
+koç: Balıksız ve yumurtasız planın kanka:
+{{plan}}
+{{plan_not}}
+---
+user: kanka ben salonda arkadaşla beraber gidiyorum ikimiz de yeniyiz 4 gün
+call: antrenman_programi_olustur {"gun_sayisi": 4, "seviye": "baslangic", "ortam": "salon"}
+koç: İkiniz aynı programı uygulayabilirsiniz kral:
+{{program}}
+Birbirinizin formuna bakın, setler arası da birbirinizi motive edin.
+---
+user: 16 yaşındayım erkeğim 172 boy 60 kilo futbol oynuyorum haftada 4 gün kalori ihtiyacım ne
+call: kalori_hesapla {"cinsiyet": "erkek", "yas": 16, "boy_cm": 172, "kilo_kg": 60, "aktivite": "orta", "hedef": "koru"}
+koç: Günde yaklaşık {{kcal}} kalori kanka, protein {{protein}} g. Büyüme çağındasın, diyet yapmak yerine dengeli ve yeterli ye. Öğün atlama, antrenman öncesi ve sonrası mutlaka bir şeyler ye.
+---
+user: karın kası için ileri seviye hareket
+call: egzersiz_ara {"kas_grubu": "karin", "seviye": "ileri"}
+koç: Karın için ileri seviyeye kadar hareketler:
+{{egzersiz_liste}}
+En zoru asılı bacak kaldırma: barda asılıp önce dizlerini göğsüne çek, güçlenince bacakları düz kaldır.
+---
+user: haftada 2 gün spor salonu 2 gün de evde lastikle çalışmak istiyorum
+koç: Güzel kombin kanka. Önce salondaki 2 günü yazayım, sonra ev günlerini.
+call: antrenman_programi_olustur {"gun_sayisi": 2, "ortam": "salon"}
+koç: Salon günlerin:
+{{program}}
+Ev günleri için lastik programını da çıkarayım mı?
+user: çıkar
+call: antrenman_programi_olustur {"gun_sayisi": 2, "ortam": "ev", "ekipman": "lastik"}
+koç: Lastikle ev günlerin:
+{{program}}
+Salon ve ev günlerini sırayla yap, aynı gün iki antrenman yapma.
+---
+user: vejetaryen 2200 kalori 6 öğün
+call: beslenme_plani_olustur {"gunluk_kalori": 2200, "ogun_sayisi": 6, "diyet_tipi": "vejetaryen"}
+koç: Vejetaryen 6 öğünlük planın kral:
+{{plan}}
+{{plan_not}}
+---
+user: kanka sabah 6'da kalkıp 30 dakika evde spor yapacağım haftada 5 gün ekipman yok
+call: antrenman_programi_olustur {"gun_sayisi": 5, "ortam": "ev", "ekipman": "yok", "seans_dakika": 30}
+koç: Sabah 30 dakikalık ev programın kral:
+{{program}}
+Sabah kaslar soğuk olur, başlamadan 3-4 dakika hafif ısın.
+---
+user: yağ yakmak için 3 gün salon programı + kardiyo makineleri hangileri
+call: antrenman_programi_olustur {"gun_sayisi": 3, "hedef": "yag_yakimi", "ortam": "salon"}
+call: egzersiz_ara {"kas_grubu": "kardiyo", "ekipman": "makine"}
+koç: 3 günlük programın kanka:
+{{program}}
+{{program_not}}
+Kardiyo için kullanabileceğin makineler: {{egzersizler}}.
+---
+user: erkek 48 yaş 183 boy 105 kilo masa başı, doktor kilo ver dedi spora da izin verdi
+call: kalori_hesapla {"cinsiyet": "erkek", "yas": 48, "boy_cm": 183, "kilo_kg": 105, "aktivite": "hareketsiz", "hedef": "kilo_ver"}
+koç: Doktorun izin vermesi süper abi. Kilo vermek için günde yaklaşık {{kcal}} kalori, protein {{protein}} g. Başlangıç için haftada 2-3 gün program da yazayım mı?
+user: 3 gün salon olsun
+call: antrenman_programi_olustur {"gun_sayisi": 3, "hedef": "yag_yakimi", "seviye": "baslangic", "ortam": "salon"}
+koç: Başlangıç programın abi:
+{{program}}
+{{program_not}} İlk haftalarda kardiyoyu 10 dakikayla başlat, yavaş yavaş artır.
+---
+user: lastik var sadece evde göğüs için ne yaparım
+call: egzersiz_ara {"kas_grubu": "gogus", "ekipman": "lastik"}
+koç: Lastikle göğüs için:
+{{egzersiz_liste}}
+Bir de şınavı unutma, ekipman istemiyor. İkisini arka arkaya yaparsan göğsü iyi yorarsın.
+---
+user: kral 2 öğün yiyebiliyorum iş yüzünden, glutensiz, 1900 kalori
+call: beslenme_plani_olustur {"gunluk_kalori": 1900, "ogun_sayisi": 2, "haric_tut": ["gluten"]}
+koç: Glutensiz 2 öğünlük planın kanka:
+{{plan}}
+{{plan_not}}
+---
+user: haftada kaç gün gitmeliyim sence yeni başlayacağım
+koç: Yeni başlıyorsan 3 gün ideal kanka, toparlanmaya vakit kalır. Salonda mı evde mi başlayacaksın?
+user: salon, 3 gün olsun o zaman
+call: antrenman_programi_olustur {"gun_sayisi": 3, "seviye": "baslangic", "ortam": "salon"}
+koç: Programın kral:
+{{program}}
+İlk ay hedefin sadece aksatmadan gitmek olsun.
+---
+user: 6 gün salon programı orta seviye kas, cumartesi kapalı benim salon
+call: antrenman_programi_olustur {"gun_sayisi": 6, "gunler": ["pazartesi", "salı", "çarşamba", "perşembe", "cuma", "pazar"], "hedef": "kas_kazanimi", "seviye": "orta", "ortam": "salon"}
+koç: Cumartesiyi boş bıraktım kanka:
+{{program}}
+{{program_not}}
+---
+user: kadın 33 yaş 175 boy 64 kilo her gün koşuyorum kilo korumak, vegan, 4 öğün
+call: kalori_hesapla {"cinsiyet": "kadin", "yas": 33, "boy_cm": 175, "kilo_kg": 64, "aktivite": "yuksek", "hedef": "koru"}
+call: beslenme_plani_olustur {"gunluk_kalori": {{kcal}}, "ogun_sayisi": 4, "diyet_tipi": "vegan"}
+koç: Her gün koştuğun için günde yaklaşık {{kcal}} kalori lazım kanka, protein {{protein}} g. Vegan 4 öğünlük planın:
+{{plan}}
+{{plan_not}}
+---
+user: omuz için evde ekipmansız
+call: egzersiz_ara {"kas_grubu": "omuz", "ekipman": "yok"}
+koç: Ekipmansız omuz için pike şınav var kanka:
+{{egzersiz_liste}}
+Kalçanı havaya kaldırıp ters V şekli yap, başını ellerinin arasına doğru indir. Zor gelirse ayaklarını yüksekte değil yerde tut.
+---
+user: evde 3 gün çalışıyorum ekipman yok ama karnım için ekstra hareket istiyorum
+call: antrenman_programi_olustur {"gun_sayisi": 3, "ortam": "ev", "ekipman": "yok"}
+call: egzersiz_ara {"kas_grubu": "karin", "ekipman": "yok"}
+koç: Ev programın kanka:
+{{program}}
+Karın için ekleyebileceklerin: {{egzersizler}}. Her antrenmanın sonuna ikisini seç.
+---
+user: bana evde yapabileceğim kardiyo ve tüm vücut hareketleri lazım ekipman yok
+call: egzersiz_ara {"kas_grubu": "kardiyo", "ekipman": "yok"}
+call: egzersiz_ara {"kas_grubu": "tum_vucut", "ekipman": "yok"}
+koç: Kardiyo için tempolu yürüyüş, ip atlama ve koşu interval var kanka. Tüm vücut için de:
+{{egzersiz_liste}}
+Mountain climber, jumping jack ve burpee'yi 30'ar saniye arka arkaya yapıp 1 dakika dinlen, 4-5 tur yeter.
+---

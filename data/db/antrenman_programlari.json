@@ -1,10 +1,10 @@
 {
   "_aciklama": "antrenman_programi_olustur tool'unun veritabanı. 5 günlük programlar kullanıcının yazdığı programlardır; diğer gün sayıları aynı hareket havuzundan türetildi.",
   "hedef_notlari": {
-    "kas_kazanimi": "Tekrar aralığının üst sınırına ulaşınca ağırlığı artırın. Günlük protein: kilo başına 1,6-2 g.",
-    "yag_yakimi": "Her antrenmanın sonuna 15-20 dk orta tempolu kardiyo (eğimli yürüyüş, bisiklet) ekleyin. Setler arası dinlenme 60-90 sn.",
-    "kondisyon": "Setler arası dinlenmeyi 45-60 sn tutun, haftada 2 gün 20-30 dk kardiyo ekleyin.",
-    "guc": "Ana hareketlerde (squat, bench press, deadlift) 4-6 tekrar aralığında çalışın, setler arası 2-3 dk dinlenin."
+    "kas_kazanimi": "Tekrar aralığının üst sınırına ulaşınca ağırlığı artır. Günlük protein: kilo başına 1,6-2 g.",
+    "yag_yakimi": "Her antrenmanın sonuna 15-20 dk orta tempolu kardiyo (eğimli yürüyüş, bisiklet) ekle. Setler arası dinlenme 60-90 sn.",
+    "kondisyon": "Setler arası dinlenmeyi 45-60 sn tut, haftada 2 gün 20-30 dk kardiyo ekle.",
+    "guc": "Ana hareketlerde (squat, bench press, deadlift) 4-6 tekrar aralığında çalış, setler arası 2-3 dk dinlen."
   },
   "programlar": {
     "2": {
@@ -86,6 +86,46 @@
         },
         "uyari": "Haftada 7 gün ağır antrenman önerilmez; 7. gün mutlaka hafif (aktif dinlenme) olmalı."
       }
+    }
+  },
+  "ev_programlari": {
+    "_aciklama": "Evde (ya da salonda sadece o ekipmanla) çalışanlar için. Günler A, B, C sırasıyla döner.",
+    "yok": [
+      "Vücut ağırlığıyla squat 3x12-15, Şınav (zorlanırsan tezgâha dayanarak) 3x8-15, Masa altında ters row 3x8-12, Plank 3x30-45 sn",
+      "Lunge 3x10/bacak, Pike şınav 3x6-10, Superman 3x12-15, Glute bridge 3x15, Side plank 2x20-40 sn/taraf",
+      "Bulgarian split squat 3x8-10/bacak, Şınav 3x8-15, Masa altında ters row 3x8-12, Dead bug 3x10/taraf, Mountain climber 3x30 sn"
+    ],
+    "dambil": [
+      "Goblet squat 3x8-10, Yerde dambıl press 3x8-12, Tek kol dambıl row 3x10-12/kol, Plank 3x30-45 sn",
+      "Dambılla Romanian deadlift 3x8-10, Dambıl shoulder press 3x8-12, Tek kol dambıl row 3x10-12/kol, Dumbbell curl 2x10-15",
+      "Dambılla lunge 3x10/bacak, Şınav 3x8-15, Lateral raise 3x12-20, Overhead triceps extension 2x10-12, Dead bug 3x10/taraf"
+    ],
+    "lastik": [
+      "Vücut ağırlığıyla squat 3x12-15, Lastikle göğüs press 3x12-15, Lastikle row 3x12-15, Plank 3x30-45 sn",
+      "Lastikle glute bridge 3x12-15, Lastikle shoulder press 3x12, Lastikle face pull 3x15, Lastikle curl 3x15",
+      "Lunge 3x10/bacak, Şınav 3x8-15, Lastikle row 3x12-15, Pallof press 3x10/taraf"
+    ]
+  },
+  "ikameler": {
+    "_aciklama": "Salonda ekipman kısıtı varsa programdaki hareketler bunlarla değiştirilir.",
+    "makine": {
+      "Goblet squat": "Smith makinesinde squat",
+      "Bench press": "Makinede chest press",
+      "Incline dumbbell press": "Incline chest press makinesi",
+      "Dambılla Romanian deadlift": "Hip thrust makinesi",
+      "Lateral raise": "Makinede lateral raise",
+      "Dumbbell curl": "Makinede biceps curl",
+      "Seated cable row": "Makinede seated row",
+      "Triceps pushdown": "Makinede triceps extension",
+      "Şınav": "Makinede chest press",
+      "Göğüs destekli row": "Makinede seated row"
+    },
+    "barbell": {
+      "Goblet squat": "Back squat",
+      "Dambılla Romanian deadlift": "Romanian deadlift (barbell)",
+      "Incline dumbbell press": "Incline bench press",
+      "Makinede shoulder press": "Overhead press",
+      "Dumbbell curl": "Barbell curl"
     }
   }
 }

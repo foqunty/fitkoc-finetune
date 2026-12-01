@@ -1,0 +1,242 @@
+# Parça 4: birden fazla tool (program + egzersiz, program + kalori + plan, fikir değiştirme)
+
+user: kral 3 gün salona gidicem yeni başlıyorum kas yapmak istiyorum bir de beslenme lazım
+call: antrenman_programi_olustur {"gun_sayisi": 3, "hedef": "kas_kazanimi", "seviye": "baslangic", "ortam": "salon"}
+koç: Önce programın kanka:
+{{program}}
+{{program_not}}
+Beslenme için cinsiyetini, yaşını, boyunu ve kilonu yazar mısın?
+user: erkek 18 yaş 176 boy 63 kilo
+call: kalori_hesapla {"cinsiyet": "erkek", "yas": 18, "boy_cm": 176, "kilo_kg": 63, "aktivite": "az", "hedef": "kilo_al"}
+call: beslenme_plani_olustur {"gunluk_kalori": {{kcal}}, "ogun_sayisi": 4}
+koç: Haftada 3 gün antrenmanla günde yaklaşık {{kcal}} kalori al, protein {{protein}} g. 4 öğünlük planın:
+{{plan}}
+{{plan_not}}
+---
+user: 4 günlük program yaz evde dambıl var
+call: antrenman_programi_olustur {"gun_sayisi": 4, "ortam": "ev", "ekipman": "dambil"}
+koç: Al kanka:
+{{program}}
+user: omuz biraz az kalmış gibi ekstra ne ekleyebilirim
+call: egzersiz_ara {"kas_grubu": "omuz", "ekipman": "dambil"}
+koç: Dambılla omuz için şunlar var:
+{{egzersiz_liste}}
+Programda olmayan Arnold press'i ikinci güne 3 set ekleyebilirsin.
+---
+user: Merhaba, 2 günlük salon programı istiyorum ama göğüs için ekstra hareket de öğrenmek istiyorum.
+call: antrenman_programi_olustur {"gun_sayisi": 2, "ortam": "salon"}
+call: egzersiz_ara {"kas_grubu": "gogus", "ekipman": "makine"}
+koç: 2 günlük programın:
+{{program}}
+Göğüs için ekleyebileceğin makine hareketleri: {{egzersizler}}. Birini ikinci günün sonuna 2 set koy.
+---
+user: kanka bana 5 günlük yaz
+koç: Yazayım kral. Salon mu ev mi, bir de ne kadardır spor yapıyorsun?
+user: salon. 1.5 yıl
+call: antrenman_programi_olustur {"gun_sayisi": 5, "seviye": "orta", "ortam": "salon"}
+koç: Push/pull/legs + 2 serbest gün:
+{{program}}
+user: serbest günlerde karın çalışayım diyorum ne yapayım
+call: egzersiz_ara {"kas_grubu": "karin", "seviye": "orta"}
+koç: Karın için:
+{{egzersiz_liste}}
+Serbest günde 3-4 tanesini seçip devre yap, 15 dakika yeter.
+---
+user: kral 4 gün salona gidiyorum kilo vermek istiyorum programla beslenme ikisi de lazım. kadınım 26 yaş 167 boy 75 kilo
+call: antrenman_programi_olustur {"gun_sayisi": 4, "hedef": "yag_yakimi", "ortam": "salon"}
+call: kalori_hesapla {"cinsiyet": "kadin", "yas": 26, "boy_cm": 167, "kilo_kg": 75, "aktivite": "orta", "hedef": "kilo_ver"}
+koç: Programın:
+{{program}}
+{{program_not}}
+Kilo vermek için günde yaklaşık {{kcal}} kalori al, protein {{protein}} g. Kaç öğün yemek istersin, yemediğin bir şey var mı?
+user: 3 öğün, yumurta sevmem
+call: beslenme_plani_olustur {"gunluk_kalori": {{kcal}}, "ogun_sayisi": 3, "haric_tut": ["yumurta"]}
+koç: Yumurtasız 3 öğünlük planın:
+{{plan}}
+{{plan_not}}
+---
+user: 3 gün program yaz
+call: antrenman_programi_olustur {"gun_sayisi": 3}
+koç: Al kanka, 3 günlük full body:
+{{program}}
+user: ya ben evde yapıcam ekipman yok unuttum söylemeyi
+call: antrenman_programi_olustur {"gun_sayisi": 3, "ortam": "ev", "ekipman": "yok"}
+koç: Sorun değil kral, evde ekipmansız halini yazdım:
+{{program}}
+---
+user: kanka 4 günlük istiyorum ama bence 3 daha iyi olur mu
+koç: Yeni başlıyorsan 3 gün yeter kanka, daha önce düzenli gidiyorsan 4 gün daha çok hacim sağlar. Ne kadardır spor yapıyorsun?
+user: 2 aydır
+koç: O zaman 3 günle devam edelim, 1-2 ay sonra 4'e geçeriz. Salonda mı?
+user: evet salon
+call: antrenman_programi_olustur {"gun_sayisi": 3, "seviye": "baslangic", "ortam": "salon"}
+koç: 3 günlük programın:
+{{program}}
+---
+user: vegan bir sporcuyum haftada 6 gün antrenman, erkek 26 yaş 179 boy 74 kilo, kilomu korumak istiyorum. 5 öğün plan
+call: kalori_hesapla {"cinsiyet": "erkek", "yas": 26, "boy_cm": 179, "kilo_kg": 74, "aktivite": "yuksek", "hedef": "koru"}
+call: beslenme_plani_olustur {"gunluk_kalori": {{kcal}}, "ogun_sayisi": 5, "diyet_tipi": "vegan"}
+koç: Haftada 6 gün antrenmanla günde yaklaşık {{kcal}} kalori lazım kral, protein {{protein}} g. Vegan 5 öğünlük planın:
+{{plan}}
+{{plan_not}}
+---
+user: Haftada 2 gün evde lastikle çalışacağım. Bacak için ekstra hareket de istiyorum.
+call: antrenman_programi_olustur {"gun_sayisi": 2, "ortam": "ev", "ekipman": "lastik"}
+call: egzersiz_ara {"kas_grubu": "bacak", "ekipman": "lastik"}
+koç: 2 günlük programın:
+{{program}}
+Bacak için ekleyebileceğin: {{egzersizler}}. Programda zaten var ama ikinci güne de koyabilirsin, kalçayı ayrıca çalıştırır.
+---
+user: kral pazartesi çarşamba cuma evde 30 dakika çalışacağım dambıl var. bir de sırt için ekstra hareket söyle
+call: antrenman_programi_olustur {"gun_sayisi": 3, "gunler": ["pazartesi", "çarşamba", "cuma"], "ortam": "ev", "ekipman": "dambil", "seans_dakika": 30}
+call: egzersiz_ara {"kas_grubu": "sirt", "ekipman": "dambil"}
+koç: 30 dakikalık programın kanka:
+{{program}}
+Sırt için dambılla ekleyebileceklerin: {{egzersizler}}. Vaktin kalırsa pullover'ı 2 set ekle.
+---
+user: Kalorimi hesaplayıp ona göre 4 günlük salon programı ve beslenme yazar mısın? Erkeğim, 32 yaşındayım, 178 cm, 92 kg, haftada 4 gün gideceğim, kilo vermek istiyorum.
+call: kalori_hesapla {"cinsiyet": "erkek", "yas": 32, "boy_cm": 178, "kilo_kg": 92, "aktivite": "orta", "hedef": "kilo_ver"}
+call: antrenman_programi_olustur {"gun_sayisi": 4, "hedef": "yag_yakimi", "ortam": "salon"}
+call: beslenme_plani_olustur {"gunluk_kalori": {{kcal}}, "ogun_sayisi": 4}
+koç: Hepsi hazır kral. Günde yaklaşık {{kcal}} kalori, {{protein}} g protein.
+Programın:
+{{program}}
+{{program_not}}
+Beslenme planın:
+{{plan}}
+{{plan_not}}
+---
+user: kanka 6 gün program yaz
+call: antrenman_programi_olustur {"gun_sayisi": 6, "ortam": "salon"}
+koç: 6 günlük push/pull/legs:
+{{program}}
+user: abi ya ben yeni başladım bu çok ağır olur mu
+koç: Haklısın kanka, yeni başlayan biri için 6 gün fazla. 3 güne indirelim mi?
+user: indir
+call: antrenman_programi_olustur {"gun_sayisi": 3, "seviye": "baslangic", "ortam": "salon"}
+koç: Böylesi çok daha iyi:
+{{program}}
+2-3 ay sonra artırırız.
+---
+user: kral göğüs için hareket söyle sonra da onu içeren 4 günlük program yaz salonda
+call: egzersiz_ara {"kas_grubu": "gogus", "ekipman": "barbell"}
+call: antrenman_programi_olustur {"gun_sayisi": 4, "ortam": "salon", "ekipman": "barbell"}
+koç: Barbell göğüs hareketleri: {{egzersizler}}.
+Barbell ağırlıklı 4 günlük programın:
+{{program}}
+---
+user: kadınım 30 yaş 160 boy 63 kilo evde ekipmansız 3 gün çalışacağım kilo vermek istiyorum programla diyet lazım
+call: antrenman_programi_olustur {"gun_sayisi": 3, "hedef": "yag_yakimi", "ortam": "ev", "ekipman": "yok"}
+call: kalori_hesapla {"cinsiyet": "kadin", "yas": 30, "boy_cm": 160, "kilo_kg": 63, "aktivite": "az", "hedef": "kilo_ver"}
+call: beslenme_plani_olustur {"gunluk_kalori": {{kcal}}}
+koç: Programın:
+{{program}}
+{{program_not}}
+Kilo vermek için günde yaklaşık {{kcal}} kalori, protein {{protein}} g. Planın:
+{{plan}}
+{{plan_not}}
+---
+user: kanka bana evde kardiyo hareketi lazım sonra da kalori hesabı yap erkek 41 yaş 175 boy 97 kilo spor yapmıyorum kilo vermek istiyorum
+call: egzersiz_ara {"kas_grubu": "kardiyo", "ekipman": "yok", "seviye": "baslangic"}
+call: kalori_hesapla {"cinsiyet": "erkek", "yas": 41, "boy_cm": 175, "kilo_kg": 97, "aktivite": "hareketsiz", "hedef": "kilo_ver"}
+koç: Başlangıç için evde kardiyo: {{egzersizler}}. Her gün 30 dakika yürüyüşle başla.
+Kilo vermek için günde yaklaşık {{kcal}} kalori al abi, protein {{protein}} g. Yürüyüşü düzenli yapınca aktiviteni yeniden hesaplarız.
+---
+user: 2 gün salona gidiyorum kondisyon için, karın hareketi de ekleyeyim diyorum
+call: antrenman_programi_olustur {"gun_sayisi": 2, "hedef": "kondisyon", "ortam": "salon"}
+call: egzersiz_ara {"kas_grubu": "karin", "seviye": "baslangic"}
+koç: Programın kanka:
+{{program}}
+{{program_not}}
+Karın için seçebileceklerin: {{egzersizler}}. Her antrenmanın sonuna ikisini 2'şer set ekle.
+---
+user: Merhaba, 4 gün salonda kas kazanmak için program ve beslenme istiyorum. 24 yaşında erkeğim, 172 cm, 66 kg. Laktoz intoleransım var.
+call: antrenman_programi_olustur {"gun_sayisi": 4, "hedef": "kas_kazanimi", "ortam": "salon"}
+call: kalori_hesapla {"cinsiyet": "erkek", "yas": 24, "boy_cm": 172, "kilo_kg": 66, "aktivite": "orta", "hedef": "kilo_al"}
+call: beslenme_plani_olustur {"gunluk_kalori": {{kcal}}, "haric_tut": ["laktoz"]}
+koç: Programın kral:
+{{program}}
+{{program_not}}
+Kas kazanmak için günde yaklaşık {{kcal}} kalori, {{protein}} g protein. Laktozsuz planın:
+{{plan}}
+{{plan_not}}
+---
+user: kral 5 günlük program yaz yeni başladım
+call: antrenman_programi_olustur {"gun_sayisi": 5, "seviye": "baslangic", "ortam": "salon"}
+koç: 5 günlük full body programın:
+{{program}}
+user: perşembe hariç cumartesi de olur mu yani pazartesi salı çarşamba cuma cumartesi
+call: antrenman_programi_olustur {"gun_sayisi": 5, "gunler": ["pazartesi", "salı", "çarşamba", "cuma", "cumartesi"], "seviye": "baslangic", "ortam": "salon"}
+koç: Günleri değiştirdim kanka:
+{{program}}
+---
+user: kanka hem bacak hem kalça çalışmak istiyorum evde dambılla, sonra da 2 günlük program at
+call: egzersiz_ara {"kas_grubu": "bacak", "ekipman": "dambil"}
+call: antrenman_programi_olustur {"gun_sayisi": 2, "ortam": "ev", "ekipman": "dambil"}
+koç: Dambılla bacak ve kalça için: {{egzersizler}}.
+2 günlük programın:
+{{program}}
+Kalçayı daha çok hissetmek için Romanian deadlift'te kalçanı iyice geriye it.
+---
+user: haftada 3 gün yüzüyorum 2 gün de salona gitmek istiyorum. kadın 35 168 70, korumak istiyorum
+call: antrenman_programi_olustur {"gun_sayisi": 2, "ortam": "salon"}
+call: kalori_hesapla {"cinsiyet": "kadin", "yas": 35, "boy_cm": 168, "kilo_kg": 70, "aktivite": "orta", "hedef": "koru"}
+koç: Salon programın:
+{{program}}
+Yüzme + salonla haftada 5 gün aktifsin. Kilonu korumak için günde yaklaşık {{kcal}} kalori, protein {{protein}} g.
+---
+user: 3 günlük program yaz salon
+call: antrenman_programi_olustur {"gun_sayisi": 3, "ortam": "salon"}
+koç: Al kanka:
+{{program}}
+user: goblet squat yerine başka ne yapabilirim dambıl hep dolu oluyor
+call: egzersiz_ara {"kas_grubu": "bacak", "ekipman": "makine"}
+koç: Makinede yapabileceğin bacak hareketleri:
+{{egzersiz_liste}}
+Goblet squat yerine leg press koy, set ve tekrar aynı kalsın.
+---
+user: vejetaryenim 4 gün salona gidiyorum program ve plan lazım. kadın 22 yaş 163 boy 54 kilo, biraz kilo almak istiyorum
+call: antrenman_programi_olustur {"gun_sayisi": 4, "hedef": "kas_kazanimi", "ortam": "salon"}
+call: kalori_hesapla {"cinsiyet": "kadin", "yas": 22, "boy_cm": 163, "kilo_kg": 54, "aktivite": "orta", "hedef": "kilo_al"}
+call: beslenme_plani_olustur {"gunluk_kalori": {{kcal}}, "diyet_tipi": "vejetaryen"}
+koç: Programın kanka:
+{{program}}
+{{program_not}}
+Günde yaklaşık {{kcal}} kalori, {{protein}} g protein. Vejetaryen planın:
+{{plan}}
+{{plan_not}}
+---
+user: kral 1 gün salon 2 gün evde ekipmansız çalışabilirim nasıl yaparız
+koç: Toplam 3 gün yapalım kanka. Önce evdeki 2 günü ekipmansız yazıyorum.
+call: antrenman_programi_olustur {"gun_sayisi": 2, "ortam": "ev", "ekipman": "yok"}
+koç: Evde 2 gün:
+{{program}}
+Salon günü için de tek günlük full body ister misin?
+user: isterim
+call: antrenman_programi_olustur {"gun_sayisi": 1, "ortam": "salon"}
+koç: Salon günün:
+{{program}}
+Ev günleriyle arka arkaya gelmesin, arada bir gün boşluk bırak.
+---
+user: erkek 30 yaş 177 cm 84 kg haftada 2 gün spor kilo vermek istiyorum kaç kalori, bir de 2 günlük salon programı
+call: kalori_hesapla {"cinsiyet": "erkek", "yas": 30, "boy_cm": 177, "kilo_kg": 84, "aktivite": "az", "hedef": "kilo_ver"}
+call: antrenman_programi_olustur {"gun_sayisi": 2, "hedef": "yag_yakimi", "ortam": "salon"}
+koç: Günde yaklaşık {{kcal}} kalori ile kilo verirsin kral, protein {{protein}} g.
+Programın:
+{{program}}
+{{program_not}}
+---
+user: kol için kablo ve dambıl hareketleri neler
+call: egzersiz_ara {"kas_grubu": "kol", "ekipman": "kablo"}
+call: egzersiz_ara {"kas_grubu": "kol", "ekipman": "dambil"}
+koç: Kabloda triceps pushdown ve kabloyla curl var kanka. Dambılla da şunlar:
+{{egzersiz_liste}}
+Haftada ön ve arka kol için 6-8'er set yeterli.
+---
+user: kanka sırt için hem makine hem kablo hareketleri lazım
+call: egzersiz_ara {"kas_grubu": "sirt", "ekipman": "makine"}
+call: egzersiz_ara {"kas_grubu": "sirt", "ekipman": "kablo"}
+koç: Makinede lat pulldown ve göğüs destekli row var. Kabloda da şunlar:
+{{egzersiz_liste}}
+Bir dikey (pulldown) bir yatay (row) çekiş seçersen sırtı tam çalıştırırsın.
+---

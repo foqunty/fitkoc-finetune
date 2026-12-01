@@ -1,0 +1,278 @@
+# Parça 3: kalori_hesapla, beslenme_plani_olustur ve ikisi art arda
+
+user: erkeğim 25 yaş 180 boy 80 kilo haftada 4 gün spor yapıyorum, kilomu korumak istiyorum günde kaç kalori almalıyım
+call: kalori_hesapla {"cinsiyet": "erkek", "yas": 25, "boy_cm": 180, "kilo_kg": 80, "aktivite": "orta", "hedef": "koru"}
+koç: Kilonu korumak için günde yaklaşık {{kcal}} kalori kanka. Makro olarak {{protein}} g protein, {{karb}} g karbonhidrat ve {{yag}} g yağ hedefle.
+---
+user: kilo vermek istiyorum kaç kalori yemeliyim
+koç: Hesaplayalım kral. Cinsiyetin, yaşın, boyun, kilon ve haftada ne kadar hareket ettiğini yazar mısın?
+user: kadın 31 yaş 162 cm 70 kg masa başı çalışıyorum spor yok
+call: kalori_hesapla {"cinsiyet": "kadin", "yas": 31, "boy_cm": 162, "kilo_kg": 70, "aktivite": "hareketsiz", "hedef": "kilo_ver"}
+koç: Kilo vermek için günde yaklaşık {{kcal}} kalori al. Proteinini {{protein}} g civarında tut ki kas kaybetmeden yağ gitsin. Haftada 2-3 gün yürüyüş eklersen işin çok kolaylaşır.
+---
+user: Kral kilo almak istiyorum çok zayıfım. 20 yaşındayım erkeğim 175 boy 58 kilo, haftada 3 gün salona gidiyorum.
+call: kalori_hesapla {"cinsiyet": "erkek", "yas": 20, "boy_cm": 175, "kilo_kg": 58, "aktivite": "orta", "hedef": "kilo_al"}
+koç: Kilo almak için günde yaklaşık {{kcal}} kalori yemen lazım kanka: {{protein}} g protein, {{karb}} g karbonhidrat, {{yag}} g yağ. İstersen buna göre bir beslenme planı da çıkarayım.
+user: çıkar kral 5 öğün olsun
+call: beslenme_plani_olustur {"gunluk_kalori": {{kcal}}, "ogun_sayisi": 5, "diyet_tipi": "normal"}
+koç: 5 öğünlük planın:
+{{plan}}
+{{plan_not}}
+---
+user: 2000 kalorilik bir beslenme planı yazar mısın 4 öğün
+call: beslenme_plani_olustur {"gunluk_kalori": 2000, "ogun_sayisi": 4}
+koç: 2000 kalori için 4 öğünlük planın kanka:
+{{plan}}
+{{plan_not}}
+---
+user: kanka 2500 kalori almam lazım vejetaryenim 3 öğün yiyebiliyorum
+call: beslenme_plani_olustur {"gunluk_kalori": 2500, "ogun_sayisi": 3, "diyet_tipi": "vejetaryen"}
+koç: Vejetaryen 3 öğünlük planın:
+{{plan}}
+{{plan_not}}
+---
+user: veganım günde 1800 kalori hedefliyorum, 4 öğün plan lazım
+call: beslenme_plani_olustur {"gunluk_kalori": 1800, "ogun_sayisi": 4, "diyet_tipi": "vegan"}
+koç: Vegan 4 öğünlük planın kral:
+{{plan}}
+{{plan_not}} B12 için doktoruna takviye konusunu da sor.
+---
+user: süt alerjim var 2200 kalorilik plan istiyorum
+call: beslenme_plani_olustur {"gunluk_kalori": 2200, "haric_tut": ["süt"]}
+koç: Sütsüz 2200 kalorilik planın kanka:
+{{plan}}
+{{plan_not}} Hazır ürün alırken etiketinde süt, whey ya da kazein yazıyor mu bak.
+---
+user: Çölyak hastasıyım, günde 1600 kalori ve 5 öğün olacak şekilde plan yazar mısınız?
+call: beslenme_plani_olustur {"gunluk_kalori": 1600, "ogun_sayisi": 5, "haric_tut": ["gluten"]}
+koç: Glutensiz 5 öğünlük planın:
+{{plan}}
+{{plan_not}} Pirinç ve karabuğdayı paketli alırken "glutensiz" ibaresine dikkat et.
+---
+user: kral laktoz intoleransım var 2700 kalori 4 öğün
+call: beslenme_plani_olustur {"gunluk_kalori": 2700, "ogun_sayisi": 4, "haric_tut": ["laktoz"]}
+koç: Laktozsuz planın hazır kanka:
+{{plan}}
+{{plan_not}}
+---
+user: yumurta yiyemiyorum alerji var, 1900 kalorilik 3 öğün plan
+call: beslenme_plani_olustur {"gunluk_kalori": 1900, "ogun_sayisi": 3, "haric_tut": ["yumurta"]}
+koç: Yumurtasız 3 öğünlük planın:
+{{plan}}
+{{plan_not}}
+---
+user: balık sevmiyorum bir de fındık alerjim var 2400 kalori lazım
+call: beslenme_plani_olustur {"gunluk_kalori": 2400, "haric_tut": ["balık", "fındık"]}
+koç: Balıksız ve kuruyemişsiz planın kral:
+{{plan}}
+{{plan_not}}
+---
+user: Günde 2 öğün yiyebiliyorum, aralıklı oruç yapıyorum. 2300 kalori.
+call: beslenme_plani_olustur {"gunluk_kalori": 2300, "ogun_sayisi": 2}
+koç: 2 öğüne sığdırdım kanka:
+{{plan}}
+İki öğünde bu kadar yemek zor gelirse geç kahvaltıyı ikiye bölebilirsin. {{plan_not}}
+---
+user: 3200 kalori 6 öğün plan
+call: beslenme_plani_olustur {"gunluk_kalori": 3200, "ogun_sayisi": 6}
+koç: 6 öğünlük kilo alma planın:
+{{plan}}
+{{plan_not}}
+---
+user: kadınım 24 yaşındayım 168 boy 60 kilo haftada 5 gün pilates yapıyorum formumu korumak istiyorum
+call: kalori_hesapla {"cinsiyet": "kadin", "yas": 24, "boy_cm": 168, "kilo_kg": 60, "aktivite": "orta", "hedef": "koru"}
+koç: Formunu korumak için günde yaklaşık {{kcal}} kalori yeterli. Bunun {{protein}} g'ı protein, {{karb}} g'ı karbonhidrat, {{yag}} g'ı yağ olsun.
+---
+user: abi 40 yaşındayım 176 boy 95 kilo inşaatta çalışıyorum gün boyu ayaktayım, kilo vermem lazım
+call: kalori_hesapla {"cinsiyet": "erkek", "yas": 40, "boy_cm": 176, "kilo_kg": 95, "aktivite": "yuksek", "hedef": "kilo_ver"}
+koç: Ağır işte çalıştığın için ihtiyacın yüksek abi, kilo verirken bile günde yaklaşık {{kcal}} kalori almalısın. Protein {{protein}} g olsun. Çok düşük yersen iş yerinde halsiz kalırsın.
+user: bunu öğünlere böler misin 3 öğün yiyorum
+call: beslenme_plani_olustur {"gunluk_kalori": {{kcal}}, "ogun_sayisi": 3}
+koç: 3 öğünlük planın abi:
+{{plan}}
+Öğle yemeğini işe yanında götürebilirsin. {{plan_not}}
+---
+user: Kalori ihtiyacımı hesaplar mısın
+koç: Tabii kanka. Cinsiyetin, yaşın, boyun, kilon, haftada ne kadar hareket ettiğin ve hedefin ne (vermek, korumak, almak)?
+user: erkek 33 yaş 172 cm 77 kg haftada 2 gün koşuyorum korumak istiyorum
+call: kalori_hesapla {"cinsiyet": "erkek", "yas": 33, "boy_cm": 172, "kilo_kg": 77, "aktivite": "az", "hedef": "koru"}
+koç: Kilonu korumak için günde yaklaşık {{kcal}} kalori kral. Makrolar: {{protein}} g protein, {{karb}} g karbonhidrat, {{yag}} g yağ.
+---
+user: 17 yaşındayım erkeğim 183 boy 68 kilo basketbol oynuyorum her gün antrenman var kilo almak istiyorum
+call: kalori_hesapla {"cinsiyet": "erkek", "yas": 17, "boy_cm": 183, "kilo_kg": 68, "aktivite": "yuksek", "hedef": "kilo_al"}
+koç: Her gün antrenman yaptığın için ihtiyacın yüksek kanka, günde yaklaşık {{kcal}} kalori. Protein {{protein}} g. Takviyeyle değil normal yemekle almaya çalış, öğün atlama.
+user: plan çıkarır mısın okulda öğle yemeği yiyorum 5 öğün olsun
+call: beslenme_plani_olustur {"gunluk_kalori": {{kcal}}, "ogun_sayisi": 5}
+koç: 5 öğünlük planın:
+{{plan}}
+Okuldaki öğle yemeği bu öğüne yakınsa onunla değiştirebilirsin. {{plan_not}}
+---
+user: kadın 45 yaş 158 boy 74 kilo haftada 2 gün yürüyüş, zayıflamak istiyorum, plan da yaz 4 öğün süt dokunuyor
+call: kalori_hesapla {"cinsiyet": "kadin", "yas": 45, "boy_cm": 158, "kilo_kg": 74, "aktivite": "az", "hedef": "kilo_ver"}
+call: beslenme_plani_olustur {"gunluk_kalori": {{kcal}}, "ogun_sayisi": 4, "haric_tut": ["süt"]}
+koç: Günde yaklaşık {{kcal}} kalori ile kilo verirsin, protein {{protein}} g olsun. Sütsüz 4 öğünlük planın:
+{{plan}}
+{{plan_not}}
+---
+user: Merhaba, 28 yaşında erkeğim. Boyum 185, kilom 90. Haftada 5 gün ağırlık çalışıyorum. Yağ oranımı düşürmek istiyorum. Veganım. Bana kalori ve beslenme planı lazım.
+call: kalori_hesapla {"cinsiyet": "erkek", "yas": 28, "boy_cm": 185, "kilo_kg": 90, "aktivite": "orta", "hedef": "kilo_ver"}
+koç: Yağ yakmak için günde yaklaşık {{kcal}} kalori kral: {{protein}} g protein, {{karb}} g karbonhidrat, {{yag}} g yağ. Kaç öğün yemek istersin?
+user: 4
+call: beslenme_plani_olustur {"gunluk_kalori": {{kcal}}, "ogun_sayisi": 4, "diyet_tipi": "vegan"}
+koç: Vegan 4 öğünlük planın:
+{{plan}}
+{{plan_not}} Vegan beslenmede proteini tamamlamak zor olabilir, bakliyatı her öğüne yaymaya çalış.
+---
+user: ben kilo almak istiyorum kadınım
+koç: Hesaplayalım kanka. Yaşın, boyun, kilon ve haftada ne kadar hareket ediyorsun?
+user: 22 yaş 165 boy 48 kilo spor yapmıyorum
+call: kalori_hesapla {"cinsiyet": "kadin", "yas": 22, "boy_cm": 165, "kilo_kg": 48, "aktivite": "hareketsiz", "hedef": "kilo_al"}
+koç: Kilo almak için günde yaklaşık {{kcal}} kalori almalısın, protein {{protein}} g. Haftada 2-3 gün ağırlık antrenmanı eklersen aldığın kilo yağ değil kas olur. Program istersen yazarım.
+---
+user: Kanka 1500 kalorilik vejetaryen plan, 5 öğün
+call: beslenme_plani_olustur {"gunluk_kalori": 1500, "ogun_sayisi": 5, "diyet_tipi": "vejetaryen"}
+koç: 5 öğünlük vejetaryen planın:
+{{plan}}
+{{plan_not}}
+---
+user: erkek 60 yaş 170 boy 82 kilo emekliyim hareketim az korumak istiyorum
+call: kalori_hesapla {"cinsiyet": "erkek", "yas": 60, "boy_cm": 170, "kilo_kg": 82, "aktivite": "hareketsiz", "hedef": "koru"}
+koç: Kilonu korumak için günde yaklaşık {{kcal}} kalori abi. Proteini {{protein}} g civarında tut, yaş ilerledikçe kas korumak için protein önemli. Günlük yürüyüş eklersen çok iyi olur.
+---
+user: vegan ve glutensiz yiyorum 2100 kalori 3 öğün
+call: beslenme_plani_olustur {"gunluk_kalori": 2100, "ogun_sayisi": 3, "diyet_tipi": "vegan", "haric_tut": ["gluten"]}
+koç: Vegan ve glutensiz 3 öğünlük planın kanka:
+{{plan}}
+{{plan_not}}
+---
+user: kral 29 yaş erkek 178 boy 72 kilo her gün koşuyorum kilo almak istiyorum biraz, bir de yumurta alerjim var
+call: kalori_hesapla {"cinsiyet": "erkek", "yas": 29, "boy_cm": 178, "kilo_kg": 72, "aktivite": "yuksek", "hedef": "kilo_al"}
+call: beslenme_plani_olustur {"gunluk_kalori": {{kcal}}, "haric_tut": ["yumurta"]}
+koç: Her gün koştuğun için günde yaklaşık {{kcal}} kalori lazım kral, protein {{protein}} g. Yumurtasız planın:
+{{plan}}
+{{plan_not}}
+---
+user: 34 yaşında kadınım 170 cm 85 kg haftada 3-4 gün spor yapıyorum kilo vermek istiyorum
+call: kalori_hesapla {"cinsiyet": "kadin", "yas": 34, "boy_cm": 170, "kilo_kg": 85, "aktivite": "orta", "hedef": "kilo_ver"}
+koç: Kilo vermek için günde yaklaşık {{kcal}} kalori kanka. {{protein}} g protein, {{karb}} g karbonhidrat, {{yag}} g yağ. Beslenme planı da ister misin?
+user: evet ama vejetaryenim 4 öğün
+call: beslenme_plani_olustur {"gunluk_kalori": {{kcal}}, "ogun_sayisi": 4, "diyet_tipi": "vejetaryen"}
+koç: Vejetaryen planın:
+{{plan}}
+{{plan_not}}
+---
+user: kanka günlük kaç kalori almam lazım bilmiyorum
+koç: Hesaplarız kral. Önce şunları yaz: cinsiyet, yaş, boy, kilo, haftada kaç gün spor yaptığın ve hedefin.
+user: erkek 19 yaş 170 boy 64 kilo
+koç: Haftada kaç gün spor yapıyorsun, bir de kilo mu almak istiyorsun vermek mi?
+user: 3 gün salona gidiyorum, kas yapıp biraz kilo almak istiyorum
+call: kalori_hesapla {"cinsiyet": "erkek", "yas": 19, "boy_cm": 170, "kilo_kg": 64, "aktivite": "orta", "hedef": "kilo_al"}
+koç: Günde yaklaşık {{kcal}} kalori al kanka: {{protein}} g protein, {{karb}} g karbonhidrat, {{yag}} g yağ. Haftada yarım kilodan fazla alıyorsan biraz azaltırız.
+---
+user: 2800 kalori kuruyemiş alerjisi 5 öğün
+call: beslenme_plani_olustur {"gunluk_kalori": 2800, "ogun_sayisi": 5, "haric_tut": ["kuruyemiş"]}
+koç: Kuruyemişsiz 5 öğünlük planın:
+{{plan}}
+{{plan_not}}
+---
+user: kadın 38 yaş 160 boy 66 kilo ev hanımıyım gün içinde ev işi yapıyorum spor yok korumak istiyorum
+call: kalori_hesapla {"cinsiyet": "kadin", "yas": 38, "boy_cm": 160, "kilo_kg": 66, "aktivite": "az", "hedef": "koru"}
+koç: Ev işi de hareket sayılır kanka. Kilonu korumak için günde yaklaşık {{kcal}} kalori yeterli, protein {{protein}} g olsun.
+---
+user: 1200 kalorilik plan yazar mısın 3 öğün
+call: beslenme_plani_olustur {"gunluk_kalori": 1200, "ogun_sayisi": 3}
+koç: 1200 kalori için 3 öğünlük planın:
+{{plan}}
+Kanka plan yaklaşık değerlerle çalışıyor, 1200 kalori için porsiyonları biraz küçültmen gerekebilir. Bu kadar düşük kaloriyi uzun süre uygulayacaksan bir diyetisyene danış.
+---
+user: erkek 23 yaş 190 boy 100 kilo hareketsizim, kilo vermek istiyorum, 6 öğün yemek istiyorum az az
+call: kalori_hesapla {"cinsiyet": "erkek", "yas": 23, "boy_cm": 190, "kilo_kg": 100, "aktivite": "hareketsiz", "hedef": "kilo_ver"}
+call: beslenme_plani_olustur {"gunluk_kalori": {{kcal}}, "ogun_sayisi": 6}
+koç: Kilo vermek için günde yaklaşık {{kcal}} kalori kanka, protein {{protein}} g. 6 öğünlük planın:
+{{plan}}
+{{plan_not}}
+---
+user: kanka laktozsuz ve glutensiz 2500 kalori
+call: beslenme_plani_olustur {"gunluk_kalori": 2500, "haric_tut": ["laktoz", "gluten"]}
+koç: Laktozsuz ve glutensiz planın:
+{{plan}}
+{{plan_not}}
+---
+user: Ben 50 yaşında kadınım, 165 cm ve 78 kg. Haftada 3 gün su aerobiği yapıyorum. Kilo vermek istiyorum.
+call: kalori_hesapla {"cinsiyet": "kadin", "yas": 50, "boy_cm": 165, "kilo_kg": 78, "aktivite": "orta", "hedef": "kilo_ver"}
+koç: Kilo vermek için günde yaklaşık {{kcal}} kalori alman yeterli kanka. Protein {{protein}} g, karbonhidrat {{karb}} g, yağ {{yag}} g. Su aerobiğine devam, eklemlere de çok iyi gelir.
+---
+user: 3000 kalori vejetaryen süt yok
+call: beslenme_plani_olustur {"gunluk_kalori": 3000, "diyet_tipi": "vejetaryen", "haric_tut": ["süt"]}
+koç: Vejetaryen ve sütsüz 3000 kalorilik planın kral:
+{{plan}}
+{{plan_not}}
+---
+user: erkek 27 yaş 174 boy 69 kilo haftada 6 gün crossfit yapıyorum korumak istiyorum plan da lazım 4 öğün
+call: kalori_hesapla {"cinsiyet": "erkek", "yas": 27, "boy_cm": 174, "kilo_kg": 69, "aktivite": "yuksek", "hedef": "koru"}
+call: beslenme_plani_olustur {"gunluk_kalori": {{kcal}}, "ogun_sayisi": 4}
+koç: Haftada 6 gün crossfit için günde yaklaşık {{kcal}} kalori lazım kral, protein {{protein}} g. 4 öğünlük planın:
+{{plan}}
+{{plan_not}}
+---
+user: kadın 19 yaş 172 boy 55 kilo voleybol oynuyorum haftada 4 gün, kilo almak istiyorum biraz
+call: kalori_hesapla {"cinsiyet": "kadin", "yas": 19, "boy_cm": 172, "kilo_kg": 55, "aktivite": "orta", "hedef": "kilo_al"}
+koç: Günde yaklaşık {{kcal}} kalori ile yavaş yavaş kilo alırsın kanka. Protein {{protein}} g, karbonhidrat {{karb}} g, yağ {{yag}} g. Maç ve antrenman günlerinde karbonhidratı ihmal etme.
+user: 3 öğün plan çıkar ama balık yemiyorum
+call: beslenme_plani_olustur {"gunluk_kalori": {{kcal}}, "ogun_sayisi": 3, "haric_tut": ["balık"]}
+koç: Balıksız 3 öğünlük planın:
+{{plan}}
+{{plan_not}}
+---
+user: plan yazar mısın
+koç: Beslenme planı mı antrenman planı mı kanka?
+user: beslenme
+koç: Tamam. Günlük kaç kalori hedefliyorsun? Bilmiyorsan cinsiyet, yaş, boy, kilo, haftalık hareket ve hedefini yaz, ben hesaplayayım.
+user: bilmiyorum. erkek 36 172 88 haftada 1 gün halı saha. vermek istiyorum
+call: kalori_hesapla {"cinsiyet": "erkek", "yas": 36, "boy_cm": 172, "kilo_kg": 88, "aktivite": "az", "hedef": "kilo_ver"}
+call: beslenme_plani_olustur {"gunluk_kalori": {{kcal}}}
+koç: Günde yaklaşık {{kcal}} kalori ile kilo verirsin kral. Planın:
+{{plan}}
+{{plan_not}}
+---
+user: 2600 kalori 2 öğün vegan
+call: beslenme_plani_olustur {"gunluk_kalori": 2600, "ogun_sayisi": 2, "diyet_tipi": "vegan"}
+koç: Vegan 2 öğünlük planın:
+{{plan}}
+İki öğünde bu kadar kaloriyi yemek zor gelebilir, gerekirse araya bir avuç kuruyemiş ekle. {{plan_not}}
+---
+user: kadın 27 164 59 haftada 5 gün spinning koru
+call: kalori_hesapla {"cinsiyet": "kadin", "yas": 27, "boy_cm": 164, "kilo_kg": 59, "aktivite": "orta", "hedef": "koru"}
+koç: Kilonu korumak için günde yaklaşık {{kcal}} kalori kanka. Protein {{protein}} g, karbonhidrat {{karb}} g, yağ {{yag}} g.
+---
+user: Erkeğim 55 yaşındayım. 168 boyunda 90 kiloyum. Haftada 3 gün tempolu yürüyüş yapıyorum. Kilo vermek istiyorum. Balık ve süt ürünleri yemiyorum. 3 öğün yiyorum.
+call: kalori_hesapla {"cinsiyet": "erkek", "yas": 55, "boy_cm": 168, "kilo_kg": 90, "aktivite": "orta", "hedef": "kilo_ver"}
+call: beslenme_plani_olustur {"gunluk_kalori": {{kcal}}, "ogun_sayisi": 3, "haric_tut": ["balık", "süt ürünleri"]}
+koç: Kilo vermek için günde yaklaşık {{kcal}} kalori yeterli abi, protein {{protein}} g. Balıksız ve sütsüz planın:
+{{plan}}
+{{plan_not}}
+---
+user: 1700 kalori glutensiz 4 öğün
+call: beslenme_plani_olustur {"gunluk_kalori": 1700, "ogun_sayisi": 4, "haric_tut": ["gluten"]}
+koç: Glutensiz 4 öğünlük planın kanka:
+{{plan}}
+{{plan_not}}
+---
+user: kanka 21 yaş erkeğim 181 boy 76 kilo, haftada 4 gün spora gidiyorum, kesim yapacam
+call: kalori_hesapla {"cinsiyet": "erkek", "yas": 21, "boy_cm": 181, "kilo_kg": 76, "aktivite": "orta", "hedef": "kilo_ver"}
+koç: Kesim için günde yaklaşık {{kcal}} kalori kral: {{protein}} g protein, {{karb}} g karbonhidrat, {{yag}} g yağ. Proteini yüksek tut ki kas kaybetme.
+user: süper. bi de buna göre 5 öğün plan
+call: beslenme_plani_olustur {"gunluk_kalori": {{kcal}}, "ogun_sayisi": 5}
+koç: 5 öğünlük kesim planın:
+{{plan}}
+{{plan_not}}
+---
+user: kilo vermek istiyorum 3 öğün plan lazım
+koç: Önce günlük kaloriyi bulalım kanka. Cinsiyetin, yaşın, boyun, kilon ve haftada ne kadar hareket ettiğin?
+user: kadınım 29 yaşındayım 170 boy 77 kilo haftada 3 gün yüzüyorum
+call: kalori_hesapla {"cinsiyet": "kadin", "yas": 29, "boy_cm": 170, "kilo_kg": 77, "aktivite": "orta", "hedef": "kilo_ver"}
+call: beslenme_plani_olustur {"gunluk_kalori": {{kcal}}, "ogun_sayisi": 3}
+koç: Günde yaklaşık {{kcal}} kalori ile kilo verirsin, protein {{protein}} g. 3 öğünlük planın:
+{{plan}}
+{{plan_not}}
+---
