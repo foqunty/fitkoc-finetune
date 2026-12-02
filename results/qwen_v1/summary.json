@@ -1,0 +1,60 @@
+{
+ "model": "qwen",
+ "base_model": "unsloth/Qwen3-4B-Instruct-2507",
+ "lora": "foqunty/fitkoc-qwen-lora",
+ "gpu": "Tesla T4",
+ "decoding": "greedy",
+ "tool_call": {
+  "base": {
+   "turn_sayisi": 100,
+   "tool_gereken_turn": 21,
+   "tool_gerekmeyen_turn": 79,
+   "tool_dogru_%": 47.6,
+   "arguman_%": 0.0,
+   "kacan_cagri": 11,
+   "gereksiz_cagri": 4,
+   "dogru_metin_cevap_%": 94.9,
+   "format_hatasi": 1,
+   "format_hatasi_turleri": {
+    "sema_disi_arguman": 1
+   }
+  },
+  "ft": {
+   "turn_sayisi": 100,
+   "tool_gereken_turn": 21,
+   "tool_gerekmeyen_turn": 79,
+   "tool_dogru_%": 52.4,
+   "arguman_%": 28.6,
+   "kacan_cagri": 5,
+   "gereksiz_cagri": 57,
+   "dogru_metin_cevap_%": 22.8,
+   "format_hatasi": 5,
+   "format_hatasi_turleri": {
+    "bozuk_json": 4,
+    "sema_disi_arguman": 1
+   }
+  }
+ },
+ "week4_benchmark": {
+  "base": {
+   "n": 150,
+   "dogruluk_%": 4.0,
+   "olgu_ort": 0.7,
+   "uydurma_sayi_%": 82.7,
+   "uydurma_isim_%": 31.3,
+   "format_hatasi": 0,
+   "format_hatasi_turleri": {},
+   "dogruluk_format_haric_%": 4.0
+  },
+  "ft": {
+   "n": 150,
+   "dogruluk_%": 21.3,
+   "olgu_ort": 1.32,
+   "uydurma_sayi_%": 16.7,
+   "uydurma_isim_%": 0.7,
+   "format_hatasi": 0,
+   "format_hatasi_turleri": {},
+   "dogruluk_format_haric_%": 21.3
+  }
+ }
+}

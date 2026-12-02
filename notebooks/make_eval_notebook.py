@@ -20,7 +20,7 @@ def code(s):
 md("""
 # FitKoç — base vs fine-tuned evaluation (Task 3)
 
-Same model, same prompts, same settings (greedy decoding); only the LoRA adapter is switched on or off.
+Same prompts and settings (greedy decoding) for the base model and the fine-tuned model (base + LoRA), each loaded on its own.
 
 1. **Tool-call test** on the 30 hand-written test conversations (every assistant turn is one case):
    right tool %, right arguments %, missed and unnecessary calls, format errors counted separately.
@@ -83,12 +83,16 @@ print(len(questions), "Week 4 benchmark questions")
 
 code("""
 from unsloth import FastLanguageModel
-import torch
-model, tokenizer = FastLanguageModel.from_pretrained(LORA_REPO, max_seq_length=MAX_SEQ_LENGTH, load_in_4bit=True, token=HF_TOKEN)
-FastLanguageModel.for_inference(model)
-tokenizer.padding_side = "left"
-if tokenizer.pad_token is None:
-    tokenizer.pad_token = tokenizer.eos_token
+import torch, gc
+
+def load(name):
+    m, tok = FastLanguageModel.from_pretrained(name, max_seq_length=MAX_SEQ_LENGTH, load_in_4bit=True, token=HF_TOKEN)
+    FastLanguageModel.for_inference(m)
+    tok.padding_side = "left"
+    if tok.pad_token is None:
+        tok.pad_token = tok.eos_token
+    return m, tok
+
 GPU = torch.cuda.get_device_name(0)
 print(GPU)
 """)
@@ -104,7 +108,7 @@ def clean_msgs(msgs):
     return out
 
 @torch.no_grad()
-def generate(chats, tools=None, max_new_tokens=400, batch_size=8):
+def generate(model, tokenizer, chats, tools=None, max_new_tokens=400, batch_size=8):
     texts = [tokenizer.apply_chat_template(clean_msgs(c), tools=tools, add_generation_prompt=True, tokenize=False) for c in chats]
     outs = []
     for i in range(0, len(texts), batch_size):
@@ -115,25 +119,27 @@ def generate(chats, tools=None, max_new_tokens=400, batch_size=8):
     print()
     return outs
 
-def run_both(fn):
-    \"\"\"Run fn() with the adapter off (base) and on (fine-tuned).\"\"\"
-    with model.disable_adapter():
-        base = fn()
-    ft = fn()
-    return {"base": base, "ft": ft}
+tool_chats = [ctx for ctx, _ in turns]
+bench_chats = [[{"role": "user", "content": ortak.istem(q["soru"])}] for q in questions]
+tool_out, bench_out = {}, {}
+
+# The base model is loaded on its own. (Switching the LoRA off with disable_adapter() inside
+# Unsloth gave corrupted outputs in v1, so it is not used.)
+for key, name in (("ft", LORA_REPO), ("base", BASE_MODEL)):
+    t0 = time.time()
+    model, tokenizer = load(name)
+    tool_out[key] = generate(model, tokenizer, tool_chats, tools=TOOLS, max_new_tokens=300, batch_size=8)
+    bench_out[key] = generate(model, tokenizer, bench_chats, tools=None, max_new_tokens=400, batch_size=16)
+    print(key, f"{(time.time() - t0) / 60:.1f} min")
+    del model; gc.collect(); torch.cuda.empty_cache()
 """)
 
 md("## 1. Tool-call test")
 
 code("""
-tool_chats = [ctx for ctx, _ in turns]
-t0 = time.time()
-tool_out = run_both(lambda: generate(tool_chats, tools=TOOLS, max_new_tokens=300, batch_size=8))
-print(f"{(time.time() - t0) / 60:.1f} min")
-
 tool_scores, tool_rows = {}, {}
-for k, outs in tool_out.items():
-    res = [ET.score_turn(g, o, TOOL_INDEX) for (_, g), o in zip(turns, outs)]
+for k in ("base", "ft"):
+    res = [ET.score_turn(g, o, TOOL_INDEX) for (_, g), o in zip(turns, tool_out[k])]
     tool_scores[k] = ET.summarize(res)
     tool_rows[k] = res
 print(json.dumps(tool_scores, ensure_ascii=False, indent=1))
@@ -155,11 +161,6 @@ for (ctx, g), b, f, rb, rf in zip(turns, tool_out["base"], tool_out["ft"], tool_
 md("## 2. Week 4 benchmark (summary + hallucination)")
 
 code("""
-bench_chats = [[{"role": "user", "content": ortak.istem(q["soru"])}] for q in questions]
-t0 = time.time()
-bench_out = run_both(lambda: generate(bench_chats, tools=None, max_new_tokens=400, batch_size=16))
-print(f"{(time.time() - t0) / 60:.1f} min")
-
 def format_error(ans):
     a = (ans or "").strip()
     if not a:
@@ -171,7 +172,8 @@ def format_error(ans):
     return None
 
 bench_scores, bench_rows = {}, {}
-for k, outs in bench_out.items():
+for k in ("base", "ft"):
+    outs = bench_out[k]
     rows = []
     for q, a in zip(questions, outs):
         r = puanla.puanla_satir(q, a)
