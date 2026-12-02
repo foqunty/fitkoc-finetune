@@ -76,9 +76,9 @@ Squat ve lunge ile başla, pistol squat ileri seviye, acele etme.
 ---
 user: ileri seviye sırt hareketleri neler
 call: egzersiz_ara {"kas_grubu": "sirt", "seviye": "ileri"}
-koç: İleri seviye dahil sırt hareketleri kral:
+koç: İleri seviye sırt hareketleri kral:
 {{egzersiz_liste}}
-Listede kolay olanlar da var, asıl ileri seviye olan barfiks. Barbell kullanıyorsan deadlift'i de sor, ayrıca bakarız.
+Barfiks ve deadlift ileri seviye, diğerleri orta. Deadlift'te formu bozmadan ağırlık ekle.
 ---
 user: omuz için dambıl hareketleri orta seviye
 call: egzersiz_ara {"kas_grubu": "omuz", "ekipman": "dambil", "seviye": "orta"}
@@ -131,7 +131,9 @@ Curl yaparken dirseklerini gövdene sabitle, sallanma.
 user: kral hangi hareketi yapayım
 koç: Hangi bölgeyi çalışmak istiyorsun kanka? Göğüs, sırt, bacak, omuz, kol, karın ya da kardiyo?
 user: omuz, evde lastik var
-call: egzersiz_ara {"kas_grubu": "omuz", "ekipman": "lastik"}
+koç: Daha önce omuz çalıştın mı, yoksa yeni mi başlıyorsun?
+user: yeni sayılırım
+call: egzersiz_ara {"kas_grubu": "omuz", "ekipman": "lastik", "seviye": "baslangic"}
 koç: Lastikle omuz için:
 {{egzersiz_liste}}
 Face pull duruşunu da düzeltir, masa başı çalışıyorsan özellikle iyi gelir.
@@ -149,10 +151,12 @@ koç: Kabloda sırt hareketleri:
 Face pull arka omuza da çok iyi gelir.
 ---
 user: kardiyo önerisi istiyorum dizlerim biraz hassas ama doktor spora izin verdi
+koç: Doktorun izin vermesi iyi kanka. Şu an düzenli kardiyo yapıyor musun, yoksa uzun zamandır ara mı verdin?
+user: uzun zamandır yapmıyorum
 call: egzersiz_ara {"kas_grubu": "kardiyo", "ekipman": "makine", "seviye": "baslangic"}
 koç: Başlangıç için makine kardiyoları:
 {{egzersiz_liste}}
-Dizine darbe gelmesin diye sabit bisiklet ve eliptik daha rahat olur. Ağrı olursa bırak.
+Dizine darbe gelmesin diye sabit bisiklet ve eliptik daha rahat olur. Süreyi doktorunun kontrolünde yavaş yavaş artır, ağrı olursa bırak.
 ---
 user: kanka evde karın hareketleri orta seviye
 call: egzersiz_ara {"kas_grubu": "karin", "ekipman": "yok", "seviye": "orta"}

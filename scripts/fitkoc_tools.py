@@ -41,9 +41,11 @@ def egzersiz_ara(kas_grubu, ekipman=None, seviye=None):
             continue
         if ekipman and e["ekipman"] != ekipman:
             continue
-        if seviye and SEVIYE_SIRA[e["seviye"]] > SEVIYE_SIRA[seviye]:
-            continue
+        if seviye and not 0 <= SEVIYE_SIRA[seviye] - SEVIYE_SIRA[e["seviye"]] <= 1:
+            continue  # same level or one below (ileri -> ileri+orta, orta -> orta+baslangic)
         sonuc.append({k: e[k] for k in ("ad", "ekipman", "seviye", "set")})
+    if seviye:  # requested level first
+        sonuc.sort(key=lambda e: SEVIYE_SIRA[seviye] - SEVIYE_SIRA[e["seviye"]])
     if not sonuc:
         return {"sonuc": [], "mesaj": "Bu filtrelerle hareket bulunamadı. Ekipman veya seviye filtresini kaldırmayı dene."}
     return sonuc[:5]
@@ -129,7 +131,7 @@ def beslenme_plani_olustur(gunluk_kalori, ogun_sayisi=4, diyet_tipi="normal", ha
         ogunler = {"kahvalti_ogle": o["kahvalti"] + "; " + o["ogle"], "aksam": o["aksam"]}
     elif ogun_sayisi == 6:
         ogunler = dict(plan["ogunler"]["5"])
-        ogunler["gece"] = "yarım kâse yoğurt" if plan["id"] == "kilo_ver" else "1 kâse yoğurt"
+        ogunler["gece"] = "yarım kâse yoğurt (100 g)" if plan["id"] == "kilo_ver" else "1 kâse yoğurt (200 g)"
     else:
         ogunler = dict(plan["ogunler"][str(ogun_sayisi)])
 

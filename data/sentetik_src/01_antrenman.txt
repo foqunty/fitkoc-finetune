@@ -144,7 +144,7 @@ Isınmayı 5 dakikada hallet, kalan süre bu hareketlere yeter.
 ---
 user: Ben öğrenciyim, pazartesi salı perşembe cuma salona gidebiliyorum. Kas yapmak istiyorum ama hiç gitmedim.
 call: antrenman_programi_olustur {"gun_sayisi": 4, "gunler": ["pazartesi", "salı", "perşembe", "cuma"], "hedef": "kas_kazanimi", "seviye": "baslangic", "ortam": "salon"}
-koç: Ders programına göre ayarladım kral:
+koç: Hiç gitmediğin için 4 günü de full body yaptım kral, vücudun alışsın, sıkılmazsın da. Ders programına göre:
 {{program}}
 {{program_not}}
 ---
@@ -179,12 +179,12 @@ koç: Hafta sonuna yığdık ama olur kral:
 Üç gün art arda olduğu için pazar günü ağırlıkları biraz hafif tut.
 ---
 user: 4 gün program istiyorum
-koç: Tamam kanka. Salonda mı evde mi, bir de daha önce spor yaptın mı?
-user: salon, 3 aydır gidiyorum
-call: antrenman_programi_olustur {"gun_sayisi": 4, "seviye": "baslangic", "ortam": "salon"}
-koç: 3 ay için üst/alt ayrımı tam kıvamında:
+koç: Tamam kanka. Biraz kendinden bahset: salonda mı evde mi, daha önce spor yaptın mı, hedefin ne?
+user: salon, 3 aydır gidiyorum. kas yapmak istiyorum
+call: antrenman_programi_olustur {"gun_sayisi": 4, "hedef": "kas_kazanimi", "seviye": "baslangic", "ortam": "salon"}
+koç: 3 ay hâlâ başlangıç sayılır kanka, 4 günü full body yaptım:
 {{program}}
-Her hafta bir harekette ya bir tekrar ya da biraz ağırlık eklemeye çalış.
+{{program_not}} 2-3 ay sonra üst/alt ayrımına geçeriz.
 ---
 user: Hocam evde ayarlanabilir dambıl var, 5 gün çalışabilirim, kas kazanmak istiyorum
 call: antrenman_programi_olustur {"gun_sayisi": 5, "hedef": "kas_kazanimi", "ortam": "ev", "ekipman": "dambil"}

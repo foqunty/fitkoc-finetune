@@ -229,6 +229,8 @@ koç: Beslenme planı mı antrenman planı mı kanka?
 user: beslenme
 koç: Tamam. Günlük kaç kalori hedefliyorsun? Bilmiyorsan cinsiyet, yaş, boy, kilo, haftalık hareket ve hedefini yaz, ben hesaplayayım.
 user: bilmiyorum. erkek 36 172 88 haftada 1 gün halı saha. vermek istiyorum
+koç: Kilo vermek mi istiyorsun kanka, yoksa sadece yağ oranını mı düşürmek?
+user: kilo vermek, göbek var biraz
 call: kalori_hesapla {"cinsiyet": "erkek", "yas": 36, "boy_cm": 172, "kilo_kg": 88, "aktivite": "az", "hedef": "kilo_ver"}
 call: beslenme_plani_olustur {"gunluk_kalori": {{kcal}}}
 koç: Günde yaklaşık {{kcal}} kalori ile kilo verirsin kral. Planın:

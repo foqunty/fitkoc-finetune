@@ -148,7 +148,7 @@ call: egzersiz_ara {"kas_grubu": "karin", "seviye": "baslangic"}
 koç: Programın kanka:
 {{program}}
 {{program_not}}
-Karın için seçebileceklerin: {{egzersizler}}. Her antrenmanın sonuna ikisini 2'şer set ekle.
+Karın için seçebileceklerin: {{egzersizler}}. Her antrenmanın sonuna ikisini 2'şer set ekle. Setler arası dinlenmeyi kafana göre ayarla, kendini hazır hissettiğinde sete gir; kondisyon için çok uzatmamaya çalış.
 ---
 user: Merhaba, 4 gün salonda kas kazanmak için program ve beslenme istiyorum. 24 yaşında erkeğim, 172 cm, 66 kg. Laktoz intoleransım var.
 call: antrenman_programi_olustur {"gun_sayisi": 4, "hedef": "kas_kazanimi", "ortam": "salon"}

@@ -27,7 +27,16 @@
       }
     },
     "4": {
-      "tum_seviyeler": {
+      "baslangic": {
+        "program": "full_body_4",
+        "gunler": {
+          "pazartesi": "Goblet squat 3x8-10, Bench press 3x6-10, Seated cable row 3x8-12, Plank 2x30-45 sn",
+          "sali": "Leg curl 2x10-15, Makinede shoulder press 2x8-12, Lat pulldown 2x10-12, Calf raise 2x12-15",
+          "persembe": "Dambılla Romanian deadlift 3x8-10, Incline dumbbell press 3x8-12, Göğüs destekli row 3x8-12, Lateral raise 2x12-20",
+          "cuma": "Leg extension 2x12-15, Şınav 2x8-15, Lat pulldown 2x10-15, Side plank 2x20-40 sn/her taraf"
+        }
+      },
+      "orta_ileri": {
         "program": "upper_lower",
         "gunler": {
           "pazartesi_ust": "Bench press 3x6-10, Seated cable row 3x8-12, Makinede shoulder press 2x8-12, Lat pulldown 2x10-12, Triceps pushdown 2x10-15",

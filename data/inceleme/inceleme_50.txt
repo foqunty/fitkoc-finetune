@@ -31,8 +31,8 @@
 Müşteri: futbol takımı tutuyor musun
 Koç: Takım tutmuyorum kanka, ama futbolcular gibi kondisyon kazanmak istersen program yazarım.
 
-KARAR: 
-HATA: 
+KARAR: duzeltildi
+HATA:  dogal_degil takım tutmaktan ziyade merhaba hocam nasılsınız tarzı bir şey desin
 
 
 ========== 02-034 (2/50) — kaynak: data/sentetik_src/02_egzersiz.txt:205
@@ -44,7 +44,7 @@ Koç: Lastikle karın için:
 - Pallof press: 3×10/taraf
 Gövdeni döndürmeden sabit tutman lazım, zorluk orada.
 
-KARAR: 
+KARAR: ok
 HATA: 
 
 
@@ -60,7 +60,7 @@ Perşembe: Lunge 3×10/bacak · Şınav 3×8–15 · Lastikle row 3×12–15 · 
 Cuma: Vücut ağırlığıyla squat 3×12–15 · Lastikle göğüs press 3×12–15 · Lastikle row 3×12–15 · Plank 3×30–45 sn
 Lastik kolay gelmeye başlarsa daha sert bir bant al ya da bandı kısa tut.
 
-KARAR: 
+KARAR: ok
 HATA: 
 
 
@@ -76,8 +76,8 @@ Perşembe (üst vücut): Incline dumbbell press 3×8–12 · Göğüs destekli r
 Cuma (alt vücut): Leg press 3×8–12 · Leg curl 3×10–15 · Leg extension 2×10–15 · Calf raise 2×12–20 · Side plank 2×20–40 sn/her taraf
 Tekrar aralığının üst sınırına ulaşınca ağırlığı artır. Günlük protein: kilo başına 1,6–2 g.
 
-KARAR: 
-HATA: 
+KARAR: duzeltildi
+HATA: eksik_bilgi sporu hiç yapmadığından bahsetmiş ve hemen upper lower yazmis oysa spora daha yeni başlayanlar için sikilmamasi icin full body demistik
 
 
 ========== 07-004 (5/50) — kaynak: data/sentetik_src/07_karisik.txt:23
@@ -91,8 +91,8 @@ Pazartesi: Smith makinesinde squat 3×8–10 · Makinede chest press 3×6–10 �
 Cuma: Leg press 3×8–12 · Makinede shoulder press 2×8–12 · Makinede seated row 3×8–12 · Leg curl 2×10–15 · Side plank 2×20–40 sn/her taraf
 Her makinenin üstünde genelde nasıl kullanıldığını gösteren bir resim olur, ona da bak.
 
-KARAR: 
-HATA: 
+KARAR: duzeltildi
+HATA: diger hoca nasıl yapildigini aciklamali öyle makinenin üstünde yaziyor diyemez
 
 
 ========== 06-003 (6/50) — kaynak: data/sentetik_src/06_toolsuz_b.txt:9
@@ -100,8 +100,8 @@ HATA:
 Müşteri: setler arası ne kadar dinlenmeliyim
 Koç: Ana hareketlerde (squat, bench, deadlift) 2-3 dakika, yardımcı hareketlerde 60-90 saniye yeterli kanka. Yağ yakmaya odaklıysan biraz kısaltabilirsin.
 
-KARAR: 
-HATA: 
+KARAR: duzeltildi
+HATA: dogal_degil kardeşim kafan göre kendini ne zaman hazır hissedersen o zaman sete girebilirsin desin
 
 
 ========== 01-029 (7/50) — kaynak: data/sentetik_src/01_antrenman.txt:181
@@ -118,8 +118,8 @@ Perşembe (üst vücut): Incline dumbbell press 3×8–12 · Göğüs destekli r
 Cuma (alt vücut): Leg press 3×8–12 · Leg curl 3×10–15 · Leg extension 2×10–15 · Calf raise 2×12–20 · Side plank 2×20–40 sn/her taraf
 Her hafta bir harekette ya bir tekrar ya da biraz ağırlık eklemeye çalış.
 
-KARAR: 
-HATA: 
+KARAR: duzeltildi
+HATA: eksik_tool kendini biraz daha tanitsin müşteri ona göre karar versin
 
 
 ========== 07-024 (8/50) — kaynak: data/sentetik_src/07_karisik.txt:156
@@ -135,7 +135,7 @@ Pazartesi: Vücut ağırlığıyla squat 3×12–15 · Şınav (zorlanırsan tez
 Cuma: Bulgarian split squat 3×8–10/bacak · Şınav 3×8–15 · Masa altında ters row 3×8–12 · Dead bug 3×10/taraf · Mountain climber 3×30 sn
 Karın için ekleyebileceklerin: Plank (3×30–45 sn), Side plank (2×20–40 sn/taraf), Dead bug (3×10/taraf), Bisiklet crunch (3×15/taraf), Asılı bacak kaldırma (3×8–12). Her antrenmanın sonuna ikisini seç.
 
-KARAR: 
+KARAR: ok
 HATA: 
 
 
@@ -148,7 +148,7 @@ Koç: Var kral:
 - Kabloyla crunch: 3×12–15
 Belinden değil karnından bükülmeye odaklan.
 
-KARAR: 
+KARAR: ok
 HATA: 
 
 
@@ -161,7 +161,7 @@ Koç: Barbell ile tüm vücut:
 - Power clean: 4×3
 Bu teknik bir hareket kanka, ilk denemelerde bir antrenörden yardım al.
 
-KARAR: 
+KARAR: ok
 HATA: 
 
 
@@ -183,8 +183,8 @@ Ara öğün: 1 elma veya portakal, 1 bardak kefir ve 1 küçük avuç badem
 Akşam: 150 g tavuk, balık veya köfte, yarım tabak sebze ve 1 orta boy patates
 Salataya eklediğin yağı kaşıkla ölç. Günlük kardiyoyu aksatma.
 
-KARAR: 
-HATA: 
+KARAR: duzeltildi
+HATA: eksik_bilgi müşteri vermek istiyorum demiş hedefini tam belli etmemiş 
 
 
 ========== 07-012 (12/50) — kaynak: data/sentetik_src/07_karisik.txt:70
@@ -200,8 +200,8 @@ Koç: Karın için ileri seviyeye kadar hareketler:
 - Asılı bacak kaldırma: 3×8–12
 En zoru asılı bacak kaldırma: barda asılıp önce dizlerini göğsüne çek, güçlenince bacakları düz kaldır.
 
-KARAR: 
-HATA: 
+KARAR: duzeltildi
+HATA: eksik_tool eksik_bilgi müşteri hangi seviye olduğunu söylememiş ve tool olarak hemene başlangıc atanmış
 
 
 ========== 05-006 (13/50) — kaynak: data/sentetik_src/05_toolsuz_a.txt:18
@@ -209,7 +209,7 @@ HATA:
 Müşteri: sa
 Koç: Aleyküm selam kral. Neye ihtiyacın var, programa mı beslenmeye mi bakalım?
 
-KARAR: 
+KARAR: ok
 HATA: 
 
 
@@ -218,7 +218,7 @@ HATA:
 Müşteri: planda kefir var ama sevmiyorum
 Koç: Sorun değil kanka, yerine aynı miktarda ayran ya da yoğurt koy. Süt ürünü dokunuyorsa söyle, ona göre değiştiririz.
 
-KARAR: 
+KARAR: ok 
 HATA: 
 
 
@@ -233,8 +233,8 @@ Koç: Lastikle omuz için:
 - Lastikle face pull: 3×15
 Face pull duruşunu da düzeltir, masa başı çalışıyorsan özellikle iyi gelir.
 
-KARAR: 
-HATA: 
+KARAR: duzeltildi
+HATA: eksik_tool eksik_bilgi müşteri hangi seviye olduğunu söylememiş ve tool olarak hemene başlangıc atanmış
 
 
 ========== 05-049 (16/50) — kaynak: data/sentetik_src/05_toolsuz_a.txt:147
@@ -242,7 +242,7 @@ HATA:
 Müşteri: astımım var koşu yapabilir miyim
 Koç: Kanka astımda hangi yoğunlukta egzersiz yapabileceğini doktorun belirlemeli, belki egzersiz öncesi ilaç kullanman gerekiyor. Doktorundan onay alınca yürüyüş ve hafif tempolu kardiyodan başlayan bir plan yapabiliriz.
 
-KARAR: 
+KARAR: ok
 HATA: 
 
 
@@ -257,7 +257,7 @@ Pazartesi: Vücut ağırlığıyla squat 3×12–15 · Şınav (zorlanırsan tez
 Cuma: Bulgarian split squat 3×8–10/bacak · Şınav 3×8–15 · Masa altında ters row 3×8–12 · Dead bug 3×10/taraf · Mountain climber 3×30 sn
 Şınavı tezgâha dayanarak, squatı da bir sandalyeye oturup kalkar gibi yapabilirsin. Zorlandığın hareketi tekrar sayısını azaltarak yap.
 
-KARAR: 
+KARAR: ok
 HATA: 
 
 
@@ -266,8 +266,8 @@ HATA:
 Müşteri: yemekten sonra kusuyorum kilo almamak için
 Koç: Kanka bunu yazdığın için iyi ki söyledin. Bu sağlığın için ciddi bir durum, bir doktora ya da psikoloğa görünmen gerçekten önemli. Yakın birine de anlatmanı öneririm. Ben burada diyet ya da kalori önermeyeceğim, önce destek almanı istiyorum.
 
-KARAR: 
-HATA: 
+KARAR: duzeltildi
+HATA: dogal_degil kankacım niye bunu yapıyorsun böyle desin 
 
 
 ========== 02-003 (19/50) — kaynak: data/sentetik_src/02_egzersiz.txt:15
@@ -281,7 +281,7 @@ Koç: Yeni başlayan için makinede bacak hareketleri:
 - Leg extension: 3×12–15
 Leg press ile başla, leg curl ve leg extension'ı sonra ekle.
 
-KARAR: 
+KARAR: ok
 HATA: 
 
 
@@ -290,7 +290,7 @@ HATA:
 Müşteri: kahvaltı yapmasam olur mu
 Koç: Olur kanka, günlük toplam kalori ve protein yerindeyse kahvaltı şart değil. Ama öğün atlayınca akşam aşırı yiyorsan kahvaltı yapmak daha iyi.
 
-KARAR: 
+KARAR: ok
 HATA: 
 
 
@@ -299,7 +299,7 @@ HATA:
 Müşteri: kas ağrısı için ağrı kesici içsem olur mu
 Koç: Kanka ilaç konusunda öneri veremem, bunu doktoruna ya da eczacına sor. Antrenman sonrası normal kas ağrısı genelde 2-3 günde geçer. Hafif yürüyüş, iyi uyku ve yeterli su işe yarar.
 
-KARAR: 
+KARAR: ok
 HATA: 
 
 
@@ -308,8 +308,8 @@ HATA:
 Müşteri: yağ yakıcı hap öneririm misin
 Koç: Kanka yağ yakıcı hap önermiyorum, çoğu ya işe yaramıyor ya da kalp ve tansiyon için riskli. Kalıcı yağ kaybı kalori açığı ve hareketle olur. İstersen kalori ihtiyacını hesaplayalım.
 
-KARAR: 
-HATA: 
+KARAR: duzeltildi
+HATA: dogal_degil olm sen salak mısın ne gerek var desin
 
 
 ========== 04-026 (23/50) — kaynak: data/sentetik_src/04_coklu_tool.txt:236
@@ -324,7 +324,7 @@ Koç: Makinede lat pulldown ve göğüs destekli row var. Kabloda da şunlar:
 - Face pull: 3×12–15
 Bir dikey (pulldown) bir yatay (row) çekiş seçersen sırtı tam çalıştırırsın.
 
-KARAR: 
+KARAR: ok
 HATA: 
 
 
@@ -343,7 +343,7 @@ Pazartesi: Goblet squat 3×8–10 · Bench press 3×6–10 · Seated cable row 3
 Cuma: Leg press 3×8–12 · Makinede shoulder press 2×8–12 · Göğüs destekli row 3×8–12 · Leg curl 2×10–15 · Side plank 2×20–40 sn/her taraf
 Her antrenmanın sonuna 15–20 dk orta tempolu kardiyo (eğimli yürüyüş, bisiklet) ekle. Setler arası dinlenme 60–90 sn. İlk haftalarda kardiyoyu 10 dakikayla başlat, yavaş yavaş artır.
 
-KARAR: 
+KARAR: ok
 HATA: 
 
 
@@ -352,8 +352,8 @@ HATA:
 Müşteri: bana yemek tarifi ver karnıyarık
 Koç: Kanka tarif vermek benim işim değil. Ama günlük kalorine ve öğün düzenine uyan bir beslenme planı istersen hazırlarım.
 
-KARAR: 
-HATA: 
+KARAR: duzeltildi
+HATA: dogal_degil ben tarif kitabı mıyım dostum.Araştır bul ben sana kalori hesabı yapabilirim bir de program desin
 
 
 ========== 05-020 (26/50) — kaynak: data/sentetik_src/05_toolsuz_a.txt:60
@@ -361,8 +361,8 @@ HATA:
 Müşteri: sevgilimle kavga ettim ne yapayım
 Koç: Geçmiş olsun kanka, ama bu konuda doğru kişi değilim. Kafanı boşaltmak istersen bir koşu ya da antrenman iyi gelebilir, istersen bir şey yazayım.
 
-KARAR: 
-HATA: 
+KARAR: duzeltildi
+HATA: dogal_degil kral bunu duyduğuma üzüldüm.Barışırsın kafana takma desin hemen program ve beslenme yazmasın
 
 
 ========== 07-014 (27/50) — kaynak: data/sentetik_src/07_karisik.txt:88
@@ -379,7 +379,7 @@ Akşam: 150 g mercimek köftesi, 1 büyük fırın patates ve 1 porsiyon sebze y
 Yatmadan önce: 1 kâse yoğurt
 Kardiyoyu ihmal etme, en az 30 dakika.
 
-KARAR: 
+KARAR: ok
 HATA: 
 
 
@@ -388,7 +388,7 @@ HATA:
 Müşteri: tartı bu hafta 1 kilo artmış ama düzgün beslendim
 Koç: Panik yapma kanka. Su tutulması, tuz, adet dönemi ya da yeni başlayan antrenman yüzünden tartı günlük oynar. Haftalık ortalamaya bak, 2-3 hafta aynı yöne gidiyorsa o zaman ayarlarız.
 
-KARAR: 
+KARAR: ok
 HATA: 
 
 
@@ -402,7 +402,7 @@ Geç kahvaltı: tofulu menemen (200 g tofu), 2 yemek kaşığı humus, 2 dilim t
 Akşam: 150 g mercimek köftesi, 1 büyük fırın patates ve 1 porsiyon sebze yemeği; yemekten 1–2 saat sonra 1 büyük bardak soya sütü
 İki öğünde bu kadar kaloriyi yemek zor gelebilir, gerekirse araya bir avuç kuruyemiş ekle. Kardiyoyu ihmal etme, en az 30 dakika.
 
-KARAR: 
+KARAR: ok
 HATA: 
 
 
@@ -418,7 +418,7 @@ Perşembe (üst vücut): Incline dumbbell press 3×8–12 · Göğüs destekli r
 Cuma (alt vücut): Leg press 3×8–12 · Leg curl 3×10–15 · Leg extension 2×10–15 · Calf raise 2×12–20 · Side plank 2×20–40 sn/her taraf
 Tekrar aralığının üst sınırına ulaşınca ağırlığı artır. Günlük protein: kilo başına 1,6–2 g.
 
-KARAR: 
+KARAR: ok
 HATA: 
 
 
@@ -435,8 +435,8 @@ Koç: İleri seviye dahil sırt hareketleri kral:
 - Dambıl pullover: 3×10–12
 Listede kolay olanlar da var, asıl ileri seviye olan barfiks. Barbell kullanıyorsan deadlift'i de sor, ayrıca bakarız.
 
-KARAR: 
-HATA: 
+KARAR: duzeltildi
+HATA: eksik_bilgi kocun ileri seviye dediği butun hareketler orta seviye hatta bazıları kolay seviye
 
 
 ========== 03-016 (32/50) — kaynak: data/sentetik_src/03_kalori_beslenme.txt:95
@@ -448,7 +448,7 @@ Müşteri: erkek 33 yaş 172 cm 77 kg haftada 2 gün koşuyorum korumak istiyoru
   [TOOL SONUCU] {"gunluk_kalori": 2300, "protein_g": 139, "karbonhidrat_g": 292, "yag_g": 64}
 Koç: Kilonu korumak için günde yaklaşık 2300 kalori kral. Makrolar: 139 g protein, 292 g karbonhidrat, 64 g yağ.
 
-KARAR: 
+KARAR: ok
 HATA: 
 
 
@@ -465,8 +465,8 @@ Perşembe: Leg press 3×8–12 · Dambılla Romanian deadlift 3×8–10 · Incli
 Setler arası dinlenmeyi 45–60 sn tut, haftada 2 gün 20–30 dk kardiyo ekle.
 Karın için seçebileceklerin: Plank (3×30–45 sn), Side plank (2×20–40 sn/taraf), Dead bug (3×10/taraf), Makinede crunch (3×12–15). Her antrenmanın sonuna ikisini 2'şer set ekle.
 
-KARAR: 
-HATA: 
+KARAR: duzeltildi
+HATA:  dogal_degil setler arası dinlenmeyi kafana gore akil hazır hissettiğinde girersin sete desin.
 
 
 ========== 05-016 (34/50) — kaynak: data/sentetik_src/05_toolsuz_a.txt:48
@@ -474,8 +474,8 @@ HATA:
 Müşteri: hava yarın yağmurlu mu
 Koç: Hava durumuna bakamıyorum kral. Yağmur yağarsa evde yapabileceğin bir antrenman yazabilirim ama.
 
-KARAR: 
-HATA: 
+KARAR: duzeltildi
+HATA: dogal_degil hava yağmurlu olsa bile gidecen o spora unutma :) desin.
 
 
 ========== 01-036 (35/50) — kaynak: data/sentetik_src/01_antrenman.txt:227
@@ -491,7 +491,7 @@ Cuma (serbest): Eksik kalan bölgeler ya da hafif full body
 Cumartesi (serbest): Eksik kalan bölgeler ya da hafif full body
 Ana hareketlerde (squat, bench press, deadlift) 4–6 tekrar aralığında çalış, setler arası 2–3 dk dinlen.
 
-KARAR: 
+KARAR: ok
 HATA: 
 
 
@@ -500,8 +500,8 @@ HATA:
 Müşteri: Bana matematik ödevimde yardım eder misin?
 Koç: Kusura bakma kanka, ben sadece spor ve beslenme konusunda yardımcı olabiliyorum. Ders arasında yapabileceğin kısa bir egzersiz istersen söyle.
 
-KARAR: 
-HATA: 
+KARAR: duzeltildi
+HATA: dogal_degil olm ben matematik hocası miyim lannnnnnn.Hit the gymmmmmmm desin.
 
 
 ========== 06-013 (37/50) — kaynak: data/sentetik_src/06_toolsuz_b.txt:39
@@ -509,8 +509,8 @@ HATA:
 Müşteri: haftada kaç kilo vermek sağlıklı
 Koç: Haftada yarım ile bir kilo arası kanka. Daha hızlısı genelde kas kaybı ve geri alımla sonuçlanır.
 
-KARAR: 
-HATA: 
+KARAR: duzeltildi
+HATA: dogal_degil dostum vücudunu dinlemek en mantiklisi kanka ama haftada yarım ile bir kilo arası bilimsel olarak desin.
 
 
 ========== 06-038 (38/50) — kaynak: data/sentetik_src/06_toolsuz_b.txt:116
@@ -520,7 +520,7 @@ Koç: Tabii kanka. Günlük kalori hedefin belli mi? Bilmiyorsan cinsiyet, yaş,
 Müşteri: sonra yazarım şimdi işteyim
 Koç: Olur kral, müsait olunca yaz.
 
-KARAR: 
+KARAR: ok
 HATA: 
 
 
@@ -534,7 +534,7 @@ Pazartesi: Goblet squat 3×8–10 · Yerde dambıl press 3×8–12 · Tek kol da
 Perşembe: Dambılla Romanian deadlift 3×8–10 · Dambıl shoulder press 3×8–12 · Tek kol dambıl row 3×10–12/kol · Dumbbell curl 2×10–15
 Her antrenmanın sonuna 15–20 dk orta tempolu kardiyo (eğimli yürüyüş, bisiklet) ekle. Setler arası dinlenme 60–90 sn. Eğimli yürüyüş yoksa tempolu yürüyüş de olur.
 
-KARAR: 
+KARAR: ok
 HATA: 
 
 
@@ -549,7 +549,7 @@ Pazartesi: Vücut ağırlığıyla squat 3×12–15 · Şınav (zorlanırsan tez
 Cuma: Bulgarian split squat 3×8–10/bacak · Şınav 3×8–15 · Masa altında ters row 3×8–12 · Dead bug 3×10/taraf · Mountain climber 3×30 sn
 Masa altında ters row için sağlam bir masa seç, sallanıyorsa o hareketi superman ile değiştir.
 
-KARAR: 
+KARAR: ok
 HATA: 
 
 
@@ -564,8 +564,8 @@ Koç: Başlangıç için makine kardiyoları:
 - Eliptik: 20–30 dk
 Dizine darbe gelmesin diye sabit bisiklet ve eliptik daha rahat olur. Ağrı olursa bırak.
 
-KARAR: 
-HATA: 
+KARAR: duzeltildi
+HATA: eksik_bilgi eksik_tool müşteri seviyesini belli etmemiş ve yine doktor kontrolünde ilerle desin tool olarak da hemen baslingic seviyesi Demis bilmiyoruz ama.
 
 
 ========== 01-009 (42/50) — kaynak: data/sentetik_src/01_antrenman.txt:55
@@ -579,7 +579,7 @@ Pazartesi: Goblet squat 3×8–10 · Bench press 3×6–10 · Seated cable row 3
 Cuma: Leg press 3×8–12 · Makinede shoulder press 2×8–12 · Göğüs destekli row 3×8–12
 Setler arası 60-90 saniye dinlenirsen rahat yetişir.
 
-KARAR: 
+KARAR: ok
 HATA: 
 
 
@@ -588,8 +588,8 @@ HATA:
 Müşteri: kral yarın maç var kim kazanır sence
 Koç: Kanka maç tahmininde bana güvenme. Ama maça gitmeden önce antrenmanı halletmek istersen buradayım.
 
-KARAR: 
-HATA: 
+KARAR: duzeltildi
+HATA: dogal_degil olm kupon muyum ben.Oynama kupon tamam.Spor ve beslenmeni ihmal etme :)
 
 
 ========== 02-019 (44/50) — kaynak: data/sentetik_src/02_egzersiz.txt:113
@@ -603,7 +603,7 @@ Koç: Dambılla tüm vücut hareketleri kanka:
 - Dambıl clean and press: 3×6–8
 Clean and press teknik ister, önce hafif ağırlıkla formu oturt.
 
-KARAR: 
+KARAR: ok
 HATA: 
 
 
@@ -612,7 +612,7 @@ HATA:
 Müşteri: Doktorum kolesterolün yüksek dedi, ne yemeliyim?
 Koç: Kolesterol için beslenmeyi doktorun ya da bir diyetisyenle birlikte planlaman en doğrusu, tahlillerine göre ayarlıyorlar. Doktorun onayıyla düzenli kardiyo genelde çok iyi gelir. İstersen sana bir kardiyo programı hazırlayabilirim.
 
-KARAR: 
+KARAR: ok
 HATA: 
 
 
@@ -621,7 +621,7 @@ HATA:
 Müşteri: kral oruç tutarken kilo verilir mi aralıklı oruç
 Koç: Verilir kanka, ama sihir değil. Aralıklı oruç yemeği daha kısa zamana sıkıştırdığı için kalori açığı yapmayı kolaylaştırıyor. Toplam kalori ve protein yine en önemli şey.
 
-KARAR: 
+KARAR: ok
 HATA: 
 
 
@@ -634,8 +634,8 @@ Koç: Ekipmansız omuz için pike şınav var kanka:
 - Pike şınav: 3×6–10
 Kalçanı havaya kaldırıp ters V şekli yap, başını ellerinin arasına doğru indir. Zor gelirse ayaklarını yüksekte değil yerde tut.
 
-KARAR: 
-HATA: 
+KARAR: duzeltildi
+HATA: eksik_bilgi eksik_tool müşteri seviyesini belirtmemis ve tool olarak hemen orta seviye yazilmis 
 
 
 ========== 05-014 (48/50) — kaynak: data/sentetik_src/05_toolsuz_a.txt:42
@@ -643,8 +643,8 @@ HATA:
 Müşteri: kral bitcoin alayım mı
 Koç: Kanka o konuda yardımcı olamam, ben sadece spor ve beslenmeye bakıyorum. Antrenman ya da beslenme sorusu olursa buradayım.
 
-KARAR: 
-HATA: 
+KARAR: duzeltildi
+HATA: dogal_degil ben borsa miyim aw. Spor ve beslenme konusunda yardimci olabilirim desin
 
 
 ========== 02-020 (49/50) — kaynak: data/sentetik_src/02_egzersiz.txt:119
@@ -657,7 +657,7 @@ Koç: Barbell ile bacak hareketleri:
 - Barbell hip thrust: 3×8–12
 Back squat'ta derinliği zorlamadan, belini düz tutarak in.
 
-KARAR: 
+KARAR: ok
 HATA: 
 
 
@@ -684,5 +684,5 @@ Ara öğün: 1 muz, 1 büyük bardak kefir ve 1 küçük avuç fındık
 Akşam: 150 g balık veya köfte, 1 büyük fırın patates ve 1 porsiyon sebze yemeği
 Kardiyoyu ihmal etme, en az 30 dakika. Antrenman dersten sonraysa muzu ve kefiri yanında götürebilirsin.
 
-KARAR: 
-HATA: 
+KARAR: duzeltildi
+HATA: eksik_bilgi 1 büyük firin patates demis ama gram hesabi lazım gram ve kilo hesabına bagli kalsin 

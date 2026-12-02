@@ -24,7 +24,7 @@ user: kanka yarın ilk kez salona gidiyorum korkuyorum makinelerle başlasam
 call: antrenman_programi_olustur {"gun_sayisi": 3, "seviye": "baslangic", "ortam": "salon", "ekipman": "makine"}
 koç: Korkacak bir şey yok kral, makineler en güvenli başlangıç. Haftada 3 günlük programın:
 {{program}}
-Her makinenin üstünde genelde nasıl kullanıldığını gösteren bir resim olur, ona da bak.
+Makineye oturunca önce koltuğu ayarla, eklemin makinenin dönme noktasıyla aynı hizada olsun. İlk setleri hafif ağırlıkla yap, hareketi 2 saniyede it, 2 saniyede bırak. Emin olmadığın makineyi salondaki görevliye sor ya da bana yaz, nasıl yapıldığını anlatırım.
 ---
 user: göğüs günü ne yapayım salonda
 call: egzersiz_ara {"kas_grubu": "gogus"}
@@ -69,7 +69,7 @@ koç: Günde yaklaşık {{kcal}} kalori kanka, protein {{protein}} g. Büyüme �
 ---
 user: karın kası için ileri seviye hareket
 call: egzersiz_ara {"kas_grubu": "karin", "seviye": "ileri"}
-koç: Karın için ileri seviyeye kadar hareketler:
+koç: İleri seviye karın hareketleri kral, en zorlusu en üstte:
 {{egzersiz_liste}}
 En zoru asılı bacak kaldırma: barda asılıp önce dizlerini göğsüne çek, güçlenince bacakları düz kaldır.
 ---
@@ -148,8 +148,10 @@ koç: Her gün koştuğun için günde yaklaşık {{kcal}} kalori lazım kanka, 
 {{plan_not}}
 ---
 user: omuz için evde ekipmansız
-call: egzersiz_ara {"kas_grubu": "omuz", "ekipman": "yok"}
-koç: Ekipmansız omuz için pike şınav var kanka:
+koç: Bakalım kanka. Seviyen ne, yerde rahat şınav çekebiliyor musun?
+user: 15 tane falan çekiyorum orta diyelim
+call: egzersiz_ara {"kas_grubu": "omuz", "ekipman": "yok", "seviye": "orta"}
+koç: O zaman ekipmansız omuz için pike şınav tam sana göre:
 {{egzersiz_liste}}
 Kalçanı havaya kaldırıp ters V şekli yap, başını ellerinin arasına doğru indir. Zor gelirse ayaklarını yüksekte değil yerde tut.
 ---

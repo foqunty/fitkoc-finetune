@@ -1,5 +1,5 @@
 {
-  "_aciklama": "egzersiz_ara tool'unun veritabanı. seviye filtresi: baslangic -> sadece baslangic, orta -> baslangic+orta, ileri -> hepsi.",
+  "_aciklama": "egzersiz_ara tool'unun veritabanı. seviye filtresi: baslangic -> baslangic, orta -> orta+baslangic, ileri -> ileri+orta; istenen seviye önce gelir.",
   "egzersizler": [
     {
       "ad": "Şınav",

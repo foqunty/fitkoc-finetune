@@ -9,7 +9,7 @@ This repository holds the **NEXA Fellowship Week 5** pipeline:
 | Step | Status |
 |---|---|
 | 1. Hand-written gold set (30 conversations) | ✅ done |
-| 2. Synthetic set (277 conversations) + scripted checks | ✅ done — manual review of 50 in progress |
+| 2. Synthetic set (277 conversations) + scripted checks + manual review of 50 | ✅ done |
 | 3. Fine-tune 2–3 small models (Unsloth + Colab, QLoRA) | ⏳ |
 | 4. Base vs fine-tuned evaluation (Week 4 benchmark + tool-call accuracy) | ⏳ |
 | 5. Full stack app running the fine-tuned model | ⏳ |
@@ -88,7 +88,7 @@ python3 scripts/build_sentetik.py     # run tools, fill results, validate, write
 python3 scripts/inceleme_hazirla.py   # pick 50 conversations for manual review -> data/inceleme/inceleme_50.txt
 ```
 
-Manual review: 50 randomly chosen conversations (30 with tools, 20 without) are read by hand and labelled `ok` / `duzeltildi` / `sil` in [`data/inceleme/inceleme_50.txt`](data/inceleme/inceleme_50.txt); the build script applies the labels.
+Manual review: 50 randomly chosen conversations (30 with tools, 20 without) are read by hand and labelled `ok` / `duzeltildi` / `sil` in [`data/inceleme/inceleme_50.txt`](data/inceleme/inceleme_50.txt); the build script applies the labels. Result: 28 ok, 22 fixed, 0 deleted — see the [check report](data/inceleme/RAPOR.md).
 
 **Split:** synthetic → `train`, hand-written gold set → `test` (30 / 307 ≈ 10%).
 
