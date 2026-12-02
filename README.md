@@ -92,6 +92,12 @@ Manual review: 50 randomly chosen conversations (30 with tools, 20 without) are 
 
 **Split:** synthetic → `train`, hand-written gold set → `test` (30 / 307 ≈ 10%).
 
+## Fine-tuning
+
+[`notebooks/fitkoc_finetune_unsloth.ipynb`](notebooks/fitkoc_finetune_unsloth.ipynb) — Unsloth + QLoRA on a free Colab T4. Pick the model in the first cell (`qwen`, `llama`, `gemma`), add an `HF_TOKEN` secret and run all. It trains on the assistant turns only, saves the loss plot and run info, pushes the LoRA adapter and optionally a GGUF q4_k_m for Ollama.
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/foqunty/fitkoc-finetune/blob/main/notebooks/fitkoc_finetune_unsloth.ipynb)
+
 ## Writing & validating conversations
 
 Conversations are written as plain text ([`data/sohbetler.txt`](data/sohbetler.txt)) and converted to JSONL:
