@@ -123,9 +123,16 @@ def to_text(conv):
         if m.get("content") is None:
             m["content"] = ""
         msgs.append(m)
-    return tokenizer.apply_chat_template(msgs, tools=conv["tools"], tokenize=False)
+    text = tokenizer.apply_chat_template(msgs, tools=conv["tools"], tokenize=False)
+    # The Qwen3-Instruct template puts an empty "<think>\\n\\n</think>\\n\\n" in front of the LAST
+    # assistant answer. The instruct model never emits <think> at inference, and a LoRA cannot teach it
+    # to, so with these blocks in the data it learned "text answers start with <think>", could not produce
+    # it and fell back to <tool_call> (v1, v2: tool calls on greetings). Training text must match the
+    # inference prompt, so the empty block is removed.
+    return text.replace("<think>\\n\\n</think>\\n\\n", "")
 
 texts = [to_text(c) for c in train_rows]
+print("texts still containing <think>:", sum("<think>" in t for t in texts))
 lengths = [len(tokenizer(t).input_ids) for t in texts]
 print("tokens per conversation: min", min(lengths), "max", max(lengths), "avg", sum(lengths) // len(lengths))
 too_long = sum(l > MAX_SEQ_LENGTH for l in lengths)
