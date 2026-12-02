@@ -1,0 +1,14 @@
+{
+  "base_model": "unsloth/Qwen3-4B-Instruct-2507",
+  "r": 16,
+  "lora_alpha": 32,
+  "learning_rate": 0.0002,
+  "epochs": 3,
+  "max_seq_length": 4096,
+  "batch_size": 2,
+  "grad_accum": 4,
+  "train_conversations": 277,
+  "minutes": 36.3,
+  "gpu": "Tesla T4",
+  "final_loss": 0.21258185803890228
+}

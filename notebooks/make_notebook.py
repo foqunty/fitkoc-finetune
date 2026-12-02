@@ -50,7 +50,9 @@ MAX_SEQ_LENGTH = 4096
 LORA_R = 16
 LORA_ALPHA = 32
 LEARNING_RATE = 2e-4
-EPOCHS = 3
+EPOCHS = 2
+PACKING = False         # v1 used packing=True: with train_on_responses_only the next
+                        # conversation's system prompt + tool schemas leaked into the loss
 BATCH_SIZE = 2
 GRAD_ACCUM = 4
 
@@ -145,6 +147,7 @@ trainer = SFTTrainer(
     train_dataset=dataset,
     args=SFTConfig(
         dataset_text_field="text",
+        packing=PACKING,
         per_device_train_batch_size=BATCH_SIZE,
         gradient_accumulation_steps=GRAD_ACCUM,
         num_train_epochs=EPOCHS,
@@ -182,7 +185,7 @@ plt.grid(alpha=0.3); plt.tight_layout(); plt.savefig("loss.png", dpi=150); plt.s
 
 run_info = {
     "base_model": BASE_MODEL, "r": LORA_R, "lora_alpha": LORA_ALPHA, "learning_rate": LEARNING_RATE,
-    "epochs": EPOCHS, "max_seq_length": MAX_SEQ_LENGTH, "batch_size": BATCH_SIZE, "grad_accum": GRAD_ACCUM,
+    "epochs": EPOCHS, "packing": PACKING, "max_seq_length": MAX_SEQ_LENGTH, "batch_size": BATCH_SIZE, "grad_accum": GRAD_ACCUM,
     "train_conversations": len(dataset), "minutes": minutes, "gpu": gpu,
     "final_loss": log[-1][1] if log else None,
 }
