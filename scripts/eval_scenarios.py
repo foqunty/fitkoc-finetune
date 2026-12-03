@@ -20,6 +20,7 @@ The scenarios are not secret, so all outputs are written to results/scenarios/<n
 """
 import argparse
 import json
+import re
 import sys
 import time
 from pathlib import Path
@@ -43,13 +44,19 @@ def generate(model, ctx, mode, template, max_tokens=300):
 
 
 def kcal_gap_mentioned(answer, result):
-    """True/False when the plan's approximate calories are >10 % off the target, else None."""
+    """True/False when the plan's approximate calories are >10 % off the target, else None.
+    True needs the plan's calories (as calories) in a sentence without a negation, and the target or the
+    difference somewhere in the answer: "Bu plan 2450 kalori değildir" does not tell the user anything."""
     if not isinstance(result, dict) or "hedef_kalori" not in result or "yaklasik_kalori" not in result:
         return None
     t, y = result["hedef_kalori"], result["yaklasik_kalori"]
     if abs(y - t) <= 0.10 * t:
         return None
-    return E._mentions(answer, y)
+    answer = answer or ""
+    if not (E._mentions(answer, t) or E._mentions(answer, abs(y - t))):
+        return False
+    return any(E.mentions_kcal(sent, y) and not re.search(r"\bdeğil", sent.lower())
+               for sent in re.split(r"(?<=[.!?\n])\s*", answer))
 
 
 def end_to_end(model, ctx, first_output, mode, template):
@@ -94,6 +101,7 @@ def e2e_metrics(row, ctx, gold):
     row["tool_hatasi"] = any(isinstance(r, dict) and "hata" in r for r in row["results"])
     row["final_metin"] = not fcalls and not fferr
     row["sonuc_aktarma"] = E.result_numbers_carried(msgs, final)
+    row["icerik_aktarma"] = E.result_content_carried(msgs, final)
     gaps = [kcal_gap_mentioned(final, r) for (n, _), r in zip(calls, row["results"]) if n == "beslenme_plani_olustur"]
     row["kalori_farki_soylendi"] = next((g for g in gaps if g is not None), None)
     row["calisti_ve_metin"] = row["final_metin"] and not row["tool_hatasi"] and row["sonuc_aktarma"] is not False
@@ -110,6 +118,10 @@ def e2e_metrics(row, ctx, gold):
     inv = [x for n, a in calls for x in E.invented_args(n, a, ctx, TI)]
     if inv:
         reasons.append("uydurma: " + ", ".join(inv))
+    if row["sonuc_aktarma"] is False:
+        reasons.append("kalori/protein sayilari dogru birimle aktarilmadi")
+    if row["icerik_aktarma"] is False:
+        reasons.append("tool sonucundaki hareket/yiyeceklerden hicbiri cevapta yok")
     if row["kalori_farki_soylendi"] is False:
         reasons.append("kalori farki soylenmedi")
     if not row["calisti_ve_metin"]:
@@ -183,7 +195,9 @@ def rescore():
               f"asked for missing info {d['summary']['eksik_bilgi_istendi']}")
 
 
-def run(name, model, mode="chatml", template=None):
+def run(name, model, mode="chatml", template=None, system_file=None):
+    if system_file:  # e.g. the app's system prompt instead of the one in the training data
+        O.SYSTEM_PROMPT = (ROOT / system_file).read_text(encoding="utf-8").strip()
     convs = load_convs()
     t0, rows = time.time(), []
     for i, c in enumerate(convs, 1):
@@ -201,6 +215,7 @@ def run(name, model, mode="chatml", template=None):
         "name": name, "model": model, "mode": mode, "scorer": E.SCORER_VERSION, "meta": eval_meta(model),
         "data": "data/eval_senaryolar.jsonl (AI-written, evaluation only)",
         "runtime": "ollama (GGUF q4_k_m), temperature 0, seed 42", "minutes": round((time.time() - t0) / 60, 1),
+        "system_prompt": system_file or "training data (data/sohbetler.jsonl)",
         **summarize_rows(rows),
     }
     OUT.mkdir(parents=True, exist_ok=True)
@@ -215,8 +230,9 @@ if __name__ == "__main__":
     ap.add_argument("--rescore", action="store_true", help="score saved runs in results/scenarios again")
     ap.add_argument("--mode", default="chatml", choices=["chatml", "hf"])
     ap.add_argument("--template")
+    ap.add_argument("--system-file", help="system prompt file, e.g. data/templates/system_prompt_app.txt")
     a = ap.parse_args()
     if a.rescore:
         rescore()
     else:
-        run(a.name, a.model, a.mode, a.template)
+        run(a.name, a.model, a.mode, a.template, a.system_file)

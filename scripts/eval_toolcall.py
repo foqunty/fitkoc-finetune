@@ -43,7 +43,7 @@ Metrics
 import json
 import re
 
-SCORER_VERSION = "v2.1 (2026-12-03)"
+SCORER_VERSION = "v2.2 (2026-12-03)"
 TOOL_TAG_RE = re.compile(r"<tool_call>\s*(.*?)\s*(?:</tool_call>|$)", re.S)
 
 
@@ -281,8 +281,34 @@ def _mentions(text, n):
     return any(re.search(rf"(?<![\d.,]){re.escape(f)}(?![\d])", text) for f in forms)
 
 
+def _number_forms(n):
+    n = int(round(n))
+    return [re.escape(f) for f in {str(n), f"{n:,}".replace(",", "."), f"{n:,}"}]
+
+
+_KCAL = r"(k?cal|kkal|kalori)"
+_GRAM = r"(g|gr|gram)\b"
+
+
+def mentions_kcal(text, n):
+    """n written as calories: "2300 kalori", "2.300 kcal", "kalori ihtiyacın 2300" (not "2300 gram")."""
+    for f in _number_forms(n):
+        num = rf"(?<![\d.,]){f}(?![\d])"
+        if re.search(num + rf"\s*{_KCAL}", text, re.I):
+            return True
+        if re.search(rf"{_KCAL}[^\d]{{0,25}}" + num + rf"(?!\s*{_GRAM})", text, re.I):
+            return True
+    return False
+
+
+def mentions_grams(text, n):
+    """n written as grams: "128 g", "128 gram"."""
+    return any(re.search(rf"(?<![\d.,]){f}(?![\d])\s*{_GRAM}", text, re.I) for f in _number_forms(n))
+
+
 def result_numbers_carried(ctx, output_text):
-    """For a final answer after kalori_hesapla: are gunluk_kalori and protein_g in the answer?
+    """For a final answer after kalori_hesapla: are gunluk_kalori (as calories) and protein_g (as grams)
+    in the answer? Numbers with swapped units ("134 kalori, 2350 g protein") do not count.
     None when the turn is not such an answer."""
     res = _last_tool_result(ctx)
     if not res:
@@ -290,13 +316,44 @@ def result_numbers_carried(ctx, output_text):
     for name, r in res:
         if name == "kalori_hesapla" and isinstance(r, dict) and "gunluk_kalori" in r:
             text = output_text or ""
-            return all(_mentions(text, r[k]) for k in ("gunluk_kalori", "protein_g") if k in r)
+            return mentions_kcal(text, r["gunluk_kalori"]) and ("protein_g" not in r or mentions_grams(text, r["protein_g"]))
     return None
+
+
+def _items(name, r):
+    """The things a user asked for in a tool result: exercise names or meal foods."""
+    if name == "egzersiz_ara" and isinstance(r, list):
+        return [x["ad"] for x in r if isinstance(x, dict) and "ad" in x]
+    if name == "antrenman_programi_olustur" and isinstance(r, dict) and isinstance(r.get("gunler"), dict):
+        return [re.sub(r"\s+\d.*$", "", e).strip() for v in r["gunler"].values() for e in str(v).split(", ")]
+    if name == "beslenme_plani_olustur" and isinstance(r, dict) and isinstance(r.get("ogunler"), dict):
+        out = []
+        for v in r["ogunler"].values():
+            for e in re.split(r", |; | ve ", str(v)):
+                e = re.sub(r"\([^)]*\)", "", e)
+                e = re.sub(r"^[\d\-,/ ]+(g|ml)?\s*", "", e).strip()
+                if e:
+                    out.append(" ".join(e.split()[:2]))
+        return out
+    return []
+
+
+def result_content_carried(ctx, output_text):
+    """For a final answer after egzersiz_ara, antrenman_programi_olustur or beslenme_plani_olustur:
+    does it name at least one exercise / food from the result? None for other turns."""
+    res = _last_tool_result(ctx)
+    if not res:
+        return None
+    items = [i for n, r in res for i in _items(n, r)]
+    if not items:
+        return None
+    t = _fold(output_text or "")
+    return any(_fold(i) in t for i in items if len(i) >= 3)
 
 
 # a request for info without "?": "boyunu ve kilonu yaz", "söyler misin", "paylaşır mısın"
 _ASK_RE = re.compile(r"\b(yaz|soyle|paylas|belirt|gonder|ilet|bildir|ver)"
-                     r"(in|iniz|sana|ar misin|er misin|r misin|ir misin|mani|meni|irsen|ersen|arsan)?\b")
+                     r"(in|iniz|sana|ar misin|er misin|r misin|ir misin|mani|meni|irsen|ersen|rsen|rseniz|arsan|rsan)?\b")
 
 
 def asks_for_info(text):

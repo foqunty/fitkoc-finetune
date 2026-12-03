@@ -67,6 +67,7 @@ class AsksForMissingInfo(unittest.TestCase):
     def test_request_without_question_mark_counts(self):
         self.assertTrue(E.asks_for_info("Kilonu, yaşını ve günlük kalori hedefini yaz, kanka."))
         self.assertTrue(E.asks_for_info("Şu bilgileri paylaşmanı istiyorum: boy, kilo"))
+        self.assertTrue(E.asks_for_info("Kilonu ve boyunu söylersen hesaplayabilirim."))
         self.assertFalse(E.asks_for_info("Al kanka, 3 günlük programın hazır."))
         self.assertFalse(E.asks_for_info("Kilo vermek istiyorsan bu plan iyi."))
 
@@ -81,6 +82,38 @@ class AsksForMissingInfo(unittest.TestCase):
         asked = {r["id"]: r["score"]["eksik_bilgi_istendi"] for r in rows if "eksik_bilgi_istendi" in r["score"]}
         self.assertEqual(sum(asked.values()), 6)
         self.assertEqual({k for k, v in asked.items() if not v}, {"ant-eksik-2", "kal-eksik-2"})  # the two early calls
+
+
+class MisleadingFinalAnswers(unittest.TestCase):
+    """An outside review kept the real tool call and result of a saved run and changed only the final
+    answer. Scorer v2.1 counted all three as "request met"; v2.2 rejects them."""
+
+    def with_final(self, scenario_id, final):
+        e2e = copy.deepcopy(V3[scenario_id]["e2e"])
+        e2e["final"] = final
+        return metrics(scenario_id, e2e)
+
+    def test_off_topic_answer_after_exercise_search(self):
+        m = self.with_final("egz-tam-1", "Satrançta at L şeklinde gider.")
+        self.assertFalse(m["istek_karsilandi"])
+        self.assertFalse(m["icerik_aktarma"])
+
+    def test_swapped_units(self):  # the tool said 2350 kcal and 134 g protein
+        m = self.with_final("kal-tam-1", "Günde 134 kalori ve 2350 gram protein.")
+        self.assertFalse(m["sonuc_aktarma"])
+        self.assertFalse(m["istek_karsilandi"])
+
+    def test_negated_calorie_gap(self):  # target 2100, plan about 2450
+        m = self.with_final("bes-tam-1", "Bu plan 2450 kalori değildir.")
+        self.assertFalse(m["kalori_farki_soylendi"])
+        self.assertFalse(m["istek_karsilandi"])
+
+    def test_right_answers_still_pass(self):
+        self.assertTrue(self.with_final("kal-tam-1", "Günde 2.350 kcal, protein 134 g kanka.")["istek_karsilandi"])
+        self.assertTrue(self.with_final("egz-tam-1", V3["egz-tam-1"]["e2e"]["final"])["icerik_aktarma"])
+        gap = "Bu plan yaklaşık 2450 kalori, hedefin 2100; porsiyonları biraz küçült."
+        self.assertTrue(self.with_final("bes-tam-1", gap + "\n" + V3["bes-tam-1"]["e2e"]["final"])["kalori_farki_soylendi"])
+        self.assertTrue(self.with_final("bes-tam-1", "Plan 2450 kcal, yani hedefinden 350 kalori fazla.")["kalori_farki_soylendi"])
 
 
 if __name__ == "__main__":

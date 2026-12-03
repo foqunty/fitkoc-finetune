@@ -202,5 +202,81 @@
   "machine": "Darwin arm64",
   "decoding": "temperature 0, seed 42, num_ctx 8192",
   "note": "rescored from saved raw outputs; generated on 2026-12-03 with the same model digest"
+ },
+ "tool_call_v2_2": {
+  "scorer": "v2.2 (2026-12-03)",
+  "turn_sayisi": 100,
+  "tool_gereken_turn": 21,
+  "tool_gerekmeyen_turn": 79,
+  "tool_dogru_%": 52.4,
+  "arguman_%": 9.5,
+  "arguman_esnek_%": 38.1,
+  "kacan_cagri": 3,
+  "gereksiz_cagri": 27,
+  "arac_cagirmadi_%": 65.8,
+  "metin_uygun_%": null,
+  "metin_incelenen": "0/79",
+  "takip_sorusu_gereken_turn": 44,
+  "takip_sorusu_%": 34.1,
+  "modelin_cagri_yaptigi_turn": 45,
+  "uydurma_arguman": 8,
+  "uydurma_arguman_%": 17.8,
+  "sonuc_aktarma_turn": 0,
+  "sonuc_aktarma_%": null,
+  "format_hatasi": 11,
+  "format_hatasi_turleri": {
+   "sema_disi_arguman": 11
+  }
+ },
+ "tool_call_v2_2_mode": "hf",
+ "tool_call_v2_2_test_file": "data/sohbetler.jsonl",
+ "tool_call_v2_2_meta": {
+  "code_commit": "06789b95fdb3345bf9dd473ec110bc1dbb4c4a94-dirty",
+  "scorer": "v2.2 (2026-12-03)",
+  "ollama_model": "hf.co/foqunty/fitkoc-llama-gguf:Q4_K_M",
+  "ollama_digest": "e8460bec3bd0e0a4664e3e109eb0b4ba2d80d6de27258ebbc9788f581680b56b",
+  "ollama_version": "0.40.17",
+  "python": "3.15.2",
+  "machine": "Darwin arm64",
+  "decoding": "temperature 0, seed 42, num_ctx 8192",
+  "note": "rescored from saved raw outputs; generated on 2026-12-03 with the same model digest"
+ },
+ "tool_call_live_tools_v2_2": {
+  "scorer": "v2.2 (2026-12-03)",
+  "turn_sayisi": 100,
+  "tool_gereken_turn": 21,
+  "tool_gerekmeyen_turn": 79,
+  "tool_dogru_%": 52.4,
+  "arguman_%": 9.5,
+  "arguman_esnek_%": 38.1,
+  "kacan_cagri": 3,
+  "gereksiz_cagri": 28,
+  "arac_cagirmadi_%": 64.6,
+  "metin_uygun_%": null,
+  "metin_incelenen": "0/79",
+  "takip_sorusu_gereken_turn": 44,
+  "takip_sorusu_%": 34.1,
+  "modelin_cagri_yaptigi_turn": 46,
+  "uydurma_arguman": 7,
+  "uydurma_arguman_%": 15.2,
+  "sonuc_aktarma_turn": 0,
+  "sonuc_aktarma_%": null,
+  "format_hatasi": 11,
+  "format_hatasi_turleri": {
+   "sema_disi_arguman": 11
+  }
+ },
+ "tool_call_live_tools_v2_2_mode": "hf",
+ "tool_call_live_tools_v2_2_test_file": "data/sohbetler_live_tools.jsonl",
+ "tool_call_live_tools_v2_2_meta": {
+  "code_commit": "06789b95fdb3345bf9dd473ec110bc1dbb4c4a94-dirty",
+  "scorer": "v2.2 (2026-12-03)",
+  "ollama_model": "hf.co/foqunty/fitkoc-llama-gguf:Q4_K_M",
+  "ollama_digest": "e8460bec3bd0e0a4664e3e109eb0b4ba2d80d6de27258ebbc9788f581680b56b",
+  "ollama_version": "0.40.17",
+  "python": "3.15.2",
+  "machine": "Darwin arm64",
+  "decoding": "temperature 0, seed 42, num_ctx 8192",
+  "note": "rescored from saved raw outputs; generated on 2026-12-03 with the same model digest"
  }
 }

@@ -22,6 +22,8 @@ Trained by **Sedat Çoban**.
 
 **Qwen3-4B-Instruct fine-tuned with LoRA (Unsloth, free Colab T4) to plan workouts and meals in casual Turkish by calling four real tools.**
 
+**In one sentence:** when the user gives all the information, base Qwen picks the right tool in 3 of 8 balanced scenarios and FitCoach in 8 of 8, and the stricter "request met" check goes from 2/11 to 6/11. The price: on the hand-written test set FitCoach makes 32 unnecessary calls on 79 text turns (base 5/79), mostly by guessing information the user has not given yet. Details in [Results](#results).
+
 [Dataset](https://huggingface.co/datasets/foqunty/fitkoc-tool-calling-tr) · [LoRA](https://huggingface.co/foqunty/fitkoc-qwen-lora) · [GGUF for Ollama](https://huggingface.co/foqunty/fitkoc-qwen-gguf) · [App](https://github.com/foqunty/fitkoc-app) · [Training notebook](https://colab.research.google.com/github/foqunty/fitkoc-finetune/blob/main/notebooks/fitkoc_finetune_unsloth.ipynb)
 
 **▶ Live app: [pin-hopefully-rankings-sage.trycloudflare.com](https://pin-hopefully-rankings-sage.trycloudflare.com)**. It runs on my laptop through a Cloudflare tunnel, so it works only while the laptop is on, and the address changes when the tunnel restarts. The current address is always on the [portfolio page](https://foqunty.github.io/#/fine-tune).
@@ -31,7 +33,12 @@ Trained by **Sedat Çoban**.
 ```bash
 ollama create fitkoc -f Modelfile     # the GGUF + FitCoach system prompt
 ollama run fitkoc --think=false "selam kral naber"
+python3 scripts/demo_toolcall.py "Erkeğim, 25 yaşındayım, boyum 180 cm, kilom 80. Haftada 3-4 gün spor yapıyorum, kilo vermek istiyorum. Günlük kalorimi hesaplar mısın?"   # full tool loop
 ```
+
+![FitCoach in Ollama: the model calls kalori_hesapla with all six arguments from the message, the real tool code runs, the answer repeats its numbers](https://raw.githubusercontent.com/foqunty/fitkoc-finetune/main/results/screenshots/ollama_fitkoc_tool.png)
+
+*[`scripts/demo_toolcall.py`](https://github.com/foqunty/fitkoc-finetune/blob/main/scripts/demo_toolcall.py) on an Apple M4: the same loop as the app (model → tool call → real tool code → answer). Nothing is edited; every line is model or tool output.*
 
 The model is trained with a fixed system prompt and four tool schemas. Use them as in [`scripts/eval_ollama.py`](https://github.com/foqunty/fitkoc-finetune/blob/main/scripts/eval_ollama.py) (`render_qwen`) or run the full app: [fitkoc-app](https://github.com/foqunty/fitkoc-app).
 
@@ -41,7 +48,7 @@ The model is trained with a fixed system prompt and four tool schemas. Use them 
 user:      erkeğim 24 yaş 180 boy 78 kilo, haftada 4 gün spor yapıyorum, kilomu korumak istiyorum
 assistant: <tool_call>{"name": "kalori_hesapla", "arguments": {"cinsiyet": "erkek", "yas": 24, "boy_cm": 180,
            "kilo_kg": 78, "aktivite": "orta", "hedef": "koru"}}</tool_call>
-tool:      {"gunluk_kalori": 2750, "protein_g": 140, "karbonhidrat_g": 381, "yag_g": 76}
+tool:      {"gunluk_kalori": 2750, "protein_g": 140, "karbonhidrat_g": 376, "yag_g": 76}
 assistant: Kilonu korumak için günde yaklaşık 2750 kalori almalısın kanka, protein 140 g olsun.
 ```
 
@@ -51,6 +58,10 @@ assistant: Kilonu korumak için günde yaklaşık 2750 kalori almalısın kanka,
 | `antrenman_programi_olustur` | weekly program for 1–7 days, gym or home, equipment, fixed days | `gun_sayisi` |
 | `kalori_hesapla` | Mifflin–St Jeor × activity factor ± goal, plus macros | `cinsiyet, yas, boy_cm, kilo_kg, aktivite, hedef` |
 | `beslenme_plani_olustur` | meal plan for 2–6 meals, vegan / vegetarian, allergies | `gunluk_kalori` |
+
+The tool output above is produced by [`scripts/fitkoc_tools.py`](https://github.com/foqunty/fitkoc-finetune/blob/main/scripts/fitkoc_tools.py) for these arguments. The same code produced every tool result in the training data: all **217 of 217** training tool calls give their recorded result again, both in this Python code ([`tests/test_tools.py`](https://github.com/foqunty/fitkoc-finetune/blob/main/tests/test_tools.py)) and in the app's SQLite version ([fitkoc-app tests](https://github.com/foqunty/fitkoc-app/blob/main/backend/tests/test_api.py)). So the model sees the same kind of results in the app as in training.
+
+Allergies and diet types: the finished menu is checked against **every** restriction, not only the one being replaced. An outside review found that `haric_tut: ["süt", "yumurta"]` replaced the eggs with curd cheese (a milk product); now the menu gets tofu, and if no safe replacement exists the tool says so (`kisitlara_uygun: false` plus a warning). Every pair of the six restrictions with every diet type, calorie range and meal count is tested.
 
 It asks for missing information before calling a tool, answers greetings and technique questions without tools, refuses off-topic requests and sends injury or medication questions to a doctor.
 
@@ -62,15 +73,17 @@ Base and fine-tuned models were run the same way: GGUF q4_k_m in Ollama on an Ap
 - **Week 4 benchmark**: my [Turkish summary + hallucination benchmark](https://github.com/foqunty/turkce-ozet-halusinasyon-benchmark), 150 questions, Week 4 prompt and scoring code. It checks whether fine-tuning broke a general skill.
 - **Format errors** are counted separately: broken tool-call JSON, unknown tool, arguments outside the schema, empty answers.
 
-### Scorer v2.1 (current, 2026-12-03)
+### Scorer v2.2 (current, 2026-12-03)
 
 An outside review found two bugs in the first scorer: it accepted `gun_sayisi: 9` (the schema allows 1–7) and it counted any text answer without a tool call as "correct", even "Satrançta at L şeklinde gider" as a reply to "selam". [Scorer v2](https://github.com/foqunty/fitkoc-finetune/blob/main/scripts/eval_toolcall.py) checks schema ranges, no longer grades text answers automatically (they go to a [review sheet](https://github.com/foqunty/fitkoc-finetune/blob/main/scripts/eval_ollama.py) for a person), and adds three measures: **lenient arguments** (leaving out an optional field is not an error), **invented values** (a number, day or food in a call that nobody gave) and **result carried** (after `kalori_hesapla`, the answer repeats its calories and protein). Regression tests for both bugs: [`tests/`](https://github.com/foqunty/fitkoc-finetune/blob/main/tests/). v2.1, after a second review: a request without "?" ("boyunu ve kilonu yaz") also counts as asking for info, and the end-to-end result is split in two (below). The saved raw model outputs were scored again; no model was re-run for these tables. Earlier v2 numbers stay in the result files and in the git history.
+
+v2.2, after a third review that kept the real tool call and result of a saved run and changed only the final answer: "Satrançta at L şeklinde gider" after an exercise search, "Günde 134 kalori ve 2350 gram protein" (units swapped) and "Bu plan 2450 kalori değildir" (a negated calorie gap) all counted as "request met". Now the answer has to name at least one exercise or food from the tool result, write the calories as calories and the protein as grams, and state the plan's calories in a sentence without a negation together with the target or the gap. A request like "...söylersen hesaplayabilirim" now also counts as asking for info. All of these are regression tests in [`tests/test_scenarios_e2e.py`](https://github.com/foqunty/fitkoc-finetune/blob/main/tests/test_scenarios_e2e.py). Rescoring the saved outputs changed one number: base Qwen's follow-up question rate, 86.4% → 88.6%.
 
 **Hand-written test set** (100 turns, tool results recomputed with the current tool code so they match the app):
 
 | Model | Right tool | Right args (strict) | Right args (lenient) | Missed calls | Unnecessary calls | Follow-up question | Calls with invented values | Format errors |
 |---|---|---|---|---|---|---|---|---|
-| Qwen3-4B base | **71.4%** | 0% | 42.9% | 6 / 21 | **5 / 79** | **86.4%** | 16 / 20 | **0** |
+| Qwen3-4B base | **71.4%** | 0% | 42.9% | 6 / 21 | **5 / 79** | **88.6%** | 16 / 20 | **0** |
 | Qwen3-4B + LoRA (v3) | 57.1% | **28.6%** | 42.9% | **4 / 21** | 32 / 79 | 25.0% | 19 / 49 | 2 |
 | Llama-3.2-3B base | 4.8% | 0% | 4.8% | 8 / 21 | 37 / 79 | 29.5% | 24 / 50 | 38 |
 | Llama-3.2-3B + LoRA | **52.4%** | **9.5%** | **38.1%** | **3 / 21** | **28 / 79** | **34.1%** | **7 / 46** | **11** |
@@ -87,10 +100,12 @@ Text answers on the 79 turns that need no tool are not graded yet: the review sh
 | Llama-3.2-3B + LoRA | **81.8%** | **72.7%** | **0 / 11** | **5 / 14** | **3 / 8** | **3 / 16** | **8 / 11** | **4 / 11** |
 
 - **Asks for the missing info**: the model answers in text, asks something ("?" or a request like "boyunu ve kilonu yaz"), and the question is about a field that is really missing (age is not counted when the user already gave it).
-- **Tool ran + text answer**: the model's call ran without an error, the model wrote a text answer, and after `kalori_hesapla` the answer repeats the tool's calories and protein. This does not say the user got what they asked for.
-- **Request met**: also the right tool, every argument the user gave is in the call with the right value, nothing invented, and if the nutrition plan is more than 10 % off the calories the user asked for, the answer says so.
+- **Tool ran + text answer**: the model's call ran without an error, the model wrote a text answer, and after `kalori_hesapla` the answer repeats the tool's calories (as calories) and protein (as grams). This does not say the user got what they asked for.
+- **Request met**: also the right tool, every argument the user gave is in the call with the right value, nothing invented, the answer names at least one exercise or food from the tool result, and if the nutrition plan is more than 10 % off the calories the user asked for, the answer says so.
 
 v3 goes from 10/11 to 6/11 on "request met". The four runs that ran but failed: `kal-tam-2` sends `aktivite: orta` for "haftada 1-2 gün yürüyorum" (gold `az`), the tool computes from that, and the answer copies the wrong number correctly. `egz-tam-2` leaves out `seviye: baslangic` although the user said "yeni başladım". `bes-tam-1` / `bes-tam-2` ask for 2100 / 2900 kcal, the tool returns a plan of about 2450 kcal for both, and the answer does not mention the gap. Regression tests: [`tests/test_scenarios_e2e.py`](https://github.com/foqunty/fitkoc-finetune/blob/main/tests/test_scenarios_e2e.py). The calorie gap is planned for v4, see [`docs/v4_data_plan.md`](https://github.com/foqunty/fitkoc-finetune/blob/main/docs/v4_data_plan.md). Under the same rule base Qwen meets 2 of 11, so v3 still leads.
+
+**The app's system prompt.** The model was trained and evaluated with the system prompt of the training data ("Sen FitKoç adında ..."); the app now says "FitCoach" and adds who trained it. Running v3 on the 25 scenarios with the app's prompt ([`data/templates/system_prompt_app.txt`](https://github.com/foqunty/fitkoc-finetune/blob/main/data/templates/system_prompt_app.txt), [`results/scenarios/qwen3-4b-fitkoc_app-prompt.json`](https://github.com/foqunty/fitkoc-finetune/blob/main/results/scenarios/qwen3-4b-fitkoc_app-prompt.json)) gives the same numbers: 90.9% right tool, 6/8 asks for missing info, 10/11 ran, 6/11 request met.
 
 **What the two sets say together.** Base Qwen is careful: it asks for the missing info (8/8), but it also asks when everything is already given ("Cinsiyet: Erkek (zaten vermişsin, güzel) ..."), so it misses 8 of 11 calls in the scenarios. v3 picks the right tool when the info is there (8/8 on "info complete") and copies the tool's numbers into the answer, but it calls too early when info is missing. 31 of its 32 unnecessary calls on the test set are on turns where the coach asks for info, and it fills the gap with invented values (days, calorie targets, age/height/weight). The cause is in the training data: only 45 of 510 coach turns there are questions. The fix is in the v4 data plan; v4 has not been trained.
 
@@ -165,7 +180,7 @@ scripts/         validator, tool code, synthetic builder, evaluation (Colab + Ol
 notebooks/       Unsloth training notebook, evaluation notebook
 results/         loss plots, run settings, evaluation summaries, data checks, run metadata
 docs/            reading notes, token mask demo, v4 data plan
-tests/           scorer regression tests, training-text tests (python3 -m unittest discover -s tests)
+tests/           scorer regression tests, tool parity (217/217) + diet restriction tests, training-text tests (python3 -m unittest discover -s tests)
 ```
 
 ```bash
@@ -184,10 +199,10 @@ The tool-call test and the scenarios need only Ollama and the standard library. 
 
 - Trained on 277 synthetic conversations; phrasing outside that range can still trigger a wrong tool or a wrong argument.
 - Tool results come from small local databases, not from a nutritionist.
-- The name: the model was trained with "FitKoç" in its system prompt; the app, the Modelfile and the cards now call it **FitCoach**. A quick check after the rename (who are you, a greeting, a calorie request) behaved the same. All evaluation numbers were measured with the training prompt.
+- The name: the model was trained with "FitKoç" in its system prompt; the app, the Modelfile and the cards now call it **FitCoach**. All test-set numbers were measured with the training prompt; the 25 scenarios run with the app's prompt give the same numbers (see Results).
 - Not medical advice. The model is trained to refer injuries, medication, pregnancy and illness to a doctor.
 - The fine-tuned model calls tools too early when info is missing and fills the gap with invented values (see Results). v4 data plan: [`docs/v4_data_plan.md`](https://github.com/foqunty/fitkoc-finetune/blob/main/docs/v4_data_plan.md).
-- The hand-written test set is small and unbalanced (21 tool turns, 14 of them one tool). The balanced scenarios are AI-written. Text answers are not graded automatically.
+- The hand-written test set is small and unbalanced (21 tool turns, 14 of them one tool). The balanced scenarios are AI-written. Text answers are not graded automatically. A blind side-by-side sheet for the 79 text turns (base vs v3, model names hidden, random order per row) is made by [`scripts/blind_review.py`](https://github.com/foqunty/fitkoc-finetune/blob/main/scripts/blind_review.py); it is not filled in yet.
 - Test data check: no test conversation is a near-copy of a training conversation (highest character 3-gram similarity 0.38, [`results/data_checks.json`](https://github.com/foqunty/fitkoc-finetune/blob/main/results/data_checks.json)). Which tokens are trained: [`docs/token_mask_demo.md`](https://github.com/foqunty/fitkoc-finetune/blob/main/docs/token_mask_demo.md).
 
 ## License

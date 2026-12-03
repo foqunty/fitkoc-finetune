@@ -175,7 +175,7 @@ def format_error(ans):
     return None
 
 
-VKEY = "_v2_1"  # summary.json key suffix of the current scorer; "_v2" (and no suffix = v1) are kept as history
+VKEY = "_v2_2"  # summary.json key suffix of the current scorer; "_v2_1", "_v2" (and no suffix = v1) are kept as history
 
 
 def load_turns(test_file, limit=None):
@@ -304,8 +304,9 @@ def table():
     sums = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(OUT.glob("*/summary.json"))]
     sets = (("tool_call", "hand-written test set, tool results as written"),
             ("tool_call_live_tools", "same conversations, tool results from the current tool code"))
-    out = ["## Scorer v2.1 (2026-12-03)\n\nv2.1 = v2 plus: a request without \"?\" (\"boyunu ve kilonu yaz\") counts as a "
-           "follow-up question. Only the follow-up column differs from v2; v2 numbers stay in summary.json (key *_v2). "
+    out = ["## Scorer v2.2 (2026-12-03)\n\nv2.1 = v2 plus: a request without \"?\" (\"boyunu ve kilonu yaz\") counts as a "
+           "follow-up question. v2.2: result carried needs the calories written as calories and the protein as grams "
+           "(\"134 kalori, 2350 g protein\" no longer counts). Older numbers stay in summary.json (keys *_v2_1, *_v2). "
            "Text answers are not scored automatically (see metin_incelenen). "
            "Lenient arguments: a left-out optional field is not an error. Invented: model calls with a value "
            "nobody gave. Result carried: answers after kalori_hesapla that repeat its calories and protein."]

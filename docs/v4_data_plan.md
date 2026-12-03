@@ -27,10 +27,24 @@ Base Qwen has the opposite problem: it asks for the missing info in 8 of 8 "eksi
 
 ## How v4 will be judged
 
-Same scorer (v2.1), same three sets, reported next to v3, never mixed with scorer v1:
+Same scorer (v2.2), same three sets, reported next to v3, never mixed with scorer v1:
 
 - hand-written test set (both tool-result versions), unnecessary calls and invented values first
 - the 25 balanced scenarios, per type (`eksik`, `tam`, `opsiyon`, `sonuc`, `metin`), plus the end-to-end check with both results: "tool ran + text answer" (v3: 10/11) and "request met" (v3: 6/11)
-- text answers judged by a person with the review sheet (`metin_uygun_%`)
+- text answers judged by a person with the review sheet (`metin_uygun_%`), and blind side by side (base vs v3 now, v3 vs v4 later, model names hidden: `scripts/blind_review.py`)
 
 v4 is better than v3 only if unnecessary calls and invented values go down, "asks for the missing info" rises above 6/8 and "request met" above 6/11, **and** right tool on the "tam" scenarios stays at 8/8. Before v4, the 79 text turns of v3 should be judged by a person (sheet ready), so v4 can be compared on answer quality too.
+
+## Done before v4 (2026-12-03 evening)
+
+- Nutrition tool: the final menu is checked against every restriction (milk + egg gave curd cheese, vegan + egg too); ASCII spellings like `fistik` are recognised. Training tool calls still give their recorded results (217/217), so v3's data is unchanged.
+- Scorer v2.2: the final answer must name something from the tool result, keep calories and grams apart, and not negate the calorie gap.
+- The app's system prompt ("FitCoach") gives the same scenario numbers as the training prompt.
+
+## Still to do before training v4
+
+1. Make the 14 parallel `kalori_hesapla` + `beslenme_plani_olustur` calls sequential (item 2 above).
+2. Add the missing-info conversations (item 1 above).
+3. Fill the blind side-by-side sheet for the 79 text turns.
+4. Keep a final Turkish test set that nobody looks at while v4 is built, written by other people in their own words.
+5. Train v4 with the app's system prompt, so training and use match exactly.
