@@ -44,6 +44,46 @@ Base and fine-tuned models were run the same way: GGUF q4_k_m in Ollama on an Ap
 - **Week 4 benchmark**: my [Turkish summary + hallucination benchmark](https://github.com/foqunty/turkce-ozet-halusinasyon-benchmark), 150 questions, Week 4 prompt and scoring code. It checks whether fine-tuning broke a general skill.
 - **Format errors** are counted separately: broken tool-call JSON, unknown tool, arguments outside the schema, empty answers.
 
+### Scorer v2 (current, 2026-12-03)
+
+An outside review found two bugs in the first scorer: it accepted `gun_sayisi: 9` (the schema allows 1–7) and it counted any text answer without a tool call as "correct", even "Satrançta at L şeklinde gider" as a reply to "selam". [Scorer v2](scripts/eval_toolcall.py) checks schema ranges, no longer grades text answers automatically (they go to a [review sheet](scripts/eval_ollama.py) for a person), and adds three measures: **lenient arguments** (leaving out an optional field is not an error), **invented values** (a number, day or food in a call that nobody gave) and **result carried** (after `kalori_hesapla`, the answer repeats its calories and protein). Regression tests for both bugs: [`tests/`](tests/). The raw model outputs were scored again; no model was re-run for this table.
+
+**Hand-written test set** (100 turns, tool results recomputed with the current tool code so they match the app):
+
+| Model | Right tool | Right args (strict) | Right args (lenient) | Missed calls | Unnecessary calls | Follow-up question | Calls with invented values | Format errors |
+|---|---|---|---|---|---|---|---|---|
+| Qwen3-4B base | **71.4%** | 0% | 42.9% | 6 / 21 | **5 / 79** | **86.0%** | 16 / 20 | **0** |
+| Qwen3-4B + LoRA (v3) | 57.1% | **28.6%** | 42.9% | **4 / 21** | 32 / 79 | 25.6% | 19 / 49 | 2 |
+| Llama-3.2-3B base | 4.8% | 0% | 4.8% | 8 / 21 | 37 / 79 | 23.3% | 24 / 50 | 38 |
+| Llama-3.2-3B + LoRA | **52.4%** | **9.5%** | **38.1%** | **3 / 21** | **28 / 79** | **27.9%** | **7 / 46** | **11** |
+
+The test set is unbalanced: 14 of its 21 tool turns are `antrenman_programi_olustur` and only 1 is `egzersiz_ara`. So there is a second set.
+
+**Balanced scenarios** ([25 scenarios](data/eval_senaryolar.jsonl), written by an AI assistant for evaluation only and never trained on; every tool gets "info missing", "info complete" and "only the required field" cases, plus text-only turns). The end-to-end check runs the model's **own** tool call with the real tool code, feeds the result back and checks the final answer ([`scripts/eval_scenarios.py`](scripts/eval_scenarios.py), outputs in [`results/scenarios/`](results/scenarios/)):
+
+| Model | Right tool (11 calls) | Right args (lenient) | Missed calls | Unnecessary calls (14) | Asks a question when info is missing (8) | Calls with invented values | End-to-end OK (11) |
+|---|---|---|---|---|---|---|---|
+| Qwen3-4B base | 27.3% | 27.3% | 8 / 11 | **0 / 14** | **7 / 8** | 0 / 3 | 3 / 11 |
+| Qwen3-4B + LoRA (v3) | **90.9%** | **81.8%** | **1 / 11** | 2 / 14 | 4 / 8 | 1 / 12 | **10 / 11** |
+| Llama-3.2-3B base | 36.4% | 27.3% | 2 / 11 | 11 / 14 | 0 / 8 | 7 / 20 | 3 / 11 |
+| Llama-3.2-3B + LoRA | **81.8%** | **72.7%** | **0 / 11** | **5 / 14** | **1 / 8** | **3 / 16** | **8 / 11** |
+
+"Asks a question" counts answers with a "?"; two v3 answers ask in the imperative ("Kilonu, yaşını ... yaz") and are not counted. Both nutrition plans in the scenarios (targets 2100 and 2900 kcal) come back from the tool as a plan of about 2450 kcal, and no fine-tuned model mentions the gap. This is planned for v4, see [`docs/v4_data_plan.md`](docs/v4_data_plan.md).
+
+**What the two sets say together.** Base Qwen is careful: it asks a question when info is missing, but it also asks when everything is already given ("Cinsiyet: Erkek (zaten vermişsin, güzel) ..."), so it misses 8 of 11 calls in the scenarios. v3 makes the call when the info is there (8/8 on "info complete") and copies the tool's numbers into the answer, but it calls too early when info is missing. 30 of its 32 unnecessary calls on the test set are on turns where the coach should ask a question, and it fills the gap with invented values (days, calorie targets, age/height/weight). The cause is in the training data: only 45 of 510 coach turns there are questions. The fix is in the v4 data plan; v4 has not been trained.
+
+**Base vs v3, same scenario** (full outputs in `results/scenarios/`):
+
+| User | Qwen3-4B base | Qwen3-4B + LoRA (v3) |
+|---|---|---|
+| "Erkeğim, 28 yaşındayım, 182 boy 84 kilo. Haftada 3-4 gün spor yapıyorum, kilo vermek istiyorum. Kalorimi hesaplar mısın?" | Lists the data back and asks for it again: "Cinsiyet: Erkek (zaten vermişsin, güzel) · Yaş: 28 (vermişsin) ..." No tool call. | `kalori_hesapla(erkek, 28, 182, 84, orta, kilo_ver)` → tool: 2350 kcal, 134 g protein → "Kilo vermek için günde yaklaşık 2350 kalori kanka, protein 134 g." |
+| "Kas yapmak istiyorum, salona yazıldım, program lazım" | Asks for level, equipment and days. ✓ | `antrenman_programi_olustur(gun_sayisi=4, ...)`: 4 days were never said ✗ |
+| "Günde 2100 kalorilik, 4 öğünlük bir beslenme planı yazar mısın?" | `beslenme_plani_olustur(2100, 4)` ✓ | `beslenme_plani_olustur(2100, 4)` ✓; the plan is ≈2450 kcal and the answer does not say so ✗ |
+
+### Scorer v1 (history, published on 2026-12-03 morning)
+
+Kept as it was published. Do not compare these numbers with scorer v2: v1 counted every text answer without a call as correct. Tool and argument columns are the same under both scorers because no model output hit a schema range.
+
 | Model | Right tool | Right arguments | Unnecessary calls | Missed calls | Format errors (tool) | Week 4 bench | Made-up numbers (bench) |
 |---|---|---|---|---|---|---|---|
 | Qwen3-4B base | **71.4%** | 0% | **4 / 79** | 6 / 21 | **0** | 2.0% | 43% |
@@ -59,7 +99,7 @@ Base and fine-tuned models were run the same way: GGUF q4_k_m in Ollama on an Ap
 - **Week 4 benchmark.** Base Qwen3-4B (q4) rewrites the facts it should keep: 43% of its summaries contain a number that is not in the text ("10 Kasım 2026" → "2027") and it drops names ("Defne Ertaş" → "bir görevli"). After fine-tuning, made-up numbers fall to 3% and accuracy rises from 2% to 15.3%. The training data teaches the model to copy numbers from a tool result into the answer word for word, which carries over to summaries. Llama lost 7.4 points (58.7% → 51.3%): the usual cost of fine-tuning a small model on a narrow task, like the MIHENK and TR-MMLU examples in the course.
 - Base Llama's 58.7% matches the 59% measured for the same model in Week 4, which is a check that the evaluation is set up the same way.
 
-Per-run numbers: [`results/ollama/`](results/ollama/). The answers themselves contain text from the hidden Week 4 set and are not published.
+Per-run numbers, both scorers: [`results/ollama/table.md`](results/ollama/table.md). Exact model digests, data and code revisions: [`results/run_metadata.json`](results/run_metadata.json). The answers themselves contain text from the hidden Week 4 set and are not published.
 
 ## Data
 
@@ -101,21 +141,31 @@ Settings shared by all runs: QLoRA on all attention and MLP projections, max_seq
 data/            hand-written set, synthetic sources, tool schemas, tool databases, review
 scripts/         validator, tool code, synthetic builder, evaluation (Colab + Ollama)
 notebooks/       Unsloth training notebook, evaluation notebook
-results/         loss plots, run settings, evaluation summaries
-docs/            reading notes (Unsloth guide, open-instruct / Tülu 3)
+results/         loss plots, run settings, evaluation summaries, data checks, run metadata
+docs/            reading notes, token mask demo, v4 data plan
+tests/           scorer regression tests, training-text tests (python3 -m unittest discover -s tests)
 ```
 
 ```bash
 python3 scripts/txt2jsonl.py --check data/sentetik.jsonl                    # validate a dataset
 python3 scripts/build_sentetik.py                                           # rebuild the synthetic set
-python3 scripts/eval_ollama.py --name ft --model hf.co/foqunty/fitkoc-qwen-gguf:Q4_K_M   # evaluate
+python3 scripts/eval_ollama.py --name ft --model hf.co/foqunty/fitkoc-qwen-gguf:Q4_K_M --tool-only   # tool-call test
+python3 scripts/eval_scenarios.py --name ft --model hf.co/foqunty/fitkoc-qwen-gguf:Q4_K_M   # scenarios + end-to-end
+python3 scripts/eval_ollama.py --rescore                                    # score saved outputs again
+python3 scripts/check_training_data.py                                      # leakage check + v4 split
+python3 -m unittest discover -s tests                                       # tests
 ```
+
+The tool-call test and the scenarios need only Ollama and the standard library. The Week 4 benchmark part needs the Week 4 checkout (`WEEK4_DIR`).
 
 ## Limitations
 
 - Trained on 277 synthetic conversations; phrasing outside that range can still trigger a wrong tool or a wrong argument.
 - Tool results come from small local databases, not from a nutritionist.
 - Not medical advice. The model is trained to refer injuries, medication, pregnancy and illness to a doctor.
+- The fine-tuned model calls tools too early when info is missing and fills the gap with invented values (see Results). v4 data plan: [`docs/v4_data_plan.md`](docs/v4_data_plan.md).
+- The hand-written test set is small and unbalanced (21 tool turns, 14 of them one tool). The balanced scenarios are AI-written. Text answers are not graded automatically.
+- Test data check: no test conversation is a near-copy of a training conversation (highest character 3-gram similarity 0.38, [`results/data_checks.json`](results/data_checks.json)). Which tokens are trained: [`docs/token_mask_demo.md`](docs/token_mask_demo.md).
 
 ## License
 

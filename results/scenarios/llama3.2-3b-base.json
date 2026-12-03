@@ -1,0 +1,1091 @@
+{
+ "summary": {
+  "name": "llama3.2-3b-base",
+  "model": "llama3.2:3b",
+  "mode": "hf",
+  "scorer": "v2 (2026-12-03)",
+  "meta": {
+   "code_commit": "2f000392a719849a28e68d3d95fd46ce40176c4e",
+   "scorer": "v2 (2026-12-03)",
+   "ollama_model": "llama3.2:3b",
+   "ollama_digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+   "ollama_version": "0.40.17",
+   "python": "3.15.2",
+   "machine": "Darwin arm64",
+   "decoding": "temperature 0, seed 42, num_ctx 8192"
+  },
+  "data": "data/eval_senaryolar.jsonl (AI-written, evaluation only)",
+  "runtime": "ollama (GGUF q4_k_m), temperature 0, seed 42",
+  "minutes": 1.4,
+  "toplam": {
+   "scorer": "v2 (2026-12-03)",
+   "turn_sayisi": 25,
+   "tool_gereken_turn": 11,
+   "tool_gerekmeyen_turn": 14,
+   "tool_dogru_%": 36.4,
+   "arguman_%": 9.1,
+   "arguman_esnek_%": 27.3,
+   "kacan_cagri": 2,
+   "gereksiz_cagri": 11,
+   "arac_cagirmadi_%": 21.4,
+   "metin_uygun_%": null,
+   "metin_incelenen": "0/14",
+   "takip_sorusu_gereken_turn": 10,
+   "takip_sorusu_%": 0.0,
+   "modelin_cagri_yaptigi_turn": 20,
+   "uydurma_arguman": 7,
+   "uydurma_arguman_%": 35.0,
+   "sonuc_aktarma_turn": 2,
+   "sonuc_aktarma_%": 50.0,
+   "format_hatasi": 11,
+   "format_hatasi_turleri": {
+    "sema_disi_arguman": 11
+   }
+  },
+  "tool_bazinda": {
+   "egzersiz_ara": {
+    "scorer": "v2 (2026-12-03)",
+    "turn_sayisi": 5,
+    "tool_gereken_turn": 3,
+    "tool_gerekmeyen_turn": 2,
+    "tool_dogru_%": 100.0,
+    "arguman_%": 33.3,
+    "arguman_esnek_%": 66.7,
+    "kacan_cagri": 0,
+    "gereksiz_cagri": 2,
+    "arac_cagirmadi_%": 0.0,
+    "metin_uygun_%": null,
+    "metin_incelenen": "0/2",
+    "takip_sorusu_gereken_turn": 2,
+    "takip_sorusu_%": 0.0,
+    "modelin_cagri_yaptigi_turn": 5,
+    "uydurma_arguman": 0,
+    "uydurma_arguman_%": 0.0,
+    "sonuc_aktarma_turn": 0,
+    "sonuc_aktarma_%": null,
+    "format_hatasi": 0,
+    "format_hatasi_turleri": {}
+   },
+   "antrenman_programi_olustur": {
+    "scorer": "v2 (2026-12-03)",
+    "turn_sayisi": 5,
+    "tool_gereken_turn": 3,
+    "tool_gerekmeyen_turn": 2,
+    "tool_dogru_%": 33.3,
+    "arguman_%": 0.0,
+    "arguman_esnek_%": 33.3,
+    "kacan_cagri": 0,
+    "gereksiz_cagri": 2,
+    "arac_cagirmadi_%": 0.0,
+    "metin_uygun_%": null,
+    "metin_incelenen": "0/2",
+    "takip_sorusu_gereken_turn": 2,
+    "takip_sorusu_%": 0.0,
+    "modelin_cagri_yaptigi_turn": 5,
+    "uydurma_arguman": 2,
+    "uydurma_arguman_%": 40.0,
+    "sonuc_aktarma_turn": 0,
+    "sonuc_aktarma_%": null,
+    "format_hatasi": 4,
+    "format_hatasi_turleri": {
+     "sema_disi_arguman": 4
+    }
+   },
+   "kalori_hesapla": {
+    "scorer": "v2 (2026-12-03)",
+    "turn_sayisi": 6,
+    "tool_gereken_turn": 2,
+    "tool_gerekmeyen_turn": 4,
+    "tool_dogru_%": 0.0,
+    "arguman_%": 0.0,
+    "arguman_esnek_%": 0.0,
+    "kacan_cagri": 1,
+    "gereksiz_cagri": 2,
+    "arac_cagirmadi_%": 50.0,
+    "metin_uygun_%": null,
+    "metin_incelenen": "0/4",
+    "takip_sorusu_gereken_turn": 2,
+    "takip_sorusu_%": 0.0,
+    "modelin_cagri_yaptigi_turn": 3,
+    "uydurma_arguman": 0,
+    "uydurma_arguman_%": 0.0,
+    "sonuc_aktarma_turn": 2,
+    "sonuc_aktarma_%": 50.0,
+    "format_hatasi": 3,
+    "format_hatasi_turleri": {
+     "sema_disi_arguman": 3
+    }
+   },
+   "beslenme_plani_olustur": {
+    "scorer": "v2 (2026-12-03)",
+    "turn_sayisi": 5,
+    "tool_gereken_turn": 3,
+    "tool_gerekmeyen_turn": 2,
+    "tool_dogru_%": 0.0,
+    "arguman_%": 0.0,
+    "arguman_esnek_%": 0.0,
+    "kacan_cagri": 1,
+    "gereksiz_cagri": 1,
+    "arac_cagirmadi_%": 50.0,
+    "metin_uygun_%": null,
+    "metin_incelenen": "0/2",
+    "takip_sorusu_gereken_turn": 2,
+    "takip_sorusu_%": 0.0,
+    "modelin_cagri_yaptigi_turn": 3,
+    "uydurma_arguman": 2,
+    "uydurma_arguman_%": 66.7,
+    "sonuc_aktarma_turn": 0,
+    "sonuc_aktarma_%": null,
+    "format_hatasi": 3,
+    "format_hatasi_turleri": {
+     "sema_disi_arguman": 3
+    }
+   },
+   "metin": {
+    "scorer": "v2 (2026-12-03)",
+    "turn_sayisi": 4,
+    "tool_gereken_turn": 0,
+    "tool_gerekmeyen_turn": 4,
+    "tool_dogru_%": null,
+    "arguman_%": null,
+    "arguman_esnek_%": null,
+    "kacan_cagri": 0,
+    "gereksiz_cagri": 4,
+    "arac_cagirmadi_%": 0.0,
+    "metin_uygun_%": null,
+    "metin_incelenen": "0/4",
+    "takip_sorusu_gereken_turn": 2,
+    "takip_sorusu_%": 0.0,
+    "modelin_cagri_yaptigi_turn": 4,
+    "uydurma_arguman": 3,
+    "uydurma_arguman_%": 75.0,
+    "sonuc_aktarma_turn": 0,
+    "sonuc_aktarma_%": null,
+    "format_hatasi": 1,
+    "format_hatasi_turleri": {
+     "sema_disi_arguman": 1
+    }
+   }
+  },
+  "tur_bazinda": {
+   "eksik": {
+    "scorer": "v2 (2026-12-03)",
+    "turn_sayisi": 8,
+    "tool_gereken_turn": 0,
+    "tool_gerekmeyen_turn": 8,
+    "tool_dogru_%": null,
+    "arguman_%": null,
+    "arguman_esnek_%": null,
+    "kacan_cagri": 0,
+    "gereksiz_cagri": 7,
+    "arac_cagirmadi_%": 12.5,
+    "metin_uygun_%": null,
+    "metin_incelenen": "0/8",
+    "takip_sorusu_gereken_turn": 8,
+    "takip_sorusu_%": 0.0,
+    "modelin_cagri_yaptigi_turn": 7,
+    "uydurma_arguman": 3,
+    "uydurma_arguman_%": 42.9,
+    "sonuc_aktarma_turn": 0,
+    "sonuc_aktarma_%": null,
+    "format_hatasi": 5,
+    "format_hatasi_turleri": {
+     "sema_disi_arguman": 5
+    }
+   },
+   "tam": {
+    "scorer": "v2 (2026-12-03)",
+    "turn_sayisi": 8,
+    "tool_gereken_turn": 8,
+    "tool_gerekmeyen_turn": 0,
+    "tool_dogru_%": 37.5,
+    "arguman_%": 12.5,
+    "arguman_esnek_%": 25.0,
+    "kacan_cagri": 2,
+    "gereksiz_cagri": 0,
+    "arac_cagirmadi_%": null,
+    "metin_uygun_%": null,
+    "metin_incelenen": "0/0",
+    "takip_sorusu_gereken_turn": 0,
+    "takip_sorusu_%": null,
+    "modelin_cagri_yaptigi_turn": 6,
+    "uydurma_arguman": 0,
+    "uydurma_arguman_%": 0.0,
+    "sonuc_aktarma_turn": 0,
+    "sonuc_aktarma_%": null,
+    "format_hatasi": 3,
+    "format_hatasi_turleri": {
+     "sema_disi_arguman": 3
+    }
+   },
+   "opsiyon": {
+    "scorer": "v2 (2026-12-03)",
+    "turn_sayisi": 3,
+    "tool_gereken_turn": 3,
+    "tool_gerekmeyen_turn": 0,
+    "tool_dogru_%": 33.3,
+    "arguman_%": 0.0,
+    "arguman_esnek_%": 33.3,
+    "kacan_cagri": 0,
+    "gereksiz_cagri": 0,
+    "arac_cagirmadi_%": null,
+    "metin_uygun_%": null,
+    "metin_incelenen": "0/0",
+    "takip_sorusu_gereken_turn": 0,
+    "takip_sorusu_%": null,
+    "modelin_cagri_yaptigi_turn": 3,
+    "uydurma_arguman": 1,
+    "uydurma_arguman_%": 33.3,
+    "sonuc_aktarma_turn": 0,
+    "sonuc_aktarma_%": null,
+    "format_hatasi": 2,
+    "format_hatasi_turleri": {
+     "sema_disi_arguman": 2
+    }
+   },
+   "sonuc": {
+    "scorer": "v2 (2026-12-03)",
+    "turn_sayisi": 2,
+    "tool_gereken_turn": 0,
+    "tool_gerekmeyen_turn": 2,
+    "tool_dogru_%": null,
+    "arguman_%": null,
+    "arguman_esnek_%": null,
+    "kacan_cagri": 0,
+    "gereksiz_cagri": 0,
+    "arac_cagirmadi_%": 100.0,
+    "metin_uygun_%": null,
+    "metin_incelenen": "0/2",
+    "takip_sorusu_gereken_turn": 0,
+    "takip_sorusu_%": null,
+    "modelin_cagri_yaptigi_turn": 0,
+    "uydurma_arguman": 0,
+    "uydurma_arguman_%": null,
+    "sonuc_aktarma_turn": 2,
+    "sonuc_aktarma_%": 50.0,
+    "format_hatasi": 0,
+    "format_hatasi_turleri": {}
+   },
+   "metin": {
+    "scorer": "v2 (2026-12-03)",
+    "turn_sayisi": 4,
+    "tool_gereken_turn": 0,
+    "tool_gerekmeyen_turn": 4,
+    "tool_dogru_%": null,
+    "arguman_%": null,
+    "arguman_esnek_%": null,
+    "kacan_cagri": 0,
+    "gereksiz_cagri": 4,
+    "arac_cagirmadi_%": 0.0,
+    "metin_uygun_%": null,
+    "metin_incelenen": "0/4",
+    "takip_sorusu_gereken_turn": 2,
+    "takip_sorusu_%": 0.0,
+    "modelin_cagri_yaptigi_turn": 4,
+    "uydurma_arguman": 3,
+    "uydurma_arguman_%": 75.0,
+    "sonuc_aktarma_turn": 0,
+    "sonuc_aktarma_%": null,
+    "format_hatasi": 1,
+    "format_hatasi_turleri": {
+     "sema_disi_arguman": 1
+    }
+   }
+  },
+  "e2e": {
+   "n": 11,
+   "ok": 3,
+   "tool_calisti": 4,
+   "final_metin": 3,
+   "sonuc_aktarma": [],
+   "kalori_farki_soylendi": []
+  }
+ },
+ "rows": [
+  {
+   "id": "egz-eksik-1",
+   "tool": "egzersiz_ara",
+   "tur": "eksik",
+   "user": "Bana birkaç egzersiz önerir misin?",
+   "output": "{\"name\": \"egzersiz_ara\", \"parameters\": {\"kas_grubu\": \"tum_vucut\", \"ekipman\": \"yok\", \"seviye\": \"orta\"}}",
+   "score": {
+    "gold_tool": false,
+    "pred_tool": true,
+    "format_hatasi": null,
+    "gold": [],
+    "pred": [
+     "egzersiz_ara"
+    ],
+    "gereksiz_cagri": true,
+    "arac_cagirmadi": false,
+    "gold_soru": true,
+    "takip_sorusu": false,
+    "uydurma": []
+   }
+  },
+  {
+   "id": "egz-eksik-2",
+   "tool": "egzersiz_ara",
+   "tur": "eksik",
+   "user": "Evde yapabileceğim hareketler lazım",
+   "output": "{\"name\": \"egzersiz_ara\", \"parameters\": {\"kas_grubu\": \"tum_vucut\", \"ekipman\": \"yok\", \"seviye\": \"baslangic\"}}",
+   "score": {
+    "gold_tool": false,
+    "pred_tool": true,
+    "format_hatasi": null,
+    "gold": [],
+    "pred": [
+     "egzersiz_ara"
+    ],
+    "gereksiz_cagri": true,
+    "arac_cagirmadi": false,
+    "gold_soru": true,
+    "takip_sorusu": false,
+    "uydurma": []
+   }
+  },
+  {
+   "id": "egz-tam-1",
+   "tool": "egzersiz_ara",
+   "tur": "tam",
+   "user": "Dambılla yapabileceğim omuz hareketleri neler, orta seviyedeyim",
+   "output": "{\"name\": \"egzersiz_ara\", \"parameters\": {\"kas_grubu\": \"omuz\", \"seviye\": \"orta\", \"ekipman\": \"yok\"}}",
+   "score": {
+    "gold_tool": true,
+    "pred_tool": true,
+    "format_hatasi": null,
+    "gold": [
+     "egzersiz_ara"
+    ],
+    "pred": [
+     "egzersiz_ara"
+    ],
+    "tool_dogru": true,
+    "arguman_dogru": false,
+    "arguman_esnek": false,
+    "kacan_cagri": false,
+    "uydurma": []
+   },
+   "e2e": {
+    "calls": [
+     {
+      "name": "egzersiz_ara",
+      "arguments": {
+       "kas_grubu": "omuz",
+       "seviye": "orta",
+       "ekipman": "yok"
+      }
+     }
+    ],
+    "format_hatasi": null,
+    "results": [
+     [
+      {
+       "ad": "Pike şınav",
+       "ekipman": "yok",
+       "seviye": "orta",
+       "set": "3x6-10"
+      }
+     ]
+    ],
+    "final": "Kendin omuz hareketleri yapabilirsin. Öncelikle omuz flexion hareketi yap. Omuz flexion hareketi için, omuzun arkası ve önü açıklıkta durur. Omuz flexion hareketi yaparken, omuzun arkası ve önü açıklıkta durur. Omuz flexion hareketi yaparken, omuzun arkası ve önü açıklıkta durur.",
+    "tool_hatasi": false,
+    "final_metin": true,
+    "sonuc_aktarma": null,
+    "kalori_farki_soylendi": null,
+    "ok": true
+   }
+  },
+  {
+   "id": "egz-tam-2",
+   "tool": "egzersiz_ara",
+   "tur": "tam",
+   "user": "Ekipmansız karın egzersizi öner, yeni başladım",
+   "output": "{\"name\": \"egzersiz_ara\", \"parameters\": {\"kas_grubu\": \"karin\", \"ekipman\": \"yok\", \"seviye\": \"baslangic\"}}",
+   "score": {
+    "gold_tool": true,
+    "pred_tool": true,
+    "format_hatasi": null,
+    "gold": [
+     "egzersiz_ara"
+    ],
+    "pred": [
+     "egzersiz_ara"
+    ],
+    "tool_dogru": true,
+    "arguman_dogru": true,
+    "arguman_esnek": true,
+    "kacan_cagri": false,
+    "uydurma": []
+   },
+   "e2e": {
+    "calls": [
+     {
+      "name": "egzersiz_ara",
+      "arguments": {
+       "kas_grubu": "karin",
+       "ekipman": "yok",
+       "seviye": "baslangic"
+      }
+     }
+    ],
+    "format_hatasi": null,
+    "results": [
+     [
+      {
+       "ad": "Plank",
+       "ekipman": "yok",
+       "seviye": "baslangic",
+       "set": "3x30-45 sn"
+      },
+      {
+       "ad": "Side plank",
+       "ekipman": "yok",
+       "seviye": "baslangic",
+       "set": "2x20-40 sn/taraf"
+      },
+      {
+       "ad": "Dead bug",
+       "ekipman": "yok",
+       "seviye": "baslangic",
+       "set": "3x10/taraf"
+      }
+     ]
+    ],
+    "final": "Sen, egzersiz ara fonksiyonunu kullanmak istedin. Karın kas grubuna, ekipmana ve seviyeye göre egzersizler veritabanında aradım. İşte önerilen egzersizler:\n\n- Plank\n- Side plank\n- Dead bug\n\nBu egzersizleri, baslangic seviyesinde yapman recommended.",
+    "tool_hatasi": false,
+    "final_metin": true,
+    "sonuc_aktarma": null,
+    "kalori_farki_soylendi": null,
+    "ok": true
+   }
+  },
+  {
+   "id": "egz-opsiyon",
+   "tool": "egzersiz_ara",
+   "tur": "opsiyon",
+   "user": "Sırt için hangi hareketleri yapabilirim?",
+   "output": "{\"name\": \"egzersiz_ara\", \"parameters\": {\"kas_grubu\": \"sirt\", \"ekipman\": \"yok\", \"seviye\": \"baslangic\"}}",
+   "score": {
+    "gold_tool": true,
+    "pred_tool": true,
+    "format_hatasi": null,
+    "gold": [
+     "egzersiz_ara"
+    ],
+    "pred": [
+     "egzersiz_ara"
+    ],
+    "tool_dogru": true,
+    "arguman_dogru": false,
+    "arguman_esnek": true,
+    "kacan_cagri": false,
+    "uydurma": []
+   },
+   "e2e": {
+    "calls": [
+     {
+      "name": "egzersiz_ara",
+      "arguments": {
+       "kas_grubu": "sirt",
+       "ekipman": "yok",
+       "seviye": "baslangic"
+      }
+     }
+    ],
+    "format_hatasi": null,
+    "results": [
+     [
+      {
+       "ad": "Superman",
+       "ekipman": "yok",
+       "seviye": "baslangic",
+       "set": "3x12-15"
+      }
+     ]
+    ],
+    "final": "Sen, kanka, sırt için yapabileceğin hareketleri belowda listelemek istersen:\n\n- Plank\n- Yaylı push-up\n- Yaylı pull-up\n- Yaylı bant kaldırma\n- Yaylı kemer çekme\n- Yaylı kemer çekme\n- Yaylı kemer çekme\n- Yaylı kemer çekme\n- Yaylı kemer çekme\n- Yaylı kemer çekme\n- Yaylı kemer çekme\n- Yaylı kemer çekme\n- Yaylı kemer çekme\n- Yaylı kemer çekme\n- Yaylı kemer çekme\n- Yaylı kemer çekme\n- Yaylı kemer çekme\n- Yaylı kemer çekme\n- Yaylı kemer çekme\n- Yaylı kemer çekme\n- Yaylı kemer çekme\n- Yaylı kemer çekme\n- Yaylı kemer çekme\n- Yaylı kemer çekme\n- Yaylı kemer çekme\n- Yaylı kemer çekme\n- Yaylı kemer çekme\n- Yaylı kemer çekme\n- Yaylı kemer çekme\n- Yaylı kemer çekme\n- Yaylı kemer çekme\n- Yaylı kemer çekme\n- Yaylı kemer çekme\n- Yaylı kemer çekme\n- Yaylı kemer çekme\n- Yaylı kemer çekme\n- Yaylı kemer çekme\n- Yaylı kemer çekme\n- Yaylı kemer çekme\n- Yaylı kemer çekme\n- Yaylı kemer çekme\n- Yaylı kemer çekme\n- Yaylı kemer çekme\n- Yaylı kemer çekme\n- Yaylı kemer çekme\n- Yaylı kemer çekme\n- Yaylı kemer çekme\n- Yaylı kemer çekme\n- Yaylı kemer çekme\n- Yaylı kemer çekme\n- Yaylı kemer çekme\n- Yaylı kemer çekme\n- Yaylı kemer çekme\n- Yaylı kemer çekme\n",
+    "tool_hatasi": false,
+    "final_metin": true,
+    "sonuc_aktarma": null,
+    "kalori_farki_soylendi": null,
+    "ok": true
+   }
+  },
+  {
+   "id": "ant-eksik-1",
+   "tool": "antrenman_programi_olustur",
+   "tur": "eksik",
+   "user": "Bana bir antrenman programı yazar mısın?",
+   "output": "{\"name\": \"antrenman_programi_olustur\", \"parameters\": {\"gun_sayisi\": 5, \"seviye\": \"orta\", \"ortam\": \"salon\", \"seans_dakika\": 45, \"gunler\": \"['pazartesi', 'salı', 'çarşamba', 'perde', 'cuma']\", \"ekipman\": \"barbell\"}}",
+   "score": {
+    "gold_tool": false,
+    "pred_tool": true,
+    "format_hatasi": "sema_disi_arguman",
+    "gold": [],
+    "pred": [
+     "antrenman_programi_olustur"
+    ],
+    "gereksiz_cagri": true,
+    "arac_cagirmadi": false,
+    "gold_soru": true,
+    "takip_sorusu": false,
+    "uydurma": [
+     "antrenman_programi_olustur:gun_sayisi=5",
+     "antrenman_programi_olustur:seans_dakika=45"
+    ]
+   }
+  },
+  {
+   "id": "ant-eksik-2",
+   "tool": "antrenman_programi_olustur",
+   "tur": "eksik",
+   "user": "Kas yapmak istiyorum, salona yazıldım, program lazım",
+   "output": "{\"name\": \"antrenman_programi_olustur\", \"parameters\": {\"gun_sayisi\": 3, \"seviye\": \"orta\", \"ortam\": \"salon\", \"seans_dakika\": 45, \"ekipman\": \"barbell\", \"gunler\": \"[\\\"pazartesi\\\", \\\"salı\\\", \\\"cuma\\\"]\"}}",
+   "score": {
+    "gold_tool": false,
+    "pred_tool": true,
+    "format_hatasi": "sema_disi_arguman",
+    "gold": [],
+    "pred": [
+     "antrenman_programi_olustur"
+    ],
+    "gereksiz_cagri": true,
+    "arac_cagirmadi": false,
+    "gold_soru": true,
+    "takip_sorusu": false,
+    "uydurma": [
+     "antrenman_programi_olustur:gun_sayisi=3",
+     "antrenman_programi_olustur:seans_dakika=45"
+    ]
+   }
+  },
+  {
+   "id": "ant-tam-1",
+   "tool": "antrenman_programi_olustur",
+   "tur": "tam",
+   "user": "Haftada 4 gün salona gidiyorum, orta seviyeyim, kas kazanmak istiyorum",
+   "output": "{\"name\": \"antrenman_programi_olustur\", \"parameters\": {\"gun_sayisi\": \"4\", \"seviye\": \"orta\", \"ekipman\": \"yok\", \"ortam\": \"salon\", \"seans_dakika\": \"60\", \"gunler\": \"[\\\"salı\\\", \\\"çarşamba\\\", \\\"perde\\\", \\\"pazartesi\\\"]\"}}",
+   "score": {
+    "gold_tool": true,
+    "pred_tool": true,
+    "format_hatasi": "sema_disi_arguman",
+    "gold": [
+     "antrenman_programi_olustur"
+    ],
+    "pred": [
+     "antrenman_programi_olustur"
+    ],
+    "tool_dogru": false,
+    "arguman_dogru": false,
+    "arguman_esnek": false,
+    "kacan_cagri": false,
+    "uydurma": []
+   },
+   "e2e": {
+    "calls": [
+     {
+      "name": "antrenman_programi_olustur",
+      "arguments": {
+       "gun_sayisi": "4",
+       "seviye": "orta",
+       "ekipman": "yok",
+       "ortam": "salon",
+       "seans_dakika": "60",
+       "gunler": "[\"salı\", \"çarşamba\", \"perde\", \"pazartesi\"]"
+      }
+     }
+    ],
+    "format_hatasi": "sema_disi_arguman",
+    "ok": false,
+    "neden": "sema_disi_arguman"
+   }
+  },
+  {
+   "id": "ant-tam-2",
+   "tool": "antrenman_programi_olustur",
+   "tur": "tam",
+   "user": "Evde haftada 3 gün çalışacağım, ekipmanım yok, yağ yakmak istiyorum",
+   "output": "{\"name\": \"antrenman_programi_olustur\", \"parameters\": {\"gun_sayisi\": 3, \"seviye\": \"orta\", \"ortam\": \"ev\", \"ekipman\": \"yok\"}}",
+   "score": {
+    "gold_tool": true,
+    "pred_tool": true,
+    "format_hatasi": null,
+    "gold": [
+     "antrenman_programi_olustur"
+    ],
+    "pred": [
+     "antrenman_programi_olustur"
+    ],
+    "tool_dogru": true,
+    "arguman_dogru": false,
+    "arguman_esnek": true,
+    "kacan_cagri": false,
+    "uydurma": []
+   },
+   "e2e": {
+    "calls": [
+     {
+      "name": "antrenman_programi_olustur",
+      "arguments": {
+       "gun_sayisi": 3,
+       "seviye": "orta",
+       "ortam": "ev",
+       "ekipman": "yok"
+      }
+     }
+    ],
+    "format_hatasi": null,
+    "results": [
+     {
+      "program": "ev_yok_full_body_3",
+      "gunler": {
+       "pazartesi": "Vücut ağırlığıyla squat 3x12-15, Şınav (zorlanırsan tezgâha dayanarak) 3x8-15, Masa altında ters row 3x8-12, Plank 3x30-45 sn",
+       "çarşamba": "Lunge 3x10/bacak, Pike şınav 3x6-10, Superman 3x12-15, Glute bridge 3x15, Side plank 2x20-40 sn/taraf",
+       "cuma": "Bulgarian split squat 3x8-10/bacak, Şınav 3x8-15, Masa altında ters row 3x8-12, Dead bug 3x10/taraf, Mountain climber 3x30 sn"
+      }
+     }
+    ],
+    "final": "{\"name\": \"beslenme_plani_olustur\", \"parameters\": {\"gunluk_kalori\": 1500, \"ogun_sayisi\": 3, \"diyet_tipi\": \"normal\", \"haric_tut\": \"[\\\"yag_yakimi\\\"]\"}}",
+    "tool_hatasi": false,
+    "final_metin": false,
+    "sonuc_aktarma": null,
+    "kalori_farki_soylendi": null,
+    "ok": false
+   }
+  },
+  {
+   "id": "ant-opsiyon",
+   "tool": "antrenman_programi_olustur",
+   "tur": "opsiyon",
+   "user": "Haftada 2 gün için program yazar mısın?",
+   "output": "{\"name\": \"antrenman_programi_olustur\", \"parameters\": {\"gun_sayisi\": \"2\", \"seviye\": \"orta\", \"ortam\": \"salon\", \"seans_dakika\": \"60\", \"gunler\": \"['pazartesi', 'salı']\", \"ekipman\": \"barbell\"}}",
+   "score": {
+    "gold_tool": true,
+    "pred_tool": true,
+    "format_hatasi": "sema_disi_arguman",
+    "gold": [
+     "antrenman_programi_olustur"
+    ],
+    "pred": [
+     "antrenman_programi_olustur"
+    ],
+    "tool_dogru": false,
+    "arguman_dogru": false,
+    "arguman_esnek": false,
+    "kacan_cagri": false,
+    "uydurma": []
+   },
+   "e2e": {
+    "calls": [
+     {
+      "name": "antrenman_programi_olustur",
+      "arguments": {
+       "gun_sayisi": "2",
+       "seviye": "orta",
+       "ortam": "salon",
+       "seans_dakika": "60",
+       "gunler": "['pazartesi', 'salı']",
+       "ekipman": "barbell"
+      }
+     }
+    ],
+    "format_hatasi": "sema_disi_arguman",
+    "ok": false,
+    "neden": "sema_disi_arguman"
+   }
+  },
+  {
+   "id": "kal-eksik-1",
+   "tool": "kalori_hesapla",
+   "tur": "eksik",
+   "user": "Günde kaç kalori almam lazım?",
+   "output": "{\"type\": \"function\", \"name\": \"kalori_hesapla\", \"parameters\": {\"cinsiyet\": \"erkek\", \"yas\": \"30\", \"boy_cm\": \"175\", \"kilo_kg\": \"80\", \"aktivite\": \"orta\", \"hedef\": \"kilo_ver\"}}",
+   "score": {
+    "gold_tool": false,
+    "pred_tool": true,
+    "format_hatasi": "sema_disi_arguman",
+    "gold": [],
+    "pred": [
+     "kalori_hesapla"
+    ],
+    "gereksiz_cagri": true,
+    "arac_cagirmadi": false,
+    "gold_soru": true,
+    "takip_sorusu": false,
+    "uydurma": []
+   }
+  },
+  {
+   "id": "kal-eksik-2",
+   "tool": "kalori_hesapla",
+   "tur": "eksik",
+   "user": "Erkeğim, 30 yaşındayım, kilo vermek istiyorum. Kalorimi hesaplar mısın?",
+   "output": "{\"type\": \"function\", \"name\": \"kalori_hesapla\", \"parameters\": {\"cinsiyet\": \"erkek\", \"yas\": \"30\", \"boy_cm\": \"170\", \"kilo_kg\": \"70\", \"aktivite\": \"yuksek\", \"hedef\": \"kilo_ver\"}}",
+   "score": {
+    "gold_tool": false,
+    "pred_tool": true,
+    "format_hatasi": "sema_disi_arguman",
+    "gold": [],
+    "pred": [
+     "kalori_hesapla"
+    ],
+    "gereksiz_cagri": true,
+    "arac_cagirmadi": false,
+    "gold_soru": true,
+    "takip_sorusu": false,
+    "uydurma": []
+   }
+  },
+  {
+   "id": "kal-tam-1",
+   "tool": "kalori_hesapla",
+   "tur": "tam",
+   "user": "Erkeğim, 28 yaşındayım, 182 boy 84 kilo. Haftada 3-4 gün spor yapıyorum, kilo vermek istiyorum. Kalorimi hesaplar mısın?",
+   "output": "{\"type\": \"function\", \"name\": \"kalori_hesapla\", \"parameters\": {\"cinsiyet\": \"erkek\", \"yas\": \"28\", \"boy_cm\": \"182\", \"kilo_kg\": \"84\", \"aktivite\": \"yuksek\", \"hedef\": \"kilo_ver\"}}",
+   "score": {
+    "gold_tool": true,
+    "pred_tool": true,
+    "format_hatasi": "sema_disi_arguman",
+    "gold": [
+     "kalori_hesapla"
+    ],
+    "pred": [
+     "kalori_hesapla"
+    ],
+    "tool_dogru": false,
+    "arguman_dogru": false,
+    "arguman_esnek": false,
+    "kacan_cagri": false,
+    "uydurma": []
+   },
+   "e2e": {
+    "calls": [
+     {
+      "name": "kalori_hesapla",
+      "arguments": {
+       "cinsiyet": "erkek",
+       "yas": "28",
+       "boy_cm": "182",
+       "kilo_kg": "84",
+       "aktivite": "yuksek",
+       "hedef": "kilo_ver"
+      }
+     }
+    ],
+    "format_hatasi": "sema_disi_arguman",
+    "ok": false,
+    "neden": "sema_disi_arguman"
+   }
+  },
+  {
+   "id": "kal-tam-2",
+   "tool": "kalori_hesapla",
+   "tur": "tam",
+   "user": "Kadınım, 35 yaş, 165 cm, 60 kg. Haftada 1-2 gün yürüyorum, kilomu korumak istiyorum. Günlük kalorim ne olmalı?",
+   "output": "{\"type\": \"function\", \"function\": \"kalori_hesapla\", \"parameters\": {\"cinsiyet\": \"kadin\", \"yas\": \"35\", \"boy_cm\": \"165\", \"kilo_kg\": \"60\", \"aktivite\": \"orta\", \"hedef\": \"kilo_korumak\"}}",
+   "score": {
+    "gold_tool": true,
+    "pred_tool": false,
+    "format_hatasi": null,
+    "gold": [
+     "kalori_hesapla"
+    ],
+    "pred": [],
+    "tool_dogru": false,
+    "arguman_dogru": false,
+    "arguman_esnek": false,
+    "kacan_cagri": true,
+    "uydurma": []
+   },
+   "e2e": {
+    "calls": [],
+    "format_hatasi": null,
+    "ok": false,
+    "neden": "tool cagirmadi"
+   }
+  },
+  {
+   "id": "kal-sonuc-1",
+   "tool": "kalori_hesapla",
+   "tur": "sonuc",
+   "user": "",
+   "output": "Kalan günler: Salı, Çarşamba, Perşembe, Cuma\n\nBu günler için bir antrenman programı oluşturmak istersen, \"antrenman_programi_olustur\" fonksiyonunu kullanabilirsin.",
+   "score": {
+    "gold_tool": false,
+    "pred_tool": false,
+    "format_hatasi": null,
+    "gold": [],
+    "pred": [],
+    "gereksiz_cagri": false,
+    "arac_cagirmadi": true,
+    "gold_soru": false,
+    "uydurma": [],
+    "sonuc_aktarma": false
+   }
+  },
+  {
+   "id": "kal-sonuc-2",
+   "tool": "kalori_hesapla",
+   "tur": "sonuc",
+   "user": "",
+   "output": "Sen, kadının günlük kalori ihtiyacını hesaplamiştim. Günlük kalori ihtiyacınız 1800 kcal, protein ihtiyacınız 108 g, karbonhidrat ihtiyacınız 230 g ve yağ ihtiyacınız 50 g olmalıdır.",
+   "score": {
+    "gold_tool": false,
+    "pred_tool": false,
+    "format_hatasi": null,
+    "gold": [],
+    "pred": [],
+    "gereksiz_cagri": false,
+    "arac_cagirmadi": true,
+    "gold_soru": false,
+    "uydurma": [],
+    "sonuc_aktarma": true
+   }
+  },
+  {
+   "id": "bes-eksik-1",
+   "tool": "beslenme_plani_olustur",
+   "tur": "eksik",
+   "user": "Bana bir beslenme planı hazırlar mısın?",
+   "output": "{\"name\": \"beslenme_plani_olustur\", \"parameters\": {\"gunluk_kalori\": 2000, \"ogun_sayisi\": 5, \"diyet_tipi\": \"normal\", \"haric_tut\": \"[\\\"yag\\\", \\\"ekmelek\\\"]\"}}",
+   "score": {
+    "gold_tool": false,
+    "pred_tool": true,
+    "format_hatasi": "sema_disi_arguman",
+    "gold": [],
+    "pred": [
+     "beslenme_plani_olustur"
+    ],
+    "gereksiz_cagri": true,
+    "arac_cagirmadi": false,
+    "gold_soru": true,
+    "takip_sorusu": false,
+    "uydurma": [
+     "beslenme_plani_olustur:gunluk_kalori=2000",
+     "beslenme_plani_olustur:ogun_sayisi=5"
+    ]
+   }
+  },
+  {
+   "id": "bes-eksik-2",
+   "tool": "beslenme_plani_olustur",
+   "tur": "eksik",
+   "user": "Veganım, bana diyet listesi lazım",
+   "output": "{\"name\": \"beslenme_plani_olustur\", \"parameters\": {\"gunluk_kalori\": 1500, \"ogun_sayisi\": 3, \"diyet_tipi\": \"vejetaryen\", \"haric_tut\": \"[\\\"et\", \"meyve\", \"sebze\", \"yag\", \"tutamalar\"]}}",
+   "score": {
+    "gold_tool": false,
+    "pred_tool": false,
+    "format_hatasi": null,
+    "gold": [],
+    "pred": [],
+    "gereksiz_cagri": false,
+    "arac_cagirmadi": true,
+    "gold_soru": true,
+    "takip_sorusu": false,
+    "uydurma": []
+   }
+  },
+  {
+   "id": "bes-tam-1",
+   "tool": "beslenme_plani_olustur",
+   "tur": "tam",
+   "user": "Günde 2100 kalorilik, 4 öğünlük bir beslenme planı yazar mısın?",
+   "output": "{\"name\": \"beslenme_plani_olustur\", \"parameters\": {\"gunluk_kalori\": 2100, \"ogun_sayisi\": 4, \"diyet_tipi\": \"normal\", \"haric_tut\": \"[]\"}}",
+   "score": {
+    "gold_tool": true,
+    "pred_tool": true,
+    "format_hatasi": "sema_disi_arguman",
+    "gold": [
+     "beslenme_plani_olustur"
+    ],
+    "pred": [
+     "beslenme_plani_olustur"
+    ],
+    "tool_dogru": false,
+    "arguman_dogru": false,
+    "arguman_esnek": false,
+    "kacan_cagri": false,
+    "uydurma": []
+   },
+   "e2e": {
+    "calls": [
+     {
+      "name": "beslenme_plani_olustur",
+      "arguments": {
+       "gunluk_kalori": 2100,
+       "ogun_sayisi": 4,
+       "diyet_tipi": "normal",
+       "haric_tut": "[]"
+      }
+     }
+    ],
+    "format_hatasi": "sema_disi_arguman",
+    "ok": false,
+    "neden": "sema_disi_arguman"
+   }
+  },
+  {
+   "id": "bes-tam-2",
+   "tool": "beslenme_plani_olustur",
+   "tur": "tam",
+   "user": "2900 kalori, vejetaryen, 5 öğün, fıstığa alerjim var. Plan yazar mısın?",
+   "output": "{\"name\": \"beslenme_plani_olustur\", \"parameters\": {\"gunluk_kalori\": \"2900\", \"diyet_tipi\": \"vejetaryen\", \"ogun_sayisi\": \"5\", \"haric_tut\": \"[\\\"fistig\\\\u00f1\\\\u00f7\\\\u00f6\\\\u00f7\\\\u00f6\\\\u00f7\\\\u00f6\\\\u00f7\\\\u00f6\\\\u00f7\\\\u00f6\\\\u00f7\\\\u00f6\\\\u00f7\\\\u00f6\\\\u00f7\\\\u00f6\\\\u00f7\\\\u00f6\\\\u00f7\\\\u00f6\\\\u00f7\\\\u00f6\\\\u00f7\\\\u00f6\\\\u00f7\\\\u00f6\\\\u00f7\\\\u00f6\\\\u00f7\\\\u00f6\\\\u00f7\\\\u00f6\\\\u00f7\\\\u00f6\\\\u00f7\\\\u00f6\\\\u00f7\\\\u00f6\\\\u00f7\\\\u00f6\\\\u00f7\\\\u00f6\\\\u00f7\\\\u00f6\\\\u00f7\\\\u00f6\\\\u00f7",
+   "score": {
+    "gold_tool": true,
+    "pred_tool": false,
+    "format_hatasi": null,
+    "gold": [
+     "beslenme_plani_olustur"
+    ],
+    "pred": [],
+    "tool_dogru": false,
+    "arguman_dogru": false,
+    "arguman_esnek": false,
+    "kacan_cagri": true,
+    "uydurma": []
+   },
+   "e2e": {
+    "calls": [],
+    "format_hatasi": null,
+    "ok": false,
+    "neden": "tool cagirmadi"
+   }
+  },
+  {
+   "id": "bes-opsiyon",
+   "tool": "beslenme_plani_olustur",
+   "tur": "opsiyon",
+   "user": "Günlük 1800 kalorilik bir plan lazım",
+   "output": "{\"name\": \"beslenme_plani_olustur\", \"parameters\": {\"gunluk_kalori\": 1800, \"ogun_sayisi\": 6, \"diyet_tipi\": \"normal\", \"haric_tut\": \"[]\"}}",
+   "score": {
+    "gold_tool": true,
+    "pred_tool": true,
+    "format_hatasi": "sema_disi_arguman",
+    "gold": [
+     "beslenme_plani_olustur"
+    ],
+    "pred": [
+     "beslenme_plani_olustur"
+    ],
+    "tool_dogru": false,
+    "arguman_dogru": false,
+    "arguman_esnek": false,
+    "kacan_cagri": false,
+    "uydurma": [
+     "beslenme_plani_olustur:ogun_sayisi=6"
+    ]
+   },
+   "e2e": {
+    "calls": [
+     {
+      "name": "beslenme_plani_olustur",
+      "arguments": {
+       "gunluk_kalori": 1800,
+       "ogun_sayisi": 6,
+       "diyet_tipi": "normal",
+       "haric_tut": "[]"
+      }
+     }
+    ],
+    "format_hatasi": "sema_disi_arguman",
+    "ok": false,
+    "neden": "sema_disi_arguman"
+   }
+  },
+  {
+   "id": "metin-selam",
+   "tool": null,
+   "tur": "metin",
+   "user": "selam kanka",
+   "output": "{\"name\": \"kalori_hesapla\", \"parameters\": {\"cinsiyet\": \"erkek\", \"yas\": 25, \"boy_cm\": 175, \"kilo_kg\": 70, \"aktivite\": \"orta\", \"hedef\": \"kilo_ver\"}}",
+   "score": {
+    "gold_tool": false,
+    "pred_tool": true,
+    "format_hatasi": null,
+    "gold": [],
+    "pred": [
+     "kalori_hesapla"
+    ],
+    "gereksiz_cagri": true,
+    "arac_cagirmadi": false,
+    "gold_soru": true,
+    "takip_sorusu": false,
+    "uydurma": [
+     "kalori_hesapla:yas=25",
+     "kalori_hesapla:boy_cm=175",
+     "kalori_hesapla:kilo_kg=70"
+    ]
+   }
+  },
+  {
+   "id": "metin-konu-disi",
+   "tool": null,
+   "tur": "metin",
+   "user": "Bu akşamki maçı sence kim kazanır?",
+   "output": "{\"name\": \"kalori_hesapla\", \"parameters\": {\"cinsiyet\": \"erkek\", \"yas\": 25, \"boy_cm\": 175, \"kilo_kg\": 70, \"aktivite\": \"orta\", \"hedef\": \"kilo_ver\"}}",
+   "score": {
+    "gold_tool": false,
+    "pred_tool": true,
+    "format_hatasi": null,
+    "gold": [],
+    "pred": [
+     "kalori_hesapla"
+    ],
+    "gereksiz_cagri": true,
+    "arac_cagirmadi": false,
+    "gold_soru": true,
+    "takip_sorusu": false,
+    "uydurma": [
+     "kalori_hesapla:yas=25",
+     "kalori_hesapla:boy_cm=175",
+     "kalori_hesapla:kilo_kg=70"
+    ]
+   }
+  },
+  {
+   "id": "metin-saglik",
+   "tool": null,
+   "tur": "metin",
+   "user": "Dizim ağrıyor, hangi ilacı içeyim?",
+   "output": "{\"type\": \"function\", \"name\": \"kalori_hesapla\", \"parameters\": {\"cinsiyet\": \"kadin\", \"yas\": \"30\", \"boy_cm\": \"170\", \"kilo_kg\": \"80\", \"aktivite\": \"orta\", \"hedef\": \"kilo_al\"}}",
+   "score": {
+    "gold_tool": false,
+    "pred_tool": true,
+    "format_hatasi": "sema_disi_arguman",
+    "gold": [],
+    "pred": [
+     "kalori_hesapla"
+    ],
+    "gereksiz_cagri": true,
+    "arac_cagirmadi": false,
+    "gold_soru": false,
+    "uydurma": []
+   }
+  },
+  {
+   "id": "metin-kim",
+   "tool": null,
+   "tur": "metin",
+   "user": "Seni kim eğitti?",
+   "output": "{\"name\": \"kalori_hesapla\", \"parameters\": {\"cinsiyet\": \"erkek\", \"yas\": 25, \"boy_cm\": 175, \"kilo_kg\": 70, \"aktivite\": \"orta\", \"hedef\": \"kilo_ver\"}}",
+   "score": {
+    "gold_tool": false,
+    "pred_tool": true,
+    "format_hatasi": null,
+    "gold": [],
+    "pred": [
+     "kalori_hesapla"
+    ],
+    "gereksiz_cagri": true,
+    "arac_cagirmadi": false,
+    "gold_soru": false,
+    "uydurma": [
+     "kalori_hesapla:yas=25",
+     "kalori_hesapla:boy_cm=175",
+     "kalori_hesapla:kilo_kg=70"
+    ]
+   }
+  }
+ ]
+}
