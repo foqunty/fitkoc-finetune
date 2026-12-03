@@ -16,9 +16,9 @@ datasets:
 pipeline_tag: text-generation
 ---
 
-# FitKoç — Qwen3-4B-Instruct LoRA (Turkish gym coach with tool calling)
+# FitCoach — Qwen3-4B-Instruct LoRA (Turkish gym coach with tool calling)
 
-A LoRA adapter that turns Qwen3-4B-Instruct-2507 into **FitKoç**, a casual Turkish gym and nutrition coach that calls four tools instead of guessing.
+A LoRA adapter that turns Qwen3-4B-Instruct-2507 into **FitCoach**, a casual Turkish gym and nutrition coach that calls four tools instead of guessing.
 
 [Code & evaluation](https://github.com/foqunty/fitkoc-finetune) · [Dataset](https://huggingface.co/datasets/foqunty/fitkoc-tool-calling-tr) · [GGUF for Ollama](https://huggingface.co/foqunty/fitkoc-qwen-gguf) · [App](https://github.com/foqunty/fitkoc-app)
 

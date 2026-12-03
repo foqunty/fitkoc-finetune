@@ -10,9 +10,9 @@ tags:
 - turkish
 ---
 
-# FitKoç — Llama-3.2-3B GGUF (q4_k_m)
+# FitCoach — Llama-3.2-3B GGUF (q4_k_m)
 
-The [FitKoç LoRA](https://huggingface.co/foqunty/fitkoc-llama-lora) merged into Llama-3.2-3B-Instruct and quantized to GGUF q4_k_m (2.0 GB) for Ollama and llama.cpp. A casual Turkish gym and nutrition coach that calls four tools.
+The [FitCoach LoRA](https://huggingface.co/foqunty/fitkoc-llama-lora) merged into Llama-3.2-3B-Instruct and quantized to GGUF q4_k_m (2.0 GB) for Ollama and llama.cpp. A casual Turkish gym and nutrition coach that calls four tools.
 
 ```bash
 ollama run hf.co/foqunty/fitkoc-llama-gguf:Q4_K_M

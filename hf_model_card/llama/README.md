@@ -16,9 +16,9 @@ datasets:
 pipeline_tag: text-generation
 ---
 
-# FitKoç — Llama-3.2-3B-Instruct LoRA (Turkish gym coach with tool calling)
+# FitCoach — Llama-3.2-3B-Instruct LoRA (Turkish gym coach with tool calling)
 
-A LoRA adapter that turns Llama-3.2-3B-Instruct into **FitKoç**, a casual Turkish gym and nutrition coach that calls four tools instead of guessing.
+A LoRA adapter that turns Llama-3.2-3B-Instruct into **FitCoach**, a casual Turkish gym and nutrition coach that calls four tools instead of guessing.
 
 [Code & evaluation](https://github.com/foqunty/fitkoc-finetune) · [Dataset](https://huggingface.co/datasets/foqunty/fitkoc-tool-calling-tr) · [GGUF for Ollama](https://huggingface.co/foqunty/fitkoc-llama-gguf) · [App](https://github.com/foqunty/fitkoc-app)
 

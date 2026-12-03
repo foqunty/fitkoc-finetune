@@ -1,4 +1,4 @@
-# FitKoç — a Turkish gym coach that calls tools
+# FitCoach — a Turkish gym coach that calls tools
 
 Trained by **Sedat Çoban**.
 
@@ -11,7 +11,7 @@ Trained by **Sedat Çoban**.
 ## Quickstart
 
 ```bash
-ollama create fitkoc -f Modelfile     # the GGUF + FitKoç system prompt
+ollama create fitkoc -f Modelfile     # the GGUF + FitCoach system prompt
 ollama run fitkoc --think=false "selam kral naber"
 ```
 
@@ -166,6 +166,7 @@ The tool-call test and the scenarios need only Ollama and the standard library. 
 
 - Trained on 277 synthetic conversations; phrasing outside that range can still trigger a wrong tool or a wrong argument.
 - Tool results come from small local databases, not from a nutritionist.
+- The name: the model was trained with "FitKoç" in its system prompt; the app, the Modelfile and the cards now call it **FitCoach**. A quick check after the rename (who are you, a greeting, a calorie request) behaved the same. All evaluation numbers were measured with the training prompt.
 - Not medical advice. The model is trained to refer injuries, medication, pregnancy and illness to a doctor.
 - The fine-tuned model calls tools too early when info is missing and fills the gap with invented values (see Results). v4 data plan: [`docs/v4_data_plan.md`](docs/v4_data_plan.md).
 - The hand-written test set is small and unbalanced (21 tool turns, 14 of them one tool). The balanced scenarios are AI-written. Text answers are not graded automatically.

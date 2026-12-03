@@ -2,7 +2,7 @@
 language:
 - tr
 license: mit
-pretty_name: FitKoç — Turkish Fitness & Nutrition Tool-Calling Conversations
+pretty_name: FitCoach — Turkish Fitness & Nutrition Tool-Calling Conversations
 task_categories:
 - text-generation
 tags:
@@ -23,9 +23,9 @@ configs:
     path: test.jsonl
 ---
 
-# FitKoç — Turkish Fitness & Nutrition Tool-Calling Conversations
+# FitCoach — Turkish Fitness & Nutrition Tool-Calling Conversations
 
-Conversations between users and **FitKoç**, a casual Turkish gym coach assistant that builds workout programs, suggests exercises, calculates calories and writes meal plans by **calling tools**.
+Conversations between users and **FitCoach**, a casual Turkish gym coach assistant that builds workout programs, suggests exercises, calculates calories and writes meal plans by **calling tools**.
 
 Code, tool data and validator: [github.com/foqunty/fitkoc-finetune](https://github.com/foqunty/fitkoc-finetune).
 
@@ -57,7 +57,7 @@ One conversation per line (OpenAI-style tool calling):
 
 ```json
 {"messages": [
-   {"role": "system", "content": "Sen FitKoç adında bir spor salonu ve beslenme asistanısın. ..."},
+   {"role": "system", "content": "Sen FitCoach adında bir spor salonu ve beslenme asistanısın. ..."},
    {"role": "user", "content": "Kral evde iki dambılım var, ikisi de 7,5 kilo. ..."},
    {"role": "assistant", "tool_calls": [{"type": "function", "function": {"name": "antrenman_programi_olustur", "arguments": {"gun_sayisi": 2, "gunler": ["salı", "cuma"], "ortam": "ev", "ekipman": "dambil"}}}]},
    {"role": "tool", "name": "antrenman_programi_olustur", "content": "{\"salı\": [...], \"cuma\": [...]}"},
