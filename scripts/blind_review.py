@@ -34,8 +34,8 @@ def make():
     missing = [p.name for p in SRC.values() if not p.exists()]
     if missing:  # the review sheets hold test conversations and are not in git
         sys.exit("missing " + ", ".join(missing) + ". Run both models first (Ollama only):\n"
-                 "  python3 scripts/eval_ollama.py --name qwen3-4b-base --model hf.co/unsloth/Qwen3-4B-Instruct-2507-GGUF:Q4_K_M --tool-only\n"
-                 "  python3 scripts/eval_ollama.py --name qwen3-4b-fitkoc --model hf.co/foqunty/fitkoc-qwen-gguf:Q4_K_M --tool-only")
+                 "  python3 scripts/eval_ollama.py --name qwen3-4b-base --model hf.co/unsloth/Qwen3-4B-Instruct-2507-GGUF:Q4_K_M --tool-only --test data/sohbetler_live_tools.jsonl --key tool_call_live_tools\n"
+                 "  python3 scripts/eval_ollama.py --name qwen3-4b-fitkoc --model hf.co/foqunty/fitkoc-qwen-gguf:Q4_K_M --tool-only --test data/sohbetler_live_tools.jsonl --key tool_call_live_tools")
     base, v3 = read(SRC["base"]), read(SRC["v3"])
     assert [r["turn"] for r in base] == [r["turn"] for r in v3], "the two sheets must cover the same turns"
     rng, rows, key = random.Random(42), [], {}
