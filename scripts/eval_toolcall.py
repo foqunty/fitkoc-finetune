@@ -167,6 +167,11 @@ def score_turn(gold_msg, output_text, tool_index):
         r["kacan_cagri"] = not pred and ferr is None
     else:
         r["gereksiz_cagri"] = bool(pred)
+        # follow-up question: the hand-written coach asks something here (e.g. "Cinsiyetin ne?").
+        # Rough check: did the model answer in text and also ask a question?
+        r["gold_soru"] = "?" in (gold_msg.get("content") or "")
+        if r["gold_soru"]:
+            r["takip_sorusu"] = not pred and not ferr and "?" in (output_text or "")
     return r
 
 
@@ -184,6 +189,8 @@ def summarize(results):
         "kacan_cagri": sum(r["kacan_cagri"] for r in need),
         "gereksiz_cagri": sum(r["gereksiz_cagri"] for r in free),
         "dogru_metin_cevap_%": pct([not r["gereksiz_cagri"] and not r["format_hatasi"] for r in free]),
+        "takip_sorusu_gereken_turn": sum(r.get("gold_soru", False) for r in free),
+        "takip_sorusu_%": pct([r["takip_sorusu"] for r in free if r.get("gold_soru")]),
         "format_hatasi": len(fmt),
         "format_hatasi_turleri": {k: fmt.count(k) for k in sorted(set(fmt))},
     }

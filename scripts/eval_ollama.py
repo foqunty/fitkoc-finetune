@@ -28,7 +28,10 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-WEEK4 = Path.home() / "Desktop" / "NEXA-Week4" / "nexa-week4" / "benchmark"
+import os
+# Week 4 benchmark checkout (scoring code + hidden questions). Only needed for the benchmark part;
+# the tool-call test runs without it (--tool-only).
+WEEK4 = Path(os.environ.get("WEEK4_DIR", Path.home() / "Desktop" / "NEXA-Week4" / "nexa-week4" / "benchmark"))
 OUT = ROOT / "results" / "ollama"
 sys.path[:0] = [str(ROOT / "scripts"), str(WEEK4 / "scripts")]
 
@@ -171,14 +174,12 @@ def format_error(ans):
     return None
 
 
-def run(name, model, limit=None, mode="chatml", template=None, tool_only=False):
-    import ortak
-    import puanla
+def run(name, model, limit=None, mode="chatml", template=None, tool_only=False,
+        test_file="data/sohbetler.jsonl", key="tool_call"):
     tools = json.loads((ROOT / "data" / "tools.json").read_text(encoding="utf-8"))
     tool_index = {t["function"]["name"]: t["function"] for t in tools}
-    convs = [json.loads(l) for l in (ROOT / "data" / "sohbetler.jsonl").read_text(encoding="utf-8").splitlines() if l]
+    convs = [json.loads(l) for l in (ROOT / test_file).read_text(encoding="utf-8").splitlines() if l]
     turns = [t for c in convs for t in ET.build_turns(c)][:limit]
-    questions = (ortak.oku(WEEK4 / "data" / "sorular_insan.csv") + ortak.oku(WEEK4 / "data" / "sorular_ai.csv"))[:limit]
 
     d, priv = OUT / name, OUT / "private"
     d.mkdir(parents=True, exist_ok=True)
@@ -197,16 +198,25 @@ def run(name, model, limit=None, mode="chatml", template=None, tool_only=False):
     print()
     res = [ET.score_turn(g, o, tool_index) for (_, g), o in zip(turns, outs)]
     tool_summary = ET.summarize(res)
-    with (priv / f"{name}_tool.jsonl").open("w", encoding="utf-8") as f:
+    with (priv / f"{name}_{key}.jsonl").open("w", encoding="utf-8") as f:
         for (ctx, g), o, r in zip(turns, outs, res):
             f.write(_j({"user": next((m["content"] for m in reversed(ctx) if m["role"] == "user"), ""), "gold": g, "output": o, "score": r}) + "\n")
 
-    if tool_only:  # keep the Week 4 benchmark part of an earlier run
-        old = json.loads((d / "summary.json").read_text(encoding="utf-8"))
-        old.update(tool_call=tool_summary, tool_mode=mode)
-        (d / "summary.json").write_text(json.dumps(old, ensure_ascii=False, indent=1), encoding="utf-8")
+    if tool_only:  # keep the Week 4 benchmark part of an earlier run, if any
+        f = d / "summary.json"
+        old = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {"name": name, "model": model}
+        old[key] = tool_summary
+        old[key + "_mode"] = mode
+        old[key + "_test_file"] = test_file
+        f.write_text(json.dumps(old, ensure_ascii=False, indent=1), encoding="utf-8")
         print(json.dumps(tool_summary, ensure_ascii=False, indent=1))
         return
+
+    if not (WEEK4 / "scripts" / "puanla.py").exists():
+        sys.exit(f"Week 4 benchmark not found at {WEEK4}. Set WEEK4_DIR, or use --tool-only.")
+    import ortak
+    import puanla
+    questions = (ortak.oku(WEEK4 / "data" / "sorular_insan.csv") + ortak.oku(WEEK4 / "data" / "sorular_ai.csv"))[:limit]
     rows = []
     for i, q in enumerate(questions, 1):
         a = gen_chat(model, ortak.istem(q["soru"])) if mode == "chatml" else chat_plain(model, ortak.istem(q["soru"]))  # Week 4: plain user prompt
@@ -237,14 +247,22 @@ def run(name, model, limit=None, mode="chatml", template=None, tool_only=False):
 
 
 def table():
-    rows = ["| model | Week 4 bench % | format errors (bench) | right tool % | right arguments % | unnecessary calls | missed calls | format errors (tool) |",
-            "|---|---|---|---|---|---|---|---|"]
-    for p in sorted(OUT.glob("*/summary.json")):
-        s = json.loads(p.read_text(encoding="utf-8"))
-        b, t = s["week4_benchmark"], s["tool_call"]
-        rows.append(f"| {s['name']} | {b['dogruluk_%']} | {b['format_hatasi']} | {t['tool_dogru_%']} | {t['arguman_%']} | "
-                    f"{t['gereksiz_cagri']}/{t['tool_gerekmeyen_turn']} | {t['kacan_cagri']}/{t['tool_gereken_turn']} | {t['format_hatasi']} |")
-    text = "\n".join(rows)
+    head = ("| model | Week 4 bench % | right tool % | right arguments % | unnecessary calls | missed calls "
+            "| follow-up question % | format errors (tool) |\n|---|---|---|---|---|---|---|---|")
+    out = []
+    for key, title in (("tool_call", "Hand-written test set (tool results as written)"),
+                       ("tool_call_live_tools", "Same conversations, tool results from the current tool code")):
+        rows = [head]
+        for p in sorted(OUT.glob("*/summary.json")):
+            s = json.loads(p.read_text(encoding="utf-8"))
+            t, b = s.get(key), s.get("week4_benchmark", {})
+            if not t:
+                continue
+            rows.append(f"| {s['name']} | {b.get('dogruluk_%', '–')} | {t['tool_dogru_%']} | {t['arguman_%']} | "
+                        f"{t['gereksiz_cagri']}/{t['tool_gerekmeyen_turn']} | {t['kacan_cagri']}/{t['tool_gereken_turn']} | "
+                        f"{t.get('takip_sorusu_%', '–')} | {t['format_hatasi']} |")
+        out.append(f"**{title}**\n\n" + "\n".join(rows))
+    text = "\n\n".join(out)
     (OUT / "table.md").write_text(text + "\n", encoding="utf-8")
     print(text)
 
@@ -259,9 +277,11 @@ if __name__ == "__main__":
                     help="chatml: raw Qwen prompt; hf: raw prompt from the model's HF chat template (--template); "
                          "chat: Ollama chat API (benchmark part always uses the plain user prompt)")
     ap.add_argument("--template", help="HF chat template file for --mode hf")
-    ap.add_argument("--tool-only", action="store_true", help="re-run only the tool-call test, keep the benchmark result")
+    ap.add_argument("--tool-only", action="store_true", help="run only the tool-call test (no Week 4 checkout needed)")
+    ap.add_argument("--test", default="data/sohbetler.jsonl", help="test conversations (JSONL)")
+    ap.add_argument("--key", default="tool_call", help="summary.json key for this tool-call result")
     a = ap.parse_args()
     if a.table:
         table()
     else:
-        run(a.name, a.model, a.limit, a.mode, a.template, a.tool_only)
+        run(a.name, a.model, a.limit, a.mode, a.template, a.tool_only, a.test, a.key)

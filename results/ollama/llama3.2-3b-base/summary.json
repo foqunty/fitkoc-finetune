@@ -13,6 +13,8 @@
   "kacan_cagri": 8,
   "gereksiz_cagri": 40,
   "dogru_metin_cevap_%": 48.1,
+  "takip_sorusu_gereken_turn": 43,
+  "takip_sorusu_%": 23.3,
   "format_hatasi": 40,
   "format_hatasi_turleri": {
    "bilinmeyen_tool": 1,
@@ -29,5 +31,26 @@
   "format_hatasi_turleri": {},
   "dogruluk_format_haric_%": 58.7
  },
- "tool_mode": "hf"
+ "tool_mode": "hf",
+ "tool_call_mode": "hf",
+ "tool_call_test_file": "data/sohbetler.jsonl",
+ "tool_call_live_tools": {
+  "turn_sayisi": 100,
+  "tool_gereken_turn": 21,
+  "tool_gerekmeyen_turn": 79,
+  "tool_dogru_%": 4.8,
+  "arguman_%": 0.0,
+  "kacan_cagri": 8,
+  "gereksiz_cagri": 37,
+  "dogru_metin_cevap_%": 51.9,
+  "takip_sorusu_gereken_turn": 43,
+  "takip_sorusu_%": 23.3,
+  "format_hatasi": 38,
+  "format_hatasi_turleri": {
+   "bilinmeyen_tool": 1,
+   "sema_disi_arguman": 37
+  }
+ },
+ "tool_call_live_tools_mode": "hf",
+ "tool_call_live_tools_test_file": "data/sohbetler_live_tools.jsonl"
 }
