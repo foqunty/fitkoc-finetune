@@ -95,5 +95,27 @@
   "format_hatasi_turleri": {}
  },
  "tool_call_live_tools_v2_mode": "chatml",
- "tool_call_live_tools_v2_test_file": "data/sohbetler_live_tools.jsonl"
+ "tool_call_live_tools_v2_test_file": "data/sohbetler_live_tools.jsonl",
+ "tool_call_v2_meta": {
+  "code_commit": "5be78697c678a46ae6f60292775f7ff52e4078b9-dirty",
+  "scorer": "v2 (2026-12-03)",
+  "ollama_model": "hf.co/unsloth/Qwen3-4B-Instruct-2507-GGUF:Q4_K_M",
+  "ollama_digest": "835c4e71a3ac9703263e9209e1a3484824acda01e6882257ac90409ea3d0b829",
+  "ollama_version": "0.40.17",
+  "python": "3.15.2",
+  "machine": "Darwin arm64",
+  "decoding": "temperature 0, seed 42, num_ctx 8192",
+  "note": "rescored from saved raw outputs; generated on 2026-12-03 with the same model digest"
+ },
+ "tool_call_live_tools_v2_meta": {
+  "code_commit": "5be78697c678a46ae6f60292775f7ff52e4078b9-dirty",
+  "scorer": "v2 (2026-12-03)",
+  "ollama_model": "hf.co/unsloth/Qwen3-4B-Instruct-2507-GGUF:Q4_K_M",
+  "ollama_digest": "835c4e71a3ac9703263e9209e1a3484824acda01e6882257ac90409ea3d0b829",
+  "ollama_version": "0.40.17",
+  "python": "3.15.2",
+  "machine": "Darwin arm64",
+  "decoding": "temperature 0, seed 42, num_ctx 8192",
+  "note": "rescored from saved raw outputs; generated on 2026-12-03 with the same model digest"
+ }
 }

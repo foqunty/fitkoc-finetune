@@ -1,0 +1,58 @@
+{
+ "read_at": "2026-12-03",
+ "code_commit": "5be78697c678a46ae6f60292775f7ff52e4078b9-dirty",
+ "dataset_revision": "ff535258140366a52d045b4c82de661d6a59fa82",
+ "runs": {
+  "qwen v3": {
+   "training": {
+    "base_model": "unsloth/Qwen3-4B-Instruct-2507",
+    "r": 16,
+    "lora_alpha": 32,
+    "learning_rate": 0.0002,
+    "epochs": 2,
+    "packing": false,
+    "max_seq_length": 4096,
+    "batch_size": 2,
+    "grad_accum": 4,
+    "train_conversations": 277,
+    "minutes": 22.4,
+    "gpu": "Tesla T4",
+    "final_loss": 0.46074384450912476
+   },
+   "method": "QLoRA (4-bit base) with Unsloth on Colab, SFT, loss only on assistant turns, no packing, empty <think> block removed (Qwen)",
+   "lora_repo_revision": "cefc14ac82a816dc8cdff0d44ef30519c4a936a4",
+   "gguf_repo_revision": "ea7b535aa28c2c3d77fac3bdfb321c13e190eb52",
+   "base_model_revision_now": "992063681dc2f7de4ee976110199552935cad284",
+   "note": "revisions read on the date below; the training notebook of v1-v3 did not record the base/data revision at training time (the v4 notebook does)"
+  },
+  "llama": {
+   "training": {
+    "base_model": "unsloth/Llama-3.2-3B-Instruct",
+    "r": 16,
+    "lora_alpha": 32,
+    "learning_rate": 0.0002,
+    "epochs": 2,
+    "packing": false,
+    "max_seq_length": 4096,
+    "batch_size": 2,
+    "grad_accum": 4,
+    "train_conversations": 277,
+    "minutes": 17.0,
+    "gpu": "Tesla T4",
+    "final_loss": 0.6331614851951599
+   },
+   "method": "QLoRA (4-bit base) with Unsloth on Colab, SFT, loss only on assistant turns, no packing, empty <think> block removed (Qwen)",
+   "lora_repo_revision": "200e9611c8a45a3dbc2d545eca9d0d73e6e4ef63",
+   "gguf_repo_revision": "f43be5bc159186d7b7a7d18df2968024a2199b85",
+   "base_model_revision_now": "006f5dcd1393c3add266de40994ba96225e9689d",
+   "note": "revisions read on the date below; the training notebook of v1-v3 did not record the base/data revision at training time (the v4 notebook does)"
+  }
+ },
+ "ollama_models": {
+  "hf.co/foqunty/fitkoc-qwen-gguf:Q4_K_M": "d73165a22265ff3f49a877dfa2969a1efb9d957d26ca922d2e24541086a13a69",
+  "hf.co/unsloth/Qwen3-4B-Instruct-2507-GGUF:Q4_K_M": "835c4e71a3ac9703263e9209e1a3484824acda01e6882257ac90409ea3d0b829",
+  "hf.co/foqunty/fitkoc-llama-gguf:Q4_K_M": "e8460bec3bd0e0a4664e3e109eb0b4ba2d80d6de27258ebbc9788f581680b56b",
+  "llama3.2:3b": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72"
+ },
+ "ollama_version": "0.40.17"
+}

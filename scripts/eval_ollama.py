@@ -36,6 +36,7 @@ OUT = ROOT / "results" / "ollama"
 sys.path[:0] = [str(ROOT / "scripts"), str(WEEK4 / "scripts")]
 
 import eval_toolcall as ET  # noqa: E402
+from run_meta import eval_meta  # noqa: E402
 
 OLLAMA = "http://localhost:11434"
 SYSTEM_PROMPT = json.loads((ROOT / "data" / "sohbetler.jsonl").read_text(encoding="utf-8").splitlines()[0])["messages"][0]["content"]
@@ -176,7 +177,8 @@ def format_error(ans):
 
 def load_turns(test_file, limit=None):
     convs = [json.loads(l) for l in (ROOT / test_file).read_text(encoding="utf-8").splitlines() if l]
-    return [t for c in convs for t in ET.build_turns(c)][:limit]
+    # scenario files mark "sadece_son_turn": earlier assistant turns there are only context
+    return [t for c in convs for t in (ET.build_turns(c)[-1:] if c.get("sadece_son_turn") else ET.build_turns(c))][:limit]
 
 
 def score_outputs(name, key, turns, outs, tool_index):
@@ -216,6 +218,7 @@ def rescore():
             s[key + "_v2"] = score_outputs(s["name"], key, turns, [r["output"] for r in rows], tool_index)
             s[key + "_v2_mode"] = s.get(key + "_mode", s.get("mode", "chatml"))
             s[key + "_v2_test_file"] = s.get(key + "_test_file", "data/sohbetler.jsonl")
+            s[key + "_v2_meta"] = dict(eval_meta(s["model"]), note="rescored from saved raw outputs; generated on 2026-12-03 with the same model digest")
             print(s["name"], key, "rescored")
         p.write_text(json.dumps(s, ensure_ascii=False, indent=1), encoding="utf-8")
 
@@ -252,6 +255,7 @@ def run(name, model, limit=None, mode="chatml", template=None, tool_only=False,
         old[key + "_v2"] = tool_summary
         old[key + "_v2_mode"] = mode
         old[key + "_v2_test_file"] = test_file
+        old[key + "_v2_meta"] = eval_meta(model)
         f.write_text(json.dumps(old, ensure_ascii=False, indent=1), encoding="utf-8")
         print(json.dumps(tool_summary, ensure_ascii=False, indent=1))
         return

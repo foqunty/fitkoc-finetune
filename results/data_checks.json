@@ -1,0 +1,104 @@
+{
+ "train": 277,
+ "test": 30,
+ "senaryo": 25,
+ "test_vs_train": {
+  "n": 30,
+  "max_jaccard": 0.376,
+  "jaccard_0.5_ustu": 0,
+  "ayni_uzun_mesaj_iceren": 0,
+  "en_benzer_5": [
+   {
+    "conv": 16,
+    "en_benzer_train": "04-018",
+    "jaccard": 0.376,
+    "ayni_mesaj": []
+   },
+   {
+    "conv": 3,
+    "en_benzer_train": "03-018",
+    "jaccard": 0.307,
+    "ayni_mesaj": []
+   },
+   {
+    "conv": 13,
+    "en_benzer_train": "05-021",
+    "jaccard": 0.289,
+    "ayni_mesaj": []
+   },
+   {
+    "conv": 27,
+    "en_benzer_train": "05-021",
+    "jaccard": 0.246,
+    "ayni_mesaj": []
+   },
+   {
+    "conv": 2,
+    "en_benzer_train": "02-028",
+    "jaccard": 0.245,
+    "ayni_mesaj": []
+   }
+  ]
+ },
+ "senaryo_vs_train": {
+  "n": 25,
+  "max_jaccard": 0.692,
+  "jaccard_0.5_ustu": 2,
+  "ayni_uzun_mesaj_iceren": 0,
+  "en_benzer_5": [
+   {
+    "conv": "bes-tam-1",
+    "en_benzer_train": "03-004",
+    "jaccard": 0.692,
+    "ayni_mesaj": []
+   },
+   {
+    "conv": "ant-tam-2",
+    "en_benzer_train": "01-007",
+    "jaccard": 0.584,
+    "ayni_mesaj": []
+   },
+   {
+    "conv": "kal-eksik-2",
+    "en_benzer_train": "05-027",
+    "jaccard": 0.45,
+    "ayni_mesaj": []
+   },
+   {
+    "conv": "ant-tam-1",
+    "en_benzer_train": "01-013",
+    "jaccard": 0.446,
+    "ayni_mesaj": []
+   },
+   {
+    "conv": "egz-tam-1",
+    "en_benzer_train": "02-014",
+    "jaccard": 0.406,
+    "ayni_mesaj": []
+   }
+  ]
+ },
+ "train_ici_0.8_ustu_cift": [],
+ "split_v4": {
+  "train": 250,
+  "val": 27,
+  "val_tools": {
+   "antrenman_programi_olustur": 5,
+   "antrenman_programi_olustur+beslenme_plani_olustur+kalori_hesapla": 1,
+   "antrenman_programi_olustur+egzersiz_ara": 1,
+   "antrenman_programi_olustur+kalori_hesapla": 0,
+   "beslenme_plani_olustur": 2,
+   "beslenme_plani_olustur+kalori_hesapla": 2,
+   "egzersiz_ara": 4,
+   "egzersiz_ara+kalori_hesapla": 0,
+   "kalori_hesapla": 1,
+   "metin": 11
+  }
+ },
+ "mask_demo": {
+  "conv": "01-001",
+  "trained_tokens": 276,
+  "all_tokens": 1722,
+  "file": "docs/token_mask_demo.md"
+ }
+}

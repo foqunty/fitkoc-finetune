@@ -55,6 +55,10 @@ PACKING = False         # v1 used packing=True: with train_on_responses_only the
                         # conversation's system prompt + tool schemas leaked into the loss
 BATCH_SIZE = 2
 GRAD_ACCUM = 4
+RUN_NAME = "v4"         # v1-v3 are published; this notebook is prepared for v4 but v4 is NOT trained yet
+USE_VAL_SPLIT = True    # v4: hold out data/split_v4.json "val_ids" (27 conversations) for eval loss.
+                        # v1-v3 trained on all 277 (set False to reproduce them)
+SPLIT_URL = "https://raw.githubusercontent.com/foqunty/fitkoc-finetune/main/data/split_v4.json"
 
 LORA_REPO = f"{HF_USER}/fitkoc-{MODEL}-lora"
 GGUF_REPO = f"{HF_USER}/fitkoc-{MODEL}-gguf"
@@ -151,13 +155,22 @@ def to_text(conv):
     # inference prompt, so the empty block is removed.
     return text.replace("<think>\\n\\n</think>\\n\\n", "")
 
+import urllib.request
+val_rows = []
+if USE_VAL_SPLIT:
+    val_ids = set(json.loads(urllib.request.urlopen(SPLIT_URL).read())["val_ids"])
+    val_rows = [c for c in train_rows if c["id"] in val_ids]
+    train_rows = [c for c in train_rows if c["id"] not in val_ids]
+    print(len(train_rows), "train /", len(val_rows), "validation")
+
 texts = [to_text(c) for c in train_rows]
-print("texts still containing <think>:", sum("<think>" in t for t in texts))
+assert not any("<think>" in t for t in texts), "empty <think> block still in the training text"
 lengths = [len(tokenizer(t).input_ids) for t in texts]
 print("tokens per conversation: min", min(lengths), "max", max(lengths), "avg", sum(lengths) // len(lengths))
 too_long = sum(l > MAX_SEQ_LENGTH for l in lengths)
 print("longer than MAX_SEQ_LENGTH:", too_long)
 dataset = Dataset.from_dict({"text": [t for t, l in zip(texts, lengths) if l <= MAX_SEQ_LENGTH]})
+val_dataset = Dataset.from_dict({"text": [to_text(c) for c in val_rows]}) if val_rows else None
 print(texts[0][:3000])
 """)
 
@@ -172,6 +185,7 @@ trainer = SFTTrainer(
     model=model,
     tokenizer=tokenizer,
     train_dataset=dataset,
+    eval_dataset=val_dataset,
     args=SFTConfig(
         dataset_text_field="text",
         packing=PACKING,
@@ -186,6 +200,8 @@ trainer = SFTTrainer(
         fp16=not is_bfloat16_supported(),
         bf16=is_bfloat16_supported(),
         logging_steps=1,
+        eval_strategy="steps" if val_dataset is not None else "no",
+        eval_steps=10,
         seed=3407,
         output_dir="outputs",
         report_to="none",
@@ -204,13 +220,28 @@ code("""
 import matplotlib.pyplot as plt
 
 log = [(x["step"], x["loss"]) for x in trainer.state.log_history if "loss" in x]
+vlog = [(x["step"], x["eval_loss"]) for x in trainer.state.log_history if "eval_loss" in x]
 plt.figure(figsize=(8, 4))
-plt.plot([s for s, _ in log], [l for _, l in log])
+plt.plot([s for s, _ in log], [l for _, l in log], label="train")
+if vlog:
+    plt.plot([s for s, _ in vlog], [l for _, l in vlog], "o-", label="validation"); plt.legend()
 plt.xlabel("step"); plt.ylabel("training loss")
 plt.title(f"FitKoç — {BASE_MODEL} (r={LORA_R}, alpha={LORA_ALPHA}, lr={LEARNING_RATE}, epochs={EPOCHS})")
 plt.grid(alpha=0.3); plt.tight_layout(); plt.savefig("loss.png", dpi=150); plt.show()
 
+import importlib.metadata as md, subprocess
+from huggingface_hub import HfApi
+api = HfApi(token=HF_TOKEN)
 run_info = {
+    "run": RUN_NAME,
+    "method": "QLoRA (4-bit base) with Unsloth, SFT, loss only on assistant turns (train_on_responses_only), empty <think> removed",
+    "base_model_revision": api.model_info(BASE_MODEL).sha,
+    "data_revision": api.dataset_info("foqunty/fitkoc-tool-calling-tr").sha,
+    "code_commit": (subprocess.run(["git", "ls-remote", "https://github.com/foqunty/fitkoc-finetune", "HEAD"],
+                                  capture_output=True, text=True).stdout.split() or [None])[0],
+    "packages": {p: md.version(p) for p in ("unsloth", "transformers", "trl", "peft", "torch", "datasets")},
+    "val_conversations": len(val_rows),
+    "final_eval_loss": vlog[-1][1] if vlog else None,
     "base_model": BASE_MODEL, "r": LORA_R, "lora_alpha": LORA_ALPHA, "learning_rate": LEARNING_RATE,
     "epochs": EPOCHS, "packing": PACKING, "max_seq_length": MAX_SEQ_LENGTH, "batch_size": BATCH_SIZE, "grad_accum": GRAD_ACCUM,
     "train_conversations": len(dataset), "minutes": minutes, "gpu": gpu,
