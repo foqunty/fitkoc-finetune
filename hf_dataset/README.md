@@ -42,6 +42,15 @@ Train statistics: 165/277 (60%) with tool calls, 46 with 2+ tool calls, 112 tool
 
 Gold set statistics: 17/30 conversations (57%) contain tool calls, 3 use two tools in a row, 13 are tool-free (greetings, thanks, off-topic, injury → doctor, follow-ups).
 
+## Models trained on this data
+
+| Model | LoRA | GGUF (Ollama) |
+|---|---|---|
+| Qwen3-4B-Instruct-2507 | [fitkoc-qwen-lora](https://huggingface.co/foqunty/fitkoc-qwen-lora) | [fitkoc-qwen-gguf](https://huggingface.co/foqunty/fitkoc-qwen-gguf) |
+| Llama-3.2-3B-Instruct | [fitkoc-llama-lora](https://huggingface.co/foqunty/fitkoc-llama-lora) | [fitkoc-llama-gguf](https://huggingface.co/foqunty/fitkoc-llama-gguf) |
+
+Base vs fine-tuned results on the test split are in the [repo README](https://github.com/foqunty/fitkoc-finetune#results).
+
 ## Format
 
 One conversation per line (OpenAI-style tool calling):
