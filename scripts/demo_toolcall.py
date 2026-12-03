@@ -45,6 +45,6 @@ def main(model, text, max_rounds=4):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("text")
-    ap.add_argument("--model", default="hf.co/foqunty/fitkoc-qwen-gguf:Q4_K_M")
+    ap.add_argument("--model", default="hf.co/foqunty/fitkoc-qwen-v4-gguf:Q4_K_M")
     a = ap.parse_args()
     main(a.model, a.text)

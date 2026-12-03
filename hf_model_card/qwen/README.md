@@ -30,14 +30,14 @@ Trained by **Sedat Çoban**.
 
 **v4 data:** [`data/sentetik_v4.jsonl`](https://github.com/foqunty/fitkoc-finetune/blob/main/data/sentetik_v4.jsonl), 361 conversations from [`scripts/build_v4.py`](https://github.com/foqunty/fitkoc-finetune/blob/main/scripts/build_v4.py). The 14 conversations that sent the calorie target to the meal plan in the same turn as the calculation now go calculate → result → plan; 84 new conversations ask first when info is missing (coach questions 34 → 84), pass on the tool's warning for unknown allergens and answer general questions without a tool; the app's system prompt is used. The one number v4 has to show: keep 8/8 on complete info and bring 32/79 unnecessary calls down. Data stats and overlap check: [`results/v4_data_stats.json`](https://github.com/foqunty/fitkoc-finetune/blob/main/results/v4_data_stats.json).
 
-[Dataset](https://huggingface.co/datasets/foqunty/fitkoc-tool-calling-tr) · [LoRA](https://huggingface.co/foqunty/fitkoc-qwen-lora) · [GGUF for Ollama](https://huggingface.co/foqunty/fitkoc-qwen-gguf) · [App](https://github.com/foqunty/fitkoc-app) · [Training notebook](https://colab.research.google.com/github/foqunty/fitkoc-finetune/blob/main/notebooks/fitkoc_finetune_unsloth.ipynb)
+[Dataset](https://huggingface.co/datasets/foqunty/fitkoc-tool-calling-tr) · LoRA [v4](https://huggingface.co/foqunty/fitkoc-qwen-v4-lora) / [v3](https://huggingface.co/foqunty/fitkoc-qwen-lora) · GGUF for Ollama [v4](https://huggingface.co/foqunty/fitkoc-qwen-v4-gguf) / [v3](https://huggingface.co/foqunty/fitkoc-qwen-gguf) · [App](https://github.com/foqunty/fitkoc-app) · [Training notebook](https://colab.research.google.com/github/foqunty/fitkoc-finetune/blob/main/notebooks/fitkoc_finetune_unsloth.ipynb)
 
 **▶ Live app: [pin-hopefully-rankings-sage.trycloudflare.com](https://pin-hopefully-rankings-sage.trycloudflare.com)**. It runs on my laptop through a Cloudflare tunnel, so it works only while the laptop is on, and the address changes when the tunnel restarts. The current address is always on the [portfolio page](https://foqunty.github.io/#/fine-tune).
 
 ## Quickstart
 
 ```bash
-ollama create fitkoc -f Modelfile     # the GGUF + FitCoach system prompt
+ollama create fitkoc -f Modelfile     # the v4 GGUF + FitCoach system prompt
 ollama run fitkoc --think=false "selam kral naber"
 python3 scripts/demo_toolcall.py "Erkeğim, 25 yaşındayım, boyum 180 cm, kilom 80. Haftada 3-4 gün spor yapıyorum, kilo vermek istiyorum. Günlük kalorimi hesaplar mısın?"   # full tool loop
 ```
@@ -200,6 +200,8 @@ python3 scripts/txt2jsonl.py --check data/sentetik.jsonl                    # va
 python3 scripts/build_sentetik.py                                           # rebuild the synthetic set
 python3 scripts/eval_ollama.py --name ft --model hf.co/foqunty/fitkoc-qwen-gguf:Q4_K_M --tool-only   # tool-call test
 python3 scripts/eval_scenarios.py --name ft --model hf.co/foqunty/fitkoc-qwen-gguf:Q4_K_M   # scenarios + end-to-end
+python3 scripts/build_v4.py                                                 # rebuild the v4 training set
+python3 scripts/eval_ollama.py --name v4 --model hf.co/foqunty/fitkoc-qwen-v4-gguf:Q4_K_M --tool-only --system-file data/templates/system_prompt_app.txt   # v4, with its prompt
 python3 scripts/eval_ollama.py --rescore                                    # score saved outputs again
 python3 scripts/check_training_data.py                                      # leakage check + v4 split
 python3 -m unittest discover -s tests                                       # tests
