@@ -91,6 +91,75 @@ def gen_chat(model, text, max_tokens=400):
     return gen_raw(model, f"<|im_start|>user\n{text}<|im_end|>\n<|im_start|>assistant\n", max_tokens)
 
 
+def split_parallel_calls(msgs):
+    """Llama 3.2's template allows one tool call per assistant message (same split as in training)."""
+    out, i = [], 0
+    while i < len(msgs):
+        m = msgs[i]
+        calls = m.get("tool_calls") or []
+        if m["role"] == "assistant" and len(calls) > 1:
+            for k, (c, r) in enumerate(zip(calls, msgs[i + 1:i + 1 + len(calls)])):
+                out += [{"role": "assistant", "content": (m.get("content") or "") if k == 0 else "", "tool_calls": [c]}, r]
+            i += 1 + len(calls)
+        else:
+            out.append(m)
+            i += 1
+    return out
+
+
+_HF_TEMPLATE = None
+
+
+def render_hf(messages, tools, template_path):
+    """Render with the model's own Hugging Face chat template (the one used in training).
+    Needs jinja2 (pip install jinja2); only used for --mode hf."""
+    global _HF_TEMPLATE
+    import datetime
+    from jinja2.sandbox import ImmutableSandboxedEnvironment
+    if _HF_TEMPLATE is None:
+        env = ImmutableSandboxedEnvironment(trim_blocks=True, lstrip_blocks=True)
+        env.filters["tojson"] = lambda x, indent=None, separators=None, sort_keys=False, ensure_ascii=False: \
+            json.dumps(x, ensure_ascii=ensure_ascii, indent=indent, separators=separators, sort_keys=sort_keys)
+        env.globals["raise_exception"] = lambda m: (_ for _ in ()).throw(ValueError(m))
+        env.globals["strftime_now"] = lambda fmt: datetime.datetime.now().strftime(fmt)
+        _HF_TEMPLATE = env.from_string(Path(template_path).read_text(encoding="utf-8"))
+    msgs = split_parallel_calls([dict(m, content=m.get("content") or "") for m in messages])
+    return _HF_TEMPLATE.render(messages=msgs, tools=tools, add_generation_prompt=True, bos_token="<|begin_of_text|>")
+
+
+def gen_hf(model, prompt, max_tokens=300):
+    j = post("/api/generate", {"model": model, "prompt": prompt, "raw": True, "stream": False,
+                               "options": {"temperature": 0, "seed": 42, "num_ctx": 8192, "num_predict": max_tokens,
+                                           "stop": ["<|eot_id|>", "<|eom_id|>"]}})
+    return j["response"]
+
+
+def chat_tool(model, ctx, tools):
+    """Native Ollama tool calling (for Llama: the model's own chat template renders the tools).
+    Tool calls are turned back into <tool_call> text so the same scorer applies."""
+    msgs = []
+    for m in ctx:
+        if m["role"] == "assistant" and m.get("tool_calls"):
+            msgs.append({"role": "assistant", "content": m.get("content") or "",
+                         "tool_calls": [{"function": c["function"]} for c in m["tool_calls"]]})
+        else:
+            msgs.append({"role": m["role"], "content": m.get("content") or ""})
+    j = post("/api/chat", {"model": model, "stream": False, "messages": msgs, "tools": tools,
+                           "options": {"temperature": 0, "seed": 42, "num_ctx": 8192, "num_predict": 300}})
+    msg = j["message"]
+    calls = msg.get("tool_calls") or []
+    if calls:
+        return "\n".join("<tool_call>\n" + _j({"name": c["function"]["name"], "arguments": c["function"].get("arguments", {})})
+                         + "\n</tool_call>" for c in calls)
+    return msg.get("content") or ""
+
+
+def chat_plain(model, text, max_tokens=400):
+    j = post("/api/chat", {"model": model, "stream": False, "messages": [{"role": "user", "content": text}],
+                           "options": {"temperature": 0, "seed": 42, "num_predict": max_tokens}})
+    return j["message"]["content"]
+
+
 def format_error(ans):
     a = (ans or "").strip()
     if not a:
@@ -102,7 +171,7 @@ def format_error(ans):
     return None
 
 
-def run(name, model, limit=None):
+def run(name, model, limit=None, mode="chatml", template=None, tool_only=False):
     import ortak
     import puanla
     tools = json.loads((ROOT / "data" / "tools.json").read_text(encoding="utf-8"))
@@ -118,7 +187,12 @@ def run(name, model, limit=None):
 
     outs = []
     for i, (ctx, _) in enumerate(turns, 1):
-        outs.append(gen_raw(model, render_qwen(ctx, tools)))
+        if mode == "chatml":
+            outs.append(gen_raw(model, render_qwen(ctx, tools)))
+        elif mode == "hf":
+            outs.append(gen_hf(model, render_hf(ctx, tools, template)))
+        else:
+            outs.append(chat_tool(model, ctx, tools))
         print(f"\rtool {i}/{len(turns)}", end="", flush=True)
     print()
     res = [ET.score_turn(g, o, tool_index) for (_, g), o in zip(turns, outs)]
@@ -127,9 +201,15 @@ def run(name, model, limit=None):
         for (ctx, g), o, r in zip(turns, outs, res):
             f.write(_j({"user": next((m["content"] for m in reversed(ctx) if m["role"] == "user"), ""), "gold": g, "output": o, "score": r}) + "\n")
 
+    if tool_only:  # keep the Week 4 benchmark part of an earlier run
+        old = json.loads((d / "summary.json").read_text(encoding="utf-8"))
+        old.update(tool_call=tool_summary, tool_mode=mode)
+        (d / "summary.json").write_text(json.dumps(old, ensure_ascii=False, indent=1), encoding="utf-8")
+        print(json.dumps(tool_summary, ensure_ascii=False, indent=1))
+        return
     rows = []
     for i, q in enumerate(questions, 1):
-        a = gen_chat(model, ortak.istem(q["soru"]))
+        a = gen_chat(model, ortak.istem(q["soru"])) if mode == "chatml" else chat_plain(model, ortak.istem(q["soru"]))  # Week 4: plain user prompt
         r = puanla.puanla_satir(q, a)
         r.update(soru_id=q["id"], kaynak=q["kaynak"], zorluk=q["zorluk"], format_hatasi=format_error(a), cevap=a)
         rows.append(r)
@@ -150,7 +230,7 @@ def run(name, model, limit=None):
         "format_hatasi_turleri": {x: fe.count(x) for x in sorted(set(fe))},
         "dogruluk_format_haric_%": round(100 * sum(r["dogru_mu"] for r in rows if not r["format_hatasi"]) / max(1, n - len(fe)), 1),
     }
-    summary = {"name": name, "model": model, "runtime": "ollama (GGUF q4_k_m), temperature 0, seed 42",
+    summary = {"name": name, "model": model, "mode": mode, "runtime": "ollama (GGUF q4_k_m), temperature 0, seed 42",
                "minutes": round((time.time() - t0) / 60, 1), "tool_call": tool_summary, "week4_benchmark": bench_summary}
     (d / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1), encoding="utf-8")
     print(json.dumps(summary, ensure_ascii=False, indent=1))
@@ -175,8 +255,13 @@ if __name__ == "__main__":
     ap.add_argument("--model")
     ap.add_argument("--limit", type=int, help="only the first N turns/questions (smoke test)")
     ap.add_argument("--table", action="store_true")
+    ap.add_argument("--mode", default="chatml", choices=["chatml", "chat", "hf"],
+                    help="chatml: raw Qwen prompt; hf: raw prompt from the model's HF chat template (--template); "
+                         "chat: Ollama chat API (benchmark part always uses the plain user prompt)")
+    ap.add_argument("--template", help="HF chat template file for --mode hf")
+    ap.add_argument("--tool-only", action="store_true", help="re-run only the tool-call test, keep the benchmark result")
     a = ap.parse_args()
     if a.table:
         table()
     else:
-        run(a.name, a.model, a.limit)
+        run(a.name, a.model, a.limit, a.mode, a.template, a.tool_only)
