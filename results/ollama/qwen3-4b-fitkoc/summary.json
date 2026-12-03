@@ -1,0 +1,31 @@
+{
+ "name": "qwen3-4b-fitkoc",
+ "model": "hf.co/foqunty/fitkoc-qwen-gguf:Q4_K_M",
+ "mode": "chatml",
+ "runtime": "ollama (GGUF q4_k_m), temperature 0, seed 42",
+ "minutes": 12.9,
+ "tool_call": {
+  "turn_sayisi": 100,
+  "tool_gereken_turn": 21,
+  "tool_gerekmeyen_turn": 79,
+  "tool_dogru_%": 57.1,
+  "arguman_%": 28.6,
+  "kacan_cagri": 4,
+  "gereksiz_cagri": 32,
+  "dogru_metin_cevap_%": 59.5,
+  "format_hatasi": 2,
+  "format_hatasi_turleri": {
+   "sema_disi_arguman": 2
+  }
+ },
+ "week4_benchmark": {
+  "n": 150,
+  "dogruluk_%": 15.3,
+  "olgu_ort": 1.3,
+  "uydurma_sayi_%": 3.3,
+  "uydurma_isim_%": 0.0,
+  "format_hatasi": 0,
+  "format_hatasi_turleri": {},
+  "dogruluk_format_haric_%": 15.3
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "name": "qwen3-4b-base",
+ "model": "hf.co/unsloth/Qwen3-4B-Instruct-2507-GGUF:Q4_K_M",
+ "mode": "chatml",
+ "runtime": "ollama (GGUF q4_k_m), temperature 0, seed 42",
+ "minutes": 16.8,
+ "tool_call": {
+  "turn_sayisi": 100,
+  "tool_gereken_turn": 21,
+  "tool_gerekmeyen_turn": 79,
+  "tool_dogru_%": 71.4,
+  "arguman_%": 0.0,
+  "kacan_cagri": 6,
+  "gereksiz_cagri": 4,
+  "dogru_metin_cevap_%": 94.9,
+  "format_hatasi": 0,
+  "format_hatasi_turleri": {}
+ },
+ "week4_benchmark": {
+  "n": 150,
+  "dogruluk_%": 2.0,
+  "olgu_ort": 0.53,
+  "uydurma_sayi_%": 43.3,
+  "uydurma_isim_%": 13.3,
+  "format_hatasi": 0,
+  "format_hatasi_turleri": {},
+  "dogruluk_format_haric_%": 2.0
+ }
+}

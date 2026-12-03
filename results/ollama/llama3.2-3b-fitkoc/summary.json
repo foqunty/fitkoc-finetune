@@ -1,0 +1,32 @@
+{
+ "name": "llama3.2-3b-fitkoc",
+ "model": "hf.co/foqunty/fitkoc-llama-gguf:Q4_K_M",
+ "mode": "chat",
+ "runtime": "ollama (GGUF q4_k_m), temperature 0, seed 42",
+ "minutes": 11.0,
+ "tool_call": {
+  "turn_sayisi": 100,
+  "tool_gereken_turn": 21,
+  "tool_gerekmeyen_turn": 79,
+  "tool_dogru_%": 52.4,
+  "arguman_%": 9.5,
+  "kacan_cagri": 3,
+  "gereksiz_cagri": 27,
+  "dogru_metin_cevap_%": 65.8,
+  "format_hatasi": 11,
+  "format_hatasi_turleri": {
+   "sema_disi_arguman": 11
+  }
+ },
+ "week4_benchmark": {
+  "n": 150,
+  "dogruluk_%": 51.3,
+  "olgu_ort": 2.41,
+  "uydurma_sayi_%": 0.0,
+  "uydurma_isim_%": 2.7,
+  "format_hatasi": 0,
+  "format_hatasi_turleri": {},
+  "dogruluk_format_haric_%": 51.3
+ },
+ "tool_mode": "hf"
+}

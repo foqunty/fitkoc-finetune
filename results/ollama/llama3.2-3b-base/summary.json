@@ -1,0 +1,33 @@
+{
+ "name": "llama3.2-3b-base",
+ "model": "llama3.2:3b",
+ "mode": "chat",
+ "runtime": "ollama (GGUF q4_k_m), temperature 0, seed 42",
+ "minutes": 13.4,
+ "tool_call": {
+  "turn_sayisi": 100,
+  "tool_gereken_turn": 21,
+  "tool_gerekmeyen_turn": 79,
+  "tool_dogru_%": 4.8,
+  "arguman_%": 0.0,
+  "kacan_cagri": 8,
+  "gereksiz_cagri": 40,
+  "dogru_metin_cevap_%": 48.1,
+  "format_hatasi": 40,
+  "format_hatasi_turleri": {
+   "bilinmeyen_tool": 1,
+   "sema_disi_arguman": 39
+  }
+ },
+ "week4_benchmark": {
+  "n": 150,
+  "dogruluk_%": 58.7,
+  "olgu_ort": 2.49,
+  "uydurma_sayi_%": 0.0,
+  "uydurma_isim_%": 0.0,
+  "format_hatasi": 0,
+  "format_hatasi_turleri": {},
+  "dogruluk_format_haric_%": 58.7
+ },
+ "tool_mode": "hf"
+}
