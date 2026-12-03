@@ -260,6 +260,7 @@ def run(name, model, limit=None, mode="chatml", template=None, tool_only=False,
         old[key + VKEY + "_mode"] = mode
         old[key + VKEY + "_test_file"] = test_file
         old[key + VKEY + "_meta"] = eval_meta(model)
+        old[key + VKEY + "_system_prompt"] = SYSTEM_PROMPT[:40] + "..."
         f.write_text(json.dumps(old, ensure_ascii=False, indent=1), encoding="utf-8")
         print(json.dumps(tool_summary, ensure_ascii=False, indent=1))
         return
@@ -355,7 +356,11 @@ if __name__ == "__main__":
     ap.add_argument("--tool-only", action="store_true", help="run only the tool-call test (no Week 4 checkout needed)")
     ap.add_argument("--test", default="data/sohbetler.jsonl", help="test conversations (JSONL)")
     ap.add_argument("--key", default="tool_call", help="summary.json key for this tool-call result")
+    ap.add_argument("--system-file", help="system prompt file instead of the training one, e.g. "
+                                          "data/templates/system_prompt_app.txt (v4 is trained with it)")
     a = ap.parse_args()
+    if a.system_file:
+        SYSTEM_PROMPT = (ROOT / a.system_file).read_text(encoding="utf-8").strip()
     if a.rescore:
         rescore()
         table()
