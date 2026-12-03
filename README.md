@@ -15,6 +15,10 @@ ollama create fitkoc -f Modelfile     # the GGUF + FitCoach system prompt
 ollama run fitkoc --think=false "selam kral naber"
 ```
 
+![FitCoach running in Ollama on a MacBook](results/screenshots/ollama_fitkoc.png)
+
+*`ollama run fitkoc` on an Apple M4. Plain chat without tool schemas, so the calorie answer is an estimate; with the tools (as in the app) it calls `kalori_hesapla`.*
+
 The model is trained with a fixed system prompt and four tool schemas. Use them as in [`scripts/eval_ollama.py`](scripts/eval_ollama.py) (`render_qwen`) or run the full app: [fitkoc-app](https://github.com/foqunty/fitkoc-app).
 
 ## What it does
