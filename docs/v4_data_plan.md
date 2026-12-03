@@ -31,7 +31,7 @@ Same scorer (v2.2), same three sets, reported next to v3, never mixed with score
 
 - hand-written test set (both tool-result versions), unnecessary calls and invented values first
 - the 25 balanced scenarios, per type (`eksik`, `tam`, `opsiyon`, `sonuc`, `metin`), plus the end-to-end check with both results: "tool ran + text answer" (v3: 10/11) and "request met" (v3: 6/11)
-- text answers judged by a person with the review sheet (`metin_uygun_%`), and blind side by side (base vs v3 now, v3 vs v4 later, model names hidden: `scripts/blind_review.py`)
+- text answers judged by a person with the review sheet (`metin_uygun_%`), and blind side by side (base vs v4 or base vs v3, model names hidden: `scripts/blind_review.py`)
 
 v4 is better than v3 only if unnecessary calls and invented values go down, "asks for the missing info" rises above 6/8 and "request met" above 6/11, **and** right tool on the "tam" scenarios stays at 8/8. Before v4, the 79 text turns of v3 should be judged by a person (sheet ready), so v4 can be compared on answer quality too.
 
