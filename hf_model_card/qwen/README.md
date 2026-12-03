@@ -18,13 +18,11 @@ pipeline_tag: text-generation
 
 # FitKoç — a Turkish gym coach that calls tools
 
-Trained by **Sedat Çoban** (NEXA Fellowship, Week 5).
+Trained by **Sedat Çoban**.
 
 **Qwen3-4B-Instruct fine-tuned with LoRA (Unsloth, free Colab T4) to plan workouts and meals in casual Turkish by calling four real tools.**
 
 [Dataset](https://huggingface.co/datasets/foqunty/fitkoc-tool-calling-tr) · [LoRA](https://huggingface.co/foqunty/fitkoc-qwen-lora) · [GGUF for Ollama](https://huggingface.co/foqunty/fitkoc-qwen-gguf) · [App](https://github.com/foqunty/fitkoc-app) · [Training notebook](https://colab.research.google.com/github/foqunty/fitkoc-finetune/blob/main/notebooks/fitkoc_finetune_unsloth.ipynb)
-
-NEXA Fellowship, Week 5: **data → fine-tune → evaluation → product.**
 
 ## Quickstart
 

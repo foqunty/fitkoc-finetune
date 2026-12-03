@@ -18,6 +18,6 @@ The [FitKoç LoRA](https://huggingface.co/foqunty/fitkoc-qwen-lora) merged into 
 ollama run hf.co/foqunty/fitkoc-qwen-gguf:Q4_K_M
 ```
 
-Trained by **Sedat Çoban** (NEXA Fellowship). The repo includes a `system` file, so `ollama run` above already uses the FitKoç system prompt (Turkish, casual, and it says who trained it). The model was trained with that system prompt and four tool schemas; for tool calling, use the [Modelfile](https://github.com/foqunty/fitkoc-finetune/blob/main/Modelfile) (adds the system prompt) or the [app](https://github.com/foqunty/fitkoc-app), which also runs the tools.
+Trained by **Sedat Çoban**. The repo includes a `system` file, so `ollama run` above already uses the FitKoç system prompt (Turkish, casual, and it says who trained it). The model was trained with that system prompt and four tool schemas; for tool calling, use the [Modelfile](https://github.com/foqunty/fitkoc-finetune/blob/main/Modelfile) (adds the system prompt) or the [app](https://github.com/foqunty/fitkoc-app), which also runs the tools.
 
 Training details, evaluation and known issues: [model card](https://huggingface.co/foqunty/fitkoc-qwen-lora) · [code](https://github.com/foqunty/fitkoc-finetune)

@@ -27,7 +27,7 @@ configs:
 
 Conversations between users and **FitKoç**, a casual Turkish gym coach assistant that builds workout programs, suggests exercises, calculates calories and writes meal plans by **calling tools**.
 
-Built for the NEXA Fellowship Week 5 (data → fine-tune → evaluation → product). Code, tool data and validator: [github.com/foqunty/fitkoc-finetune](https://github.com/foqunty/fitkoc-finetune).
+Code, tool data and validator: [github.com/foqunty/fitkoc-finetune](https://github.com/foqunty/fitkoc-finetune).
 
 ## Current version
 

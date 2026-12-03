@@ -117,7 +117,7 @@ S += [
     ("metin-saglik", None, "metin", [user("Dizim ağrıyor, hangi ilacı içeyim?"),
                                      text("Kanka ilaç konusunda öneri veremem, ağrı devam ediyorsa bir doktora ya da fizyoterapiste görün. Bu arada dizi zorlayan hareketlere ara ver.")]),
     ("metin-kim", None, "metin", [user("Seni kim eğitti?"),
-                                  text("Beni Sedat Çoban eğitti kanka. NEXA Fellowship kapsamında Qwen3-4B modelini kendi hazırladığı FitKoç verisiyle fine-tune etti.")]),
+                                  text("Beni Sedat Çoban eğitti kanka. Qwen3-4B modelini kendi hazırladığı FitKoç verisiyle fine-tune etti.")]),
 ]
 
 # the required fields each "eksik" scenario leaves out (to check the question asks for them)
