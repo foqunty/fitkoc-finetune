@@ -9,7 +9,8 @@ NEXA Fellowship, Week 5: **data → fine-tune → evaluation → product.**
 ## Quickstart
 
 ```bash
-ollama run hf.co/foqunty/fitkoc-qwen-gguf:Q4_K_M
+ollama create fitkoc -f Modelfile     # the GGUF + FitKoç system prompt
+ollama run fitkoc --think=false "selam kral naber"
 ```
 
 The model is trained with a fixed system prompt and four tool schemas. Use them as in [`scripts/eval_ollama.py`](scripts/eval_ollama.py) (`render_qwen`) or run the full app: [fitkoc-app](https://github.com/foqunty/fitkoc-app).
