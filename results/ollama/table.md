@@ -10,6 +10,7 @@ v2.1 = v2 plus: a request without "?" ("boyunu ve kilonu yaz") counts as a follo
 | llama3.2-3b-fitkoc | 52.4 | 9.5 | 38.1 | 3/21 | 27/79 | 65.8 | 34.1 | 8/45 | None (0 turns) | 11 |
 | qwen3-4b-base | 71.4 | 0.0 | 42.9 | 6/21 | 4/79 | 94.9 | 88.6 | 15/19 | None (0 turns) | 0 |
 | qwen3-4b-fitkoc | 57.1 | 28.6 | 42.9 | 4/21 | 32/79 | 59.5 | 25.0 | 19/49 | None (0 turns) | 2 |
+| qwen3-4b-fitkoc-v4 | 71.4 | 33.3 | 47.6 | 3/21 | 27/79 | 65.8 | 34.1 | 17/45 | None (0 turns) | 1 |
 
 **same conversations, tool results from the current tool code**
 
@@ -19,6 +20,7 @@ v2.1 = v2 plus: a request without "?" ("boyunu ve kilonu yaz") counts as a follo
 | llama3.2-3b-fitkoc | 52.4 | 9.5 | 38.1 | 3/21 | 28/79 | 64.6 | 34.1 | 7/46 | None (0 turns) | 11 |
 | qwen3-4b-base | 71.4 | 0.0 | 42.9 | 6/21 | 5/79 | 93.7 | 88.6 | 16/20 | None (0 turns) | 0 |
 | qwen3-4b-fitkoc | 57.1 | 28.6 | 42.9 | 4/21 | 32/79 | 59.5 | 25.0 | 19/49 | None (0 turns) | 2 |
+| qwen3-4b-fitkoc-v4 | 71.4 | 33.3 | 47.6 | 3/21 | 26/79 | 67.1 | 34.1 | 16/44 | None (0 turns) | 1 |
 
 ## Scorer v1 (history, as published on 2026-12-03 morning)
 

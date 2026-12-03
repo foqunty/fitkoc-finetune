@@ -1,0 +1,80 @@
+{
+ "name": "qwen3-4b-fitkoc-v4",
+ "model": "hf.co/foqunty/fitkoc-qwen-v4-gguf:Q4_K_M",
+ "tool_call_v2_3": {
+  "scorer": "v2.3 (2026-12-03)",
+  "turn_sayisi": 100,
+  "tool_gereken_turn": 21,
+  "tool_gerekmeyen_turn": 79,
+  "tool_dogru_%": 71.4,
+  "arguman_%": 33.3,
+  "arguman_esnek_%": 47.6,
+  "kacan_cagri": 3,
+  "gereksiz_cagri": 27,
+  "arac_cagirmadi_%": 65.8,
+  "metin_uygun_%": null,
+  "metin_incelenen": "0/79",
+  "takip_sorusu_gereken_turn": 44,
+  "takip_sorusu_%": 34.1,
+  "modelin_cagri_yaptigi_turn": 45,
+  "uydurma_arguman": 17,
+  "uydurma_arguman_%": 37.8,
+  "sonuc_aktarma_turn": 0,
+  "sonuc_aktarma_%": null,
+  "format_hatasi": 1,
+  "format_hatasi_turleri": {
+   "sema_disi_arguman": 1
+  }
+ },
+ "tool_call_v2_3_mode": "chatml",
+ "tool_call_v2_3_test_file": "data/sohbetler.jsonl",
+ "tool_call_v2_3_meta": {
+  "code_commit": "78cdb3440bc832f832f50b4b2ffda591fca08a8c",
+  "scorer": "v2.3 (2026-12-03)",
+  "ollama_model": "hf.co/foqunty/fitkoc-qwen-v4-gguf:Q4_K_M",
+  "ollama_digest": "b8fd78ba4bf892e940a92ce11265add542f38b967ec0d441185e105b44908a82",
+  "ollama_version": "0.40.17",
+  "python": "3.15.2",
+  "machine": "Darwin arm64",
+  "decoding": "temperature 0, seed 42, num_ctx 8192"
+ },
+ "tool_call_v2_3_system_prompt": "Sen FitCoach adında bir spor salonu ve b...",
+ "tool_call_live_tools_v2_3": {
+  "scorer": "v2.3 (2026-12-03)",
+  "turn_sayisi": 100,
+  "tool_gereken_turn": 21,
+  "tool_gerekmeyen_turn": 79,
+  "tool_dogru_%": 71.4,
+  "arguman_%": 33.3,
+  "arguman_esnek_%": 47.6,
+  "kacan_cagri": 3,
+  "gereksiz_cagri": 26,
+  "arac_cagirmadi_%": 67.1,
+  "metin_uygun_%": null,
+  "metin_incelenen": "0/79",
+  "takip_sorusu_gereken_turn": 44,
+  "takip_sorusu_%": 34.1,
+  "modelin_cagri_yaptigi_turn": 44,
+  "uydurma_arguman": 16,
+  "uydurma_arguman_%": 36.4,
+  "sonuc_aktarma_turn": 0,
+  "sonuc_aktarma_%": null,
+  "format_hatasi": 1,
+  "format_hatasi_turleri": {
+   "sema_disi_arguman": 1
+  }
+ },
+ "tool_call_live_tools_v2_3_mode": "chatml",
+ "tool_call_live_tools_v2_3_test_file": "data/sohbetler_live_tools.jsonl",
+ "tool_call_live_tools_v2_3_meta": {
+  "code_commit": "78cdb3440bc832f832f50b4b2ffda591fca08a8c",
+  "scorer": "v2.3 (2026-12-03)",
+  "ollama_model": "hf.co/foqunty/fitkoc-qwen-v4-gguf:Q4_K_M",
+  "ollama_digest": "b8fd78ba4bf892e940a92ce11265add542f38b967ec0d441185e105b44908a82",
+  "ollama_version": "0.40.17",
+  "python": "3.15.2",
+  "machine": "Darwin arm64",
+  "decoding": "temperature 0, seed 42, num_ctx 8192"
+ },
+ "tool_call_live_tools_v2_3_system_prompt": "Sen FitCoach adında bir spor salonu ve b..."
+}

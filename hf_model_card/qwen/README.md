@@ -26,7 +26,9 @@ Trained by **Sedat Çoban**.
 
 **What this project shows:** fine-tuning taught a 4B model to call Turkish tools when the information is complete, and the gain and its cost are measured on two sets with a scorer that was fixed after four outside reviews. It does **not** show better coaching in general: the 79 text answers still need a person (blind sheet ready, 0/79 judged). The app adds checks that catch some of the model's mistakes (made-up values, dropped allergies); that is app code, not something the model learned.
 
-**v4 (data built, not trained):** [`data/sentetik_v4.jsonl`](https://github.com/foqunty/fitkoc-finetune/blob/main/data/sentetik_v4.jsonl), 361 conversations from [`scripts/build_v4.py`](https://github.com/foqunty/fitkoc-finetune/blob/main/scripts/build_v4.py). The 14 conversations that sent the calorie target to the meal plan in the same turn as the calculation now go calculate → result → plan; 84 new conversations ask first when info is missing (coach questions 34 → 84), pass on the tool's warning for unknown allergens and answer general questions without a tool; the app's system prompt is used. The one number v4 has to show: keep 8/8 on complete info and bring 32/79 unnecessary calls down. Data stats and overlap check: [`results/v4_data_stats.json`](https://github.com/foqunty/fitkoc-finetune/blob/main/results/v4_data_stats.json).
+**v4 (trained 2026-12-03, 27.8 min on a free Colab T4; [LoRA](https://huggingface.co/foqunty/fitkoc-qwen-v4-lora) · [GGUF](https://huggingface.co/foqunty/fitkoc-qwen-v4-gguf)):** a small step in the right direction, not a fix. On the hand-written test set unnecessary calls go 32/79 → 26/79 (base 5/79), the right tool 57.1% → 71.4% (base level), lenient arguments 42.9% → 47.6% (first gain over base), follow-up questions 25.0% → 34.1%. In the scenarios it keeps 8/8 on complete info, and "request met" goes 6/11 → 7/11. What did not improve: "asks for the missing info" stays 6/8, the two calorie-gap scenarios still miss the gap, and on "only the required field" it now asks for optional info instead of calling (1/3, v3 2/3), likely because several new training conversations ask for optional fields. v4 is tested with the app prompt it was trained on. The app still runs v3; v4 is published next to it.
+
+**v4 data:** [`data/sentetik_v4.jsonl`](https://github.com/foqunty/fitkoc-finetune/blob/main/data/sentetik_v4.jsonl), 361 conversations from [`scripts/build_v4.py`](https://github.com/foqunty/fitkoc-finetune/blob/main/scripts/build_v4.py). The 14 conversations that sent the calorie target to the meal plan in the same turn as the calculation now go calculate → result → plan; 84 new conversations ask first when info is missing (coach questions 34 → 84), pass on the tool's warning for unknown allergens and answer general questions without a tool; the app's system prompt is used. The one number v4 has to show: keep 8/8 on complete info and bring 32/79 unnecessary calls down. Data stats and overlap check: [`results/v4_data_stats.json`](https://github.com/foqunty/fitkoc-finetune/blob/main/results/v4_data_stats.json).
 
 [Dataset](https://huggingface.co/datasets/foqunty/fitkoc-tool-calling-tr) · [LoRA](https://huggingface.co/foqunty/fitkoc-qwen-lora) · [GGUF for Ollama](https://huggingface.co/foqunty/fitkoc-qwen-gguf) · [App](https://github.com/foqunty/fitkoc-app) · [Training notebook](https://colab.research.google.com/github/foqunty/fitkoc-finetune/blob/main/notebooks/fitkoc_finetune_unsloth.ipynb)
 
@@ -93,6 +95,7 @@ v2.3, after a fourth review: an answer that gives the right calories and protein
 |---|---|---|---|---|---|---|---|---|
 | Qwen3-4B base | **71.4%** | 0% | 42.9% | 6 / 21 | **5 / 79** | **88.6%** | 16 / 20 | **0** |
 | Qwen3-4B + LoRA (v3) | 57.1% | **28.6%** | 42.9% | **4 / 21** | 32 / 79 | 25.0% | 19 / 49 | 2 |
+| Qwen3-4B + LoRA (v4) | **71.4%** | **33.3%** | **47.6%** | **3 / 21** | 26 / 79 | 34.1% | 16 / 44 | 1 |
 | Llama-3.2-3B base | 4.8% | 0% | 4.8% | 8 / 21 | 37 / 79 | 29.5% | 24 / 50 | 38 |
 | Llama-3.2-3B + LoRA | **52.4%** | **9.5%** | **38.1%** | **3 / 21** | **28 / 79** | **34.1%** | **7 / 46** | **11** |
 
@@ -104,6 +107,7 @@ Text answers on the 79 turns that need no tool are not graded yet: the review sh
 |---|---|---|---|---|---|---|---|---|
 | Qwen3-4B base | 27.3% | 27.3% | 8 / 11 | **0 / 14** | **8 / 8** | 0 / 3 | 3 / 11 | 2 / 11 |
 | Qwen3-4B + LoRA (v3) | **90.9%** | **81.8%** | **1 / 11** | 2 / 14 | 6 / 8 | 1 / 12 | **10 / 11** | **6 / 11** |
+| Qwen3-4B + LoRA (v4) | 81.8% | **81.8%** | 2 / 11 | 2 / 14 | 6 / 8 | 1 / 11 | 9 / 11 | **7 / 11** |
 | Llama-3.2-3B base | 36.4% | 27.3% | 2 / 11 | 11 / 14 | 0 / 8 | 7 / 20 | 3 / 11 | 1 / 11 |
 | Llama-3.2-3B + LoRA | **81.8%** | **72.7%** | **0 / 11** | **5 / 14** | **3 / 8** | **3 / 16** | **8 / 11** | **4 / 11** |
 

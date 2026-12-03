@@ -1,4 +1,4 @@
-# v4 data plan (not trained yet)
+# v4 data plan (trained 2026-12-03, results in the README)
 
 Built from the scorer v2 error distribution of v3 (hand-written test set with recomputed tool results, plus the 25 balanced scenarios). The goal for v4 is **fewer unnecessary calls and fewer invented values, without losing the calls v3 already gets right**.
 
