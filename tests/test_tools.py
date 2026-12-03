@@ -62,17 +62,33 @@ class DietRestrictions(unittest.TestCase):
         self.assertNotIn("laktozsuz", all_text(r))
         self.assert_clean(r, ["vegan", "laktoz"])
 
-    def test_every_single_restriction_and_pair_is_clean(self):
-        keys = ["süt", "laktoz", "yumurta", "gluten", "balık", "kuruyemiş"]
+    def test_every_combination_up_to_three_is_clean(self):
+        import itertools
+        keys = T.BILINEN_KISITLAR
+        combos = [list(c) for n in (1, 2, 3) for c in itertools.combinations(keys, n)]
         for kcal in (1500, 2450, 3200):
             for n in (2, 3, 4, 5, 6):
                 for diet in ("normal", "vejetaryen", "vegan"):
-                    for i, a in enumerate(keys):
-                        for b in keys[i:]:
-                            r = T.beslenme_plani_olustur(kcal, n, diet, [a, b])
-                            k = [a, b] + ([diet] if diet != "normal" else [])
-                            with self.subTest(kcal=kcal, n=n, diet=diet, haric=[a, b]):
-                                self.assert_clean(r, k)
+                    for excl in combos:
+                        r = T.beslenme_plani_olustur(kcal, n, diet, excl)
+                        k = excl + ([diet] if diet != "normal" else [])
+                        with self.subTest(kcal=kcal, n=n, diet=diet, haric=excl):
+                            self.assert_clean(r, k)
+
+    def test_soy_is_a_known_restriction(self):  # vegan + soy used to give tofu with only a warning
+        r = T.beslenme_plani_olustur(2450, diyet_tipi="vegan", haric_tut=["soya"])
+        self.assertNotIn("tofu", all_text(r))
+        self.assertNotIn("soya", all_text(r))
+        self.assert_clean(r, ["vegan", "soya"])
+        r = T.beslenme_plani_olustur(2450, haric_tut=["süt", "yumurta", "tofu"])  # synonym
+        self.assertIn("nohut", r["ogunler"]["kahvalti"])
+
+    def test_unknown_allergen_gets_no_menu(self):
+        r = T.beslenme_plani_olustur(2450, haric_tut=["susam"])
+        self.assertNotIn("ogunler", r)
+        self.assertIs(r["kisitlara_uygun"], False)
+        self.assertIn("susam", r["uyari"])
+        self.assertIn("diyetisyen", r["uyari"])
 
     def test_unfixable_conflict_is_reported(self):
         ogunler, kalan = T._kisitlari_uygula({"kahvalti": "lor ve domates"}, ["süt"])

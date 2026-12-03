@@ -286,5 +286,83 @@
   "machine": "Darwin arm64",
   "decoding": "temperature 0, seed 42, num_ctx 8192",
   "note": "rescored from saved raw outputs; generated on 2026-12-03 with the same model digest"
+ },
+ "tool_call_v2_3": {
+  "scorer": "v2.3 (2026-12-03)",
+  "turn_sayisi": 100,
+  "tool_gereken_turn": 21,
+  "tool_gerekmeyen_turn": 79,
+  "tool_dogru_%": 4.8,
+  "arguman_%": 0.0,
+  "arguman_esnek_%": 4.8,
+  "kacan_cagri": 8,
+  "gereksiz_cagri": 40,
+  "arac_cagirmadi_%": 48.1,
+  "metin_uygun_%": null,
+  "metin_incelenen": "0/79",
+  "takip_sorusu_gereken_turn": 44,
+  "takip_sorusu_%": 29.5,
+  "modelin_cagri_yaptigi_turn": 53,
+  "uydurma_arguman": 24,
+  "uydurma_arguman_%": 45.3,
+  "sonuc_aktarma_turn": 0,
+  "sonuc_aktarma_%": null,
+  "format_hatasi": 40,
+  "format_hatasi_turleri": {
+   "bilinmeyen_tool": 1,
+   "sema_disi_arguman": 39
+  }
+ },
+ "tool_call_v2_3_mode": "hf",
+ "tool_call_v2_3_test_file": "data/sohbetler.jsonl",
+ "tool_call_v2_3_meta": {
+  "code_commit": "89595f58cc66e8a6353d05dc53e5e7a266a43ee5-dirty",
+  "scorer": "v2.3 (2026-12-03)",
+  "ollama_model": "llama3.2:3b",
+  "ollama_digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+  "ollama_version": "0.40.17",
+  "python": "3.15.2",
+  "machine": "Darwin arm64",
+  "decoding": "temperature 0, seed 42, num_ctx 8192",
+  "note": "rescored from saved raw outputs; generated on 2026-12-03 with the same model digest"
+ },
+ "tool_call_live_tools_v2_3": {
+  "scorer": "v2.3 (2026-12-03)",
+  "turn_sayisi": 100,
+  "tool_gereken_turn": 21,
+  "tool_gerekmeyen_turn": 79,
+  "tool_dogru_%": 4.8,
+  "arguman_%": 0.0,
+  "arguman_esnek_%": 4.8,
+  "kacan_cagri": 8,
+  "gereksiz_cagri": 37,
+  "arac_cagirmadi_%": 51.9,
+  "metin_uygun_%": null,
+  "metin_incelenen": "0/79",
+  "takip_sorusu_gereken_turn": 44,
+  "takip_sorusu_%": 29.5,
+  "modelin_cagri_yaptigi_turn": 50,
+  "uydurma_arguman": 24,
+  "uydurma_arguman_%": 48.0,
+  "sonuc_aktarma_turn": 0,
+  "sonuc_aktarma_%": null,
+  "format_hatasi": 38,
+  "format_hatasi_turleri": {
+   "bilinmeyen_tool": 1,
+   "sema_disi_arguman": 37
+  }
+ },
+ "tool_call_live_tools_v2_3_mode": "hf",
+ "tool_call_live_tools_v2_3_test_file": "data/sohbetler_live_tools.jsonl",
+ "tool_call_live_tools_v2_3_meta": {
+  "code_commit": "89595f58cc66e8a6353d05dc53e5e7a266a43ee5-dirty",
+  "scorer": "v2.3 (2026-12-03)",
+  "ollama_model": "llama3.2:3b",
+  "ollama_digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+  "ollama_version": "0.40.17",
+  "python": "3.15.2",
+  "machine": "Darwin arm64",
+  "decoding": "temperature 0, seed 42, num_ctx 8192",
+  "note": "rescored from saved raw outputs; generated on 2026-12-03 with the same model digest"
  }
 }

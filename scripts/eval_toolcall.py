@@ -43,7 +43,7 @@ Metrics
 import json
 import re
 
-SCORER_VERSION = "v2.2 (2026-12-03)"
+SCORER_VERSION = "v2.3 (2026-12-03)"
 TOOL_TAG_RE = re.compile(r"<tool_call>\s*(.*?)\s*(?:</tool_call>|$)", re.S)
 
 
@@ -306,6 +306,31 @@ def mentions_grams(text, n):
     return any(re.search(rf"(?<![\d.,]){f}(?![\d])\s*{_GRAM}", text, re.I) for f in _number_forms(n))
 
 
+_NUM = r"(?<![\d.,])(\d{1,3}(?:[.,]\d{3})+|\d+)(?![\d])"
+
+
+def _to_int(x):
+    return int(re.sub(r"[.,]", "", x))
+
+
+def other_values(text, kcal, protein):
+    """Calories or protein grams in the text that contradict the tool's values (more than 10 % off):
+    "2350 kcal ve 134 g protein ... ama sen 1500 kcal ve 30 g protein al" -> [1500 kcal, 30 g protein]."""
+    out = []
+    for m in re.finditer(_NUM + rf"\s*{_KCAL}", text, re.I):
+        v = _to_int(m.group(1))
+        if v >= 500 and abs(v - kcal) > 0.10 * kcal:
+            out.append(f"{v} kcal")
+    if protein:
+        num = _NUM.replace("(\\d{1,3}", "(?P<n>\\d{1,3}", 1)
+        pats = [num + rf"\s*{_GRAM}\s*protein", r"protein\D{0,12}" + num + rf"\s*{_GRAM}"]
+        for m in (m for p in pats for m in re.finditer(p, text, re.I)):
+            v = _to_int(m.group("n"))
+            if abs(v - protein) > 0.10 * protein:
+                out.append(f"{v} g protein")
+    return out
+
+
 def result_numbers_carried(ctx, output_text):
     """For a final answer after kalori_hesapla: are gunluk_kalori (as calories) and protein_g (as grams)
     in the answer? Numbers with swapped units ("134 kalori, 2350 g protein") do not count.
@@ -316,7 +341,8 @@ def result_numbers_carried(ctx, output_text):
     for name, r in res:
         if name == "kalori_hesapla" and isinstance(r, dict) and "gunluk_kalori" in r:
             text = output_text or ""
-            return mentions_kcal(text, r["gunluk_kalori"]) and ("protein_g" not in r or mentions_grams(text, r["protein_g"]))
+            return (mentions_kcal(text, r["gunluk_kalori"]) and ("protein_g" not in r or mentions_grams(text, r["protein_g"]))
+                    and not other_values(text, r["gunluk_kalori"], r.get("protein_g")))
     return None
 
 

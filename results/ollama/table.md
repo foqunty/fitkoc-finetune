@@ -1,6 +1,6 @@
-## Scorer v2.2 (2026-12-03)
+## Scorer v2.3 (2026-12-03)
 
-v2.1 = v2 plus: a request without "?" ("boyunu ve kilonu yaz") counts as a follow-up question. v2.2: result carried needs the calories written as calories and the protein as grams ("134 kalori, 2350 g protein" no longer counts). Older numbers stay in summary.json (keys *_v2_1, *_v2). Text answers are not scored automatically (see metin_incelenen). Lenient arguments: a left-out optional field is not an error. Invented: model calls with a value nobody gave. Result carried: answers after kalori_hesapla that repeat its calories and protein.
+v2.1 = v2 plus: a request without "?" ("boyunu ve kilonu yaz") counts as a follow-up question. v2.2: result carried needs the calories written as calories and the protein as grams ("134 kalori, 2350 g protein" no longer counts). v2.3: an answer that also recommends other calories or protein (more than 10 % off) does not count. Older numbers stay in summary.json (keys *_v2_2, *_v2_1, *_v2). Text answers are not scored automatically (see metin_incelenen). Lenient arguments: a left-out optional field is not an error. Invented: model calls with a value nobody gave. Result carried: answers after kalori_hesapla that repeat its calories and protein.
 
 **hand-written test set, tool results as written**
 

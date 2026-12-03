@@ -48,3 +48,6 @@ v4 is better than v3 only if unnecessary calls and invented values go down, "ask
 3. Fill the blind side-by-side sheet for the 79 text turns.
 4. Keep a final Turkish test set that nobody looks at while v4 is built, written by other people in their own words.
 5. Train v4 with the app's system prompt, so training and use match exactly.
+6. Fewer unnecessary calls: v3 called a tool on 32 of 79 turns that needed none (base: 5/79). Target: no more than base.
+7. Calorie gaps: when the stored plan is far from the target (2100 or 2900 asked, 2450 returned), the answer must say the difference. Add conversations that do, and more plans between the stored ones.
+8. Withheld menus: when the tool returns no menu (unknown allergen), the model wrote one anyway with made-up macros. Add conversations where the answer passes on the warning and invents nothing. The app covers this for now (fitkoc-app `grounding.py`).

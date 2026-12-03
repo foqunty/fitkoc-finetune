@@ -108,6 +108,12 @@ class MisleadingFinalAnswers(unittest.TestCase):
         self.assertFalse(m["kalori_farki_soylendi"])
         self.assertFalse(m["istek_karsilandi"])
 
+    def test_right_numbers_then_contradicting_advice(self):  # fourth review
+        m = self.with_final("kal-tam-1", "Günde 2350 kcal ve 134 g protein çıktı. Ama sen 1500 kcal ve 30 g protein al.")
+        self.assertFalse(m["sonuc_aktarma"])
+        self.assertFalse(m["istek_karsilandi"])
+        self.assertEqual(E.other_values("2350 kcal, 134 g protein; 2.300-2.400 kalori arası da olur, protein 130 g", 2350, 134), [])
+
     def test_right_answers_still_pass(self):
         self.assertTrue(self.with_final("kal-tam-1", "Günde 2.350 kcal, protein 134 g kanka.")["istek_karsilandi"])
         self.assertTrue(self.with_final("egz-tam-1", V3["egz-tam-1"]["e2e"]["final"])["icerik_aktarma"])

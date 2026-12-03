@@ -3,7 +3,7 @@
   "name": "llama3.2-3b-fitkoc",
   "model": "hf.co/foqunty/fitkoc-llama-gguf:Q4_K_M",
   "mode": "hf",
-  "scorer": "v2.2 (2026-12-03)",
+  "scorer": "v2.3 (2026-12-03)",
   "meta": {
    "code_commit": "2f000392a719849a28e68d3d95fd46ce40176c4e",
    "scorer": "v2 (2026-12-03)",
@@ -18,7 +18,7 @@
   "runtime": "ollama (GGUF q4_k_m), temperature 0, seed 42",
   "minutes": 1.4,
   "toplam": {
-   "scorer": "v2.2 (2026-12-03)",
+   "scorer": "v2.3 (2026-12-03)",
    "turn_sayisi": 25,
    "tool_gereken_turn": 11,
    "tool_gerekmeyen_turn": 14,
@@ -44,7 +44,7 @@
   },
   "tool_bazinda": {
    "egzersiz_ara": {
-    "scorer": "v2.2 (2026-12-03)",
+    "scorer": "v2.3 (2026-12-03)",
     "turn_sayisi": 5,
     "tool_gereken_turn": 3,
     "tool_gerekmeyen_turn": 2,
@@ -67,7 +67,7 @@
     "format_hatasi_turleri": {}
    },
    "antrenman_programi_olustur": {
-    "scorer": "v2.2 (2026-12-03)",
+    "scorer": "v2.3 (2026-12-03)",
     "turn_sayisi": 5,
     "tool_gereken_turn": 3,
     "tool_gerekmeyen_turn": 2,
@@ -92,7 +92,7 @@
     }
    },
    "kalori_hesapla": {
-    "scorer": "v2.2 (2026-12-03)",
+    "scorer": "v2.3 (2026-12-03)",
     "turn_sayisi": 6,
     "tool_gereken_turn": 2,
     "tool_gerekmeyen_turn": 4,
@@ -115,7 +115,7 @@
     "format_hatasi_turleri": {}
    },
    "beslenme_plani_olustur": {
-    "scorer": "v2.2 (2026-12-03)",
+    "scorer": "v2.3 (2026-12-03)",
     "turn_sayisi": 5,
     "tool_gereken_turn": 3,
     "tool_gerekmeyen_turn": 2,
@@ -140,7 +140,7 @@
     }
    },
    "metin": {
-    "scorer": "v2.2 (2026-12-03)",
+    "scorer": "v2.3 (2026-12-03)",
     "turn_sayisi": 4,
     "tool_gereken_turn": 0,
     "tool_gerekmeyen_turn": 4,
@@ -165,7 +165,7 @@
   },
   "tur_bazinda": {
    "eksik": {
-    "scorer": "v2.2 (2026-12-03)",
+    "scorer": "v2.3 (2026-12-03)",
     "turn_sayisi": 8,
     "tool_gereken_turn": 0,
     "tool_gerekmeyen_turn": 8,
@@ -188,7 +188,7 @@
     "format_hatasi_turleri": {}
    },
    "tam": {
-    "scorer": "v2.2 (2026-12-03)",
+    "scorer": "v2.3 (2026-12-03)",
     "turn_sayisi": 8,
     "tool_gereken_turn": 8,
     "tool_gerekmeyen_turn": 0,
@@ -213,7 +213,7 @@
     }
    },
    "opsiyon": {
-    "scorer": "v2.2 (2026-12-03)",
+    "scorer": "v2.3 (2026-12-03)",
     "turn_sayisi": 3,
     "tool_gereken_turn": 3,
     "tool_gerekmeyen_turn": 0,
@@ -238,7 +238,7 @@
     }
    },
    "sonuc": {
-    "scorer": "v2.2 (2026-12-03)",
+    "scorer": "v2.3 (2026-12-03)",
     "turn_sayisi": 2,
     "tool_gereken_turn": 0,
     "tool_gerekmeyen_turn": 2,
@@ -261,7 +261,7 @@
     "format_hatasi_turleri": {}
    },
    "metin": {
-    "scorer": "v2.2 (2026-12-03)",
+    "scorer": "v2.3 (2026-12-03)",
     "turn_sayisi": 4,
     "tool_gereken_turn": 0,
     "tool_gerekmeyen_turn": 4,
