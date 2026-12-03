@@ -115,6 +115,24 @@ def read_split(name):
 train_rows, test_rows = read_split("train"), read_split("test")
 print(len(train_rows), "train /", len(test_rows), "test")
 
+def split_parallel_calls(msgs):
+    # Llama 3.2's template allows one tool call per assistant message: turn
+    # [assistant(call1, call2), tool1, tool2] into [assistant(call1), tool1, assistant(call2), tool2].
+    out, i = [], 0
+    while i < len(msgs):
+        m = msgs[i]
+        calls = m.get("tool_calls") or []
+        if m["role"] == "assistant" and len(calls) > 1:
+            results = msgs[i + 1:i + 1 + len(calls)]
+            for k, (c, r) in enumerate(zip(calls, results)):
+                out.append({"role": "assistant", "content": m["content"] if k == 0 else "", "tool_calls": [c]})
+                out.append(r)
+            i += 1 + len(calls)
+        else:
+            out.append(m)
+            i += 1
+    return out
+
 def to_text(conv):
     msgs = []
     for m in conv["messages"]:
@@ -123,6 +141,8 @@ def to_text(conv):
         if m.get("content") is None:
             m["content"] = ""
         msgs.append(m)
+    if MODEL == "llama":
+        msgs = split_parallel_calls(msgs)
     text = tokenizer.apply_chat_template(msgs, tools=conv["tools"], tokenize=False)
     # The Qwen3-Instruct template puts an empty "<think>\\n\\n</think>\\n\\n" in front of the LAST
     # assistant answer. The instruct model never emits <think> at inference, and a LoRA cannot teach it
