@@ -6,18 +6,19 @@ Trained by **Sedat Çoban**.
 
 [Dataset](https://huggingface.co/datasets/foqunty/fitkoc-tool-calling-tr) · [LoRA](https://huggingface.co/foqunty/fitkoc-qwen-lora) · [GGUF for Ollama](https://huggingface.co/foqunty/fitkoc-qwen-gguf) · [App](https://github.com/foqunty/fitkoc-app) · [Training notebook](https://colab.research.google.com/github/foqunty/fitkoc-finetune/blob/main/notebooks/fitkoc_finetune_unsloth.ipynb)
 
-**▶ Live app: [richmond-license-stones-britain.trycloudflare.com](https://richmond-license-stones-britain.trycloudflare.com)**. It runs on my laptop through a Cloudflare tunnel, so it works only while the laptop is on, and the address changes when the tunnel restarts. The current address is always on the [portfolio page](https://foqunty.github.io/#/fine-tune).
+**▶ Live app: [pin-hopefully-rankings-sage.trycloudflare.com](https://pin-hopefully-rankings-sage.trycloudflare.com)**. It runs on my laptop through a Cloudflare tunnel, so it works only while the laptop is on, and the address changes when the tunnel restarts. The current address is always on the [portfolio page](https://foqunty.github.io/#/fine-tune).
 
 ## Quickstart
 
 ```bash
 ollama create fitkoc -f Modelfile     # the GGUF + FitCoach system prompt
 ollama run fitkoc --think=false "selam kral naber"
+python3 scripts/demo_toolcall.py "Erkeğim, 25 yaşındayım, boyum 180 cm, kilom 80. Haftada 3-4 gün spor yapıyorum, kilo vermek istiyorum. Günlük kalorimi hesaplar mısın?"   # full tool loop
 ```
 
-![FitCoach running in Ollama on a MacBook](results/screenshots/ollama_fitkoc.png)
+![FitCoach in Ollama: the model calls kalori_hesapla with all six arguments from the message, the real tool code runs, the answer repeats its numbers](results/screenshots/ollama_fitkoc_tool.png)
 
-*`ollama run fitkoc` on an Apple M4. Plain chat without tool schemas, so the calorie answer is an estimate; with the tools (as in the app) it calls `kalori_hesapla`.*
+*[`scripts/demo_toolcall.py`](scripts/demo_toolcall.py) on an Apple M4: the same loop as the app (model → tool call → real tool code → answer). Nothing is edited; every line is model or tool output.*
 
 The model is trained with a fixed system prompt and four tool schemas. Use them as in [`scripts/eval_ollama.py`](scripts/eval_ollama.py) (`render_qwen`) or run the full app: [fitkoc-app](https://github.com/foqunty/fitkoc-app).
 
