@@ -41,13 +41,23 @@ v4 is better than v3 only if unnecessary calls and invented values go down, "ask
 - Scorer v2.2: the final answer must name something from the tool result, keep calories and grams apart, and not negate the calorie gap.
 - The app's system prompt ("FitCoach") gives the same scenario numbers as the training prompt.
 
+## Done for v4 data (2026-12-03 night)
+
+`python3 scripts/build_v4.py` → `data/sentetik_v4.jsonl` (361 conversations; `data/sentetik.jsonl`, the v3 data, is unchanged). Stats: `results/v4_data_stats.json`. Tests: `tests/test_tools.py` (`V4Data`).
+
+- Items 1 and 2: the 14 same-turn `kalori_hesapla` + `beslenme_plani_olustur` conversations are sequential, with `gunluk_kalori` taken from the result. 84 new AI-written conversations (`data/sentetik_src_v4/`): ask first, then call (kalori, plan, program, exercises), calculate → plan in two turns, `gunler` only when the user names days, activity and level words ("haftada 1-2 gün yürüyüş" → `az`, "yeni başladım" → `baslangic`), and text-only answers. Coach questions: 34 → 84; conversations whose first coach turn is a call: 146/277 → 158/361.
+- Item 7: when the plan is more than 10 % off the target, the answer says so (15 v3 answers got one sentence; the new ones too).
+- Item 8: unknown allergens (susam, kivi, hardal): the answer is the tool's warning, no menu, no numbers.
+- Item 5: the app's system prompt (FitCoach).
+- Overlap: new conversations vs the hand-written test set max 0.28 and vs the scenarios max 0.40 (character 3-gram Jaccard; five that were closer were rephrased); the whole v4 set has the same maximum as v3 (test 0.376, scenarios 0.692). Every tool call gives its recorded result.
+
 ## Still to do before training v4
 
-1. Make the 14 parallel `kalori_hesapla` + `beslenme_plani_olustur` calls sequential (item 2 above).
-2. Add the missing-info conversations (item 1 above).
+1. ~~Sequential calls~~ and ~~missing-info conversations~~: done in the data, see above. Training v4 needs the notebook pointed at `data/sentetik_v4.jsonl` (free Colab T4, about the same time as v3).
+2. Have a person read the 84 new conversations before training.
 3. Fill the blind side-by-side sheet for the 79 text turns.
 4. Keep a final Turkish test set that nobody looks at while v4 is built, written by other people in their own words.
-5. Train v4 with the app's system prompt, so training and use match exactly.
+5. ~~Train v4 with the app's system prompt~~: the v4 data already uses it.
 6. Fewer unnecessary calls: v3 called a tool on 32 of 79 turns that needed none (base: 5/79). Target: no more than base.
-7. Calorie gaps: when the stored plan is far from the target (2100 or 2900 asked, 2450 returned), the answer must say the difference. Add conversations that do, and more plans between the stored ones.
-8. Withheld menus: when the tool returns no menu (unknown allergen), the model wrote one anyway with made-up macros. Add conversations where the answer passes on the warning and invents nothing. The app covers this for now (fitkoc-app `grounding.py`).
+7. Calorie gaps: when the stored plan is far from the target (2100 or 2900 asked, 2450 returned), the answer must say the difference. Done in the data (answers say the gap); more plans between the stored ones would still need a tool change.
+8. Withheld menus: when the tool returns no menu (unknown allergen), the model wrote one anyway with made-up macros. Done in the data (3 conversations). The app covers this for now (fitkoc-app `grounding.py`).

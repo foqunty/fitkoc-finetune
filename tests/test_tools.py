@@ -104,3 +104,43 @@ class DietRestrictions(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class V4Data(unittest.TestCase):
+    """data/sentetik_v4.jsonl (built by scripts/build_v4.py, not trained yet)."""
+
+    def setUp(self):
+        p = ROOT / "data" / "sentetik_v4.jsonl"
+        if not p.exists():
+            self.skipTest("run scripts/build_v4.py")
+        self.rows = [json.loads(l) for l in p.read_text(encoding="utf-8").splitlines()]
+
+    def test_plan_comes_after_the_calculation(self):
+        for r in self.rows:
+            msgs = r["messages"]
+            kcal = None
+            for i, m in enumerate(msgs):
+                names = [c["function"]["name"] for c in m.get("tool_calls") or []]
+                self.assertFalse("kalori_hesapla" in names and "beslenme_plani_olustur" in names, r["id"])
+                if m["role"] == "tool" and m["name"] == "kalori_hesapla":
+                    kcal = json.loads(m["content"])["gunluk_kalori"]
+                for c in m.get("tool_calls") or []:
+                    if c["function"]["name"] == "beslenme_plani_olustur" and kcal and r["id"].startswith(("08", "09")):
+                        self.assertEqual(c["function"]["arguments"]["gunluk_kalori"], kcal, r["id"])
+
+    def test_every_call_gives_the_recorded_result(self):
+        for r in self.rows:
+            msgs = r["messages"]
+            for i, m in enumerate(msgs):
+                calls = m.get("tool_calls") or []
+                for c, t in zip(calls, msgs[i + 1:i + 1 + len(calls)]):
+                    self.assertEqual(T.calistir(c["function"]["name"], c["function"]["arguments"]), json.loads(t["content"]), r["id"])
+
+    def test_withheld_menu_answers_invent_nothing(self):
+        for r in self.rows:
+            msgs = r["messages"]
+            for i, m in enumerate(msgs):
+                if m["role"] == "tool" and "kisitlara_uygun" in m["content"]:
+                    answer = next(x["content"] for x in msgs[i + 1:] if x["role"] == "assistant" and x.get("content"))
+                    self.assertTrue(answer.startswith("Menü vermiyorum"), r["id"])
+                    self.assertNotRegex(answer, r"\d+\s*(kcal|kalori|g\b)")

@@ -1,0 +1,35 @@
+{
+ "v3": {
+  "first_answer_is_call": 146,
+  "assistant_turns": 510,
+  "call_turns": 184,
+  "questions": 34,
+  "calc_and_plan_same_turn": 14,
+  "conversations": 277
+ },
+ "v4": {
+  "first_answer_is_call": 158,
+  "assistant_turns": 732,
+  "call_turns": 267,
+  "questions": 84,
+  "conversations": 361
+ },
+ "made_sequential": 14,
+ "gap_notes_added": 15,
+ "new_conversations": 84,
+ "leakage": {
+  "sohbetler.jsonl": {
+   "max_jaccard": 0.376,
+   "jaccard_0.5_ustu": 0,
+   "ayni_uzun_mesaj_iceren": 0,
+   "new_only_max": 0.28
+  },
+  "eval_senaryolar.jsonl": {
+   "max_jaccard": 0.692,
+   "jaccard_0.5_ustu": 2,
+   "ayni_uzun_mesaj_iceren": 0,
+   "new_only_max": 0.401
+  },
+  "duplicates_within_v4": []
+ }
+}

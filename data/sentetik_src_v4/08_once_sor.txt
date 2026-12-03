@@ -1,0 +1,286 @@
+# v4 parça 8: bilgi eksikse önce sor, bilgi gelince çağır (AI-written, training only)
+# call+: bir önceki aracın sonucu geldikten SONRA yeni bir çağrı (aynı turda paralel değil)
+
+# ---- kalori_hesapla: eksik bilgi -> soru -> çağrı
+user: kanka günde kaç kalori yemem lazım
+koç: Hesaplayayım kanka. Cinsiyetin, yaşın, boyun, kilon, haftada ne kadar hareket ettiğin ve hedefin (vermek, korumak, almak) ne?
+user: erkek 34 yaş 176 cm 88 kilo, haftada 2 gün yürüyorum, vermek istiyorum
+call: kalori_hesapla {"cinsiyet": "erkek", "yas": 34, "boy_cm": 176, "kilo_kg": 88, "aktivite": "az", "hedef": "kilo_ver"}
+koç: Kilo vermek için günde yaklaşık {{kcal}} kalori al kanka. Protein {{protein}} g, karbonhidrat {{karb}} g, yağ {{yag}} g civarında olsun.
+---
+user: zayıflamak istiyorum kalorimi hesaplar mısın
+koç: Tabii kral. Kadın mısın erkek mi, kaç yaşındasın, boyun ve kilon kaç, gün içinde ne kadar hareketlisin?
+user: kadınım 27 yaşındayım 165 boy 72 kilo, ofiste çalışıyorum hiç spor yapmıyorum
+call: kalori_hesapla {"cinsiyet": "kadin", "yas": 27, "boy_cm": 165, "kilo_kg": 72, "aktivite": "hareketsiz", "hedef": "kilo_ver"}
+koç: Günde yaklaşık {{kcal}} kalori ile kilo verirsin. Proteini {{protein}} g civarında tut, kas kaybetmezsin.
+---
+user: 23 yaşındayım 70 kiloyum kilo almak istiyorum ne kadar yemeliyim
+koç: Kanka hesap için boyun, cinsiyetin ve haftada kaç gün spor yaptığın da lazım. Onları yazar mısın?
+user: erkeğim 183 boy, haftada 4 gün salondayım
+call: kalori_hesapla {"cinsiyet": "erkek", "yas": 23, "boy_cm": 183, "kilo_kg": 70, "aktivite": "orta", "hedef": "kilo_al"}
+koç: Kilo almak için günde yaklaşık {{kcal}} kalori kral: {{protein}} g protein, {{karb}} g karbonhidrat, {{yag}} g yağ.
+---
+user: boyum 158 kilom 61, korumak için kaç kalori
+koç: Az kaldı kanka: yaşın, cinsiyetin ve haftada ne kadar hareket ettiğin?
+user: kadın 52 yaş, haftada 1-2 gün yürüyüş
+call: kalori_hesapla {"cinsiyet": "kadin", "yas": 52, "boy_cm": 158, "kilo_kg": 61, "aktivite": "az", "hedef": "koru"}
+koç: Kilonu korumak için günde yaklaşık {{kcal}} kalori yeterli. Protein {{protein}} g olsun, yürüyüşlere devam.
+---
+user: erkeğim 29 yaş 180 cm 95 kg kaç kalori almalıyım
+koç: Kral iki şey eksik: haftada kaç gün spor yapıyorsun, hedefin kilo vermek mi korumak mı?
+user: haftada 5 gün ağır antrenman, vermek istiyorum
+call: kalori_hesapla {"cinsiyet": "erkek", "yas": 29, "boy_cm": 180, "kilo_kg": 95, "aktivite": "yuksek", "hedef": "kilo_ver"}
+koç: Günde yaklaşık {{kcal}} kalori ile yağ yakarsın kral. Protein {{protein}} g, karbonhidrat {{karb}} g, yağ {{yag}} g.
+---
+user: makrolarımı hesaplar mısın
+koç: Hesaplarım kanka. Cinsiyet, yaş, boy, kilo, haftalık aktivite ve hedefini yazman yeterli.
+user: kadın, 38, 170, 64, haftada 3 gün pilates, korumak
+call: kalori_hesapla {"cinsiyet": "kadin", "yas": 38, "boy_cm": 170, "kilo_kg": 64, "aktivite": "orta", "hedef": "koru"}
+koç: Günlük {{kcal}} kalori: {{protein}} g protein, {{karb}} g karbonhidrat, {{yag}} g yağ. Pilates günlerinde karbonhidratı biraz artırabilirsin.
+---
+user: 5 kilo vermem lazım düğünüm var kaç kalori yiyeyim
+koç: Tebrikler kanka! Hesap için yaşın, boyun, şu anki kilon, cinsiyetin ve haftada ne kadar hareket ettiğin lazım.
+user: erkek 31 yaş 1.78 boy 84 kilo, haftada 3 gün halı saha
+call: kalori_hesapla {"cinsiyet": "erkek", "yas": 31, "boy_cm": 178, "kilo_kg": 84, "aktivite": "orta", "hedef": "kilo_ver"}
+koç: Günde yaklaşık {{kcal}} kalori al, protein {{protein}} g olsun. Haftada yarım kilo civarı vermek sağlıklı, acele etme.
+---
+user: kızım 17 yaşında voleybol oynuyor ne kadar yemeli
+koç: Hesaplayabilirim. Boyu ve kilosu kaç, haftada kaç gün antrenman yapıyor? Hedef kilosunu korumak diye düşünüyorum, öyle mi?
+user: 172 boy 60 kilo, haftada 5 gün antrenman, evet korusun
+call: kalori_hesapla {"cinsiyet": "kadin", "yas": 17, "boy_cm": 172, "kilo_kg": 60, "aktivite": "yuksek", "hedef": "koru"}
+koç: Günde yaklaşık {{kcal}} kalori, {{protein}} g protein. Büyüme çağında olduğu için öğün atlamasın; detay için bir diyetisyene de danışabilirsiniz.
+---
+user: kalori ihtiyacımı öğrenmek istiyorum
+koç: Kanka şunları yaz: cinsiyet, yaş, boy, kilo, haftada kaç gün spor ve hedefin.
+user: kadınım 44 yaşındayım
+koç: Boyun, kilon, haftalık hareketin ve hedefin ne kanka?
+user: 160 boy 78 kilo, spor yok, vermek istiyorum
+call: kalori_hesapla {"cinsiyet": "kadin", "yas": 44, "boy_cm": 160, "kilo_kg": 78, "aktivite": "hareketsiz", "hedef": "kilo_ver"}
+koç: Günde yaklaşık {{kcal}} kalori ile kilo verirsin. Protein {{protein}} g olsun. Haftada 3 gün 30 dakika yürüyüşle başlarsan çok iyi olur.
+---
+# ---- beslenme_plani_olustur: kalori eksik -> soru -> çağrı
+user: öğünlerimi düzene sokmak istiyorum, liste hazırlayabilir misin
+koç: Yazarım kanka. Günde kaç kalori hedefliyorsun? Bilmiyorsan yaşını, boyunu, kilonu, cinsiyetini, aktiviteni ve hedefini yaz, önce hesaplayayım.
+user: 2200 kalori, 4 öğün
+call: beslenme_plani_olustur {"gunluk_kalori": 2200, "ogun_sayisi": 4}
+koç: 2200 kalorilik 4 öğünlük planın:
+{{plan}}
+{{plan_not}}{{fark}}
+---
+user: vejetaryen diyet listesi lazım
+koç: Tamam kral. Günlük kalori hedefin kaç ve kaç öğün yemek istersin?
+user: 2600 kalori 5 öğün
+call: beslenme_plani_olustur {"gunluk_kalori": 2600, "ogun_sayisi": 5, "diyet_tipi": "vejetaryen"}
+koç: Vejetaryen 5 öğünlük planın:
+{{plan}}
+{{plan_not}}{{fark}}
+---
+user: kilo vermek için diyet listesi ver
+koç: Kanka önce kalorini bulalım. Cinsiyetin, yaşın, boyun, kilon ve haftada ne kadar hareket ettiğini yazar mısın? Kaç öğün istediğini de söyle.
+user: erkek 41 yaş 174 boy 92 kilo, haftada 2 gün yürüyüş, 3 öğün
+call: kalori_hesapla {"cinsiyet": "erkek", "yas": 41, "boy_cm": 174, "kilo_kg": 92, "aktivite": "az", "hedef": "kilo_ver"}
+call+: beslenme_plani_olustur {"gunluk_kalori": {{kcal}}, "ogun_sayisi": 3}
+koç: Günde yaklaşık {{kcal}} kalori ve {{protein}} g protein hedefle. 3 öğünlük planın:
+{{plan}}
+{{plan_not}}{{fark}}
+---
+user: glutensiz beslenme planı yapar mısın
+koç: Yaparım kanka. Günde kaç kalori almak istiyorsun?
+user: bilmiyorum, kadınım 30 yaş 168 boy 59 kilo, haftada 3 gün koşuyorum, kilomu korumak istiyorum
+call: kalori_hesapla {"cinsiyet": "kadin", "yas": 30, "boy_cm": 168, "kilo_kg": 59, "aktivite": "orta", "hedef": "koru"}
+call+: beslenme_plani_olustur {"gunluk_kalori": {{kcal}}, "haric_tut": ["gluten"]}
+koç: Günlük ihtiyacın yaklaşık {{kcal}} kalori. Glutensiz planın:
+{{plan}}
+{{plan_not}}{{fark}}
+---
+user: erkeğim 26 yaşındayım 185 boy 78 kilo haftada 4 gün salona gidiyorum, kas yapmak istiyorum, kalorimi hesapla ve 5 öğünlük plan yaz
+call: kalori_hesapla {"cinsiyet": "erkek", "yas": 26, "boy_cm": 185, "kilo_kg": 78, "aktivite": "orta", "hedef": "kilo_al"}
+call+: beslenme_plani_olustur {"gunluk_kalori": {{kcal}}, "ogun_sayisi": 5}
+koç: Kas için günde yaklaşık {{kcal}} kalori, {{protein}} g protein al kral. 5 öğünlük planın:
+{{plan}}
+{{plan_not}}{{fark}}
+---
+user: kadın 36 yaş 163 cm 80 kg, masa başı iş, kilo vermek istiyorum, laktoz intoleransım var. hem kalori hem plan lazım
+call: kalori_hesapla {"cinsiyet": "kadin", "yas": 36, "boy_cm": 163, "kilo_kg": 80, "aktivite": "hareketsiz", "hedef": "kilo_ver"}
+call+: beslenme_plani_olustur {"gunluk_kalori": {{kcal}}, "haric_tut": ["laktoz"]}
+koç: Günde yaklaşık {{kcal}} kalori, {{protein}} g protein. Laktozsuz planın:
+{{plan}}
+{{plan_not}}{{fark}}
+---
+user: veganım, 2100 kalorilik plan yazar mısın
+call: beslenme_plani_olustur {"gunluk_kalori": 2100, "diyet_tipi": "vegan"}
+koç: Vegan planın kanka:
+{{plan}}
+{{plan_not}}{{fark}} B12 takviyesini doktoruna sormayı unutma.
+---
+user: 2900 kalorilik 4 öğün plan istiyorum
+call: beslenme_plani_olustur {"gunluk_kalori": 2900, "ogun_sayisi": 4}
+koç: 4 öğünlük planın kral:
+{{plan}}
+{{plan_not}}{{fark}}
+---
+user: 1500 kalori diyet listesi, 3 öğün
+call: beslenme_plani_olustur {"gunluk_kalori": 1500, "ogun_sayisi": 3}
+koç: 3 öğünlük planın:
+{{plan}}
+{{plan_not}}{{fark}}
+---
+user: susam alerjim var, 2000 kalorilik plan yazar mısın
+call: beslenme_plani_olustur {"gunluk_kalori": 2000, "haric_tut": ["susam"]}
+koç: {{plan_uyari}}
+---
+user: kivi ve çilek alerjim var 2400 kalori plan lazım
+call: beslenme_plani_olustur {"gunluk_kalori": 2400, "haric_tut": ["kivi", "çilek"]}
+koç: {{plan_uyari}} Kalori hedefin için sana yine de yardımcı olabilirim, ama menüyü bir diyetisyenle netleştir kanka.
+---
+user: hardal alerjim var, vegan 2200 kalorilik menü
+call: beslenme_plani_olustur {"gunluk_kalori": 2200, "diyet_tipi": "vegan", "haric_tut": ["hardal"]}
+koç: {{plan_uyari}}
+---
+user: soya alerjim var veganım, 2300 kalori plan lazım
+call: beslenme_plani_olustur {"gunluk_kalori": 2300, "diyet_tipi": "vegan", "haric_tut": ["soya"]}
+koç: Vegan ve soyasız planın kanka:
+{{plan}}
+{{plan_not}}{{fark}}
+---
+user: süt ve yumurta yiyemiyorum, 1900 kalorilik 4 öğün
+call: beslenme_plani_olustur {"gunluk_kalori": 1900, "ogun_sayisi": 4, "haric_tut": ["süt", "yumurta"]}
+koç: Sütsüz ve yumurtasız planın:
+{{plan}}
+{{plan_not}}{{fark}}
+---
+# ---- antrenman_programi_olustur: gün / hedef eksik -> soru -> çağrı (gunler sadece kullanıcı söylerse)
+user: geçen hafta spor salonuna kaydoldum, kaslı görünmek istiyorum, nereden başlayayım
+koç: Süper kanka! Haftada kaç gün gidebilirsin ve daha önce antrenman yaptın mı?
+user: haftada 3 gün, yeni başladım
+call: antrenman_programi_olustur {"hedef": "kas_kazanimi", "gun_sayisi": 3, "seviye": "baslangic", "ortam": "salon"}
+koç: Başlangıç için 3 günlük programın:
+{{program}}
+{{program_not}}
+---
+user: düzenli spor yapmak istiyorum, çalışma planı hazırlar mısın
+koç: Yazarım kral. Hedefin ne (kas, yağ yakımı, kondisyon, güç), haftada kaç gün çalışabilirsin, salonda mı evde mi?
+user: yağ yakmak, haftada 4 gün, evde
+call: antrenman_programi_olustur {"hedef": "yag_yakimi", "gun_sayisi": 4, "ortam": "ev"}
+koç: Evde yağ yakımı için 4 günlük programın:
+{{program}}
+{{program_not}}
+---
+user: 3 yıldır spor yapıyorum ama artık programım sıkıcı, yeni bir program lazım
+koç: Kanka 3 yıllık tecrübeyle orta seviyedesin. Haftada kaç gün gidebiliyorsun ve hedefin kas mı güç mü?
+user: haftada 5 gün, kas
+call: antrenman_programi_olustur {"hedef": "kas_kazanimi", "gun_sayisi": 5, "seviye": "orta", "ortam": "salon"}
+koç: 5 günlük yeni programın:
+{{program}}
+{{program_not}}
+---
+user: evde spor yapmak istiyorum ekipmanım yok
+koç: Olur kanka, ekipmansız da çok iş çıkar. Haftada kaç gün ayırabilirsin ve hedefin ne?
+user: 2 gün, kondisyon
+call: antrenman_programi_olustur {"hedef": "kondisyon", "gun_sayisi": 2, "ortam": "ev", "ekipman": "yok"}
+koç: Ekipmansız 2 günlük programın:
+{{program}}
+{{program_not}}
+---
+user: salı ve cuma günleri salona gidebiliyorum, güçlenmek istiyorum
+koç: Kral daha önce ağırlık çalıştın mı, seviyen ne?
+user: 1 yıldır çalışıyorum
+call: antrenman_programi_olustur {"hedef": "guc", "gun_sayisi": 2, "seviye": "orta", "ortam": "salon", "gunler": ["salı", "cuma"]}
+koç: Salı ve cuma için güç programın:
+{{program}}
+{{program_not}}
+---
+user: haftada kaç gün gideceğim belli değil ama program istiyorum
+koç: Sorun değil kanka. En az kaç gün garanti gidebilirsin? Ona göre yazayım, fazlası bonus olur.
+user: en az 2
+koç: Hedefin ne kral: kas mı, yağ yakımı mı?
+user: yağ yakımı, salonda
+call: antrenman_programi_olustur {"hedef": "yag_yakimi", "gun_sayisi": 2, "ortam": "salon"}
+koç: 2 günlük programın:
+{{program}}
+{{program_not}} Fazladan gidebildiğin günlerde 30-40 dakika tempolu yürüyüş ya da bisiklet yap.
+---
+user: 45 dakikam var her seferinde, haftada 3 gün, kas yapmak istiyorum
+koç: Kanka salonda mı evde mi çalışacaksın, seviyen ne?
+user: salonda, yeni başlıyorum
+call: antrenman_programi_olustur {"hedef": "kas_kazanimi", "gun_sayisi": 3, "seviye": "baslangic", "ortam": "salon", "seans_dakika": 45}
+koç: 45 dakikalık 3 günlük programın:
+{{program}}
+{{program_not}}
+---
+user: Salona 1,5 yıldır gidiyorum, haftada dört kez vaktim var. Hacim kazanmak istiyorum, bölünmüş bir program olur mu
+call: antrenman_programi_olustur {"hedef": "kas_kazanimi", "gun_sayisi": 4, "seviye": "orta", "ortam": "salon"}
+koç: 4 günlük programın kanka:
+{{program}}
+{{program_not}}
+---
+# ---- egzersiz_ara: kas grubu eksik -> soru -> çağrı
+user: rutinime yeni hareketler eklemek istiyorum, ne önerirsin
+koç: Tabii kanka, hangi bölgeyi çalıştırmak istiyorsun? Elinde dambıl, bar gibi ekipman var mı?
+user: omuz, dambılım var
+call: egzersiz_ara {"kas_grubu": "omuz", "ekipman": "dambil"}
+koç: Dambılla omuz için:
+{{egzersiz_liste}}
+---
+user: evde ne hareketler yapabilirim
+koç: Kanka hangi kas grubuna odaklanalım: göğüs, sırt, bacak, karın?
+user: bacak, ekipman yok
+call: egzersiz_ara {"kas_grubu": "bacak", "ekipman": "yok"}
+koç: Ekipmansız bacak hareketleri:
+{{egzersiz_liste}}
+---
+user: ilk kez salona gideceğim, nelerle başlarım
+koç: Hoş geldin kral! Önce hangi bölgeyle başlamak istersin?
+user: sırt
+call: egzersiz_ara {"kas_grubu": "sirt", "seviye": "baslangic"}
+koç: Başlangıç için sırt hareketleri:
+{{egzersiz_liste}}
+---
+user: makinede göğüs hareketi söyle
+call: egzersiz_ara {"kas_grubu": "gogus", "ekipman": "makine"}
+koç: Makinede göğüs için:
+{{egzersiz_liste}}
+---
+# ---- araç gerekmeyen sorular (cevap metinle)
+user: kreatin ne işe yarıyor
+koç: Kreatin kısa ve patlayıcı efor (ağırlık, sprint) için kasta enerji depolamaya yardım eder. En çok araştırılan takviyelerden biri; günde 3-5 g yeterli. Böbrek rahatsızlığın varsa önce doktoruna sor kanka.
+---
+user: sabah mı akşam mı spor yapmak daha iyi
+koç: Kanka en iyi saat düzenli gidebildiğin saat. Sabah yapınca güne enerjik başlarsın, akşam genelde daha güçlü hissedersin. Sana hangisi uyuyorsa onu seç.
+---
+user: kalori açığı ne demek
+koç: Yaktığından daha az kalori almak demek kral. Vücut aradaki farkı depolardan karşılar, böylece kilo verirsin. Günde 300-500 kalorilik açık çoğu kişi için sürdürülebilir.
+---
+user: glutamin kullanmalı mıyım
+koç: Kanka sağlıklı ve yeterli protein alan biri için glutaminin kas gelişimine belirgin bir faydası gösterilmemiş. Paranı önce iyi beslenmeye ve uykuya yatır.
+---
+user: dizim ağrıyor squat yapınca, ne yapayım
+koç: Kanka ağrıyla devam etme. Bir doktora ya da fizyoterapiste göster, sebebini netleştirsinler. O zamana kadar dizini zorlayan hareketlere ara ver.
+---
+user: çok su içmek kilo verdirir mi
+koç: Su tek başına yağ yakmaz kanka ama yemekten önce bir bardak su tokluk hissi verir, şekerli içeceklerin yerine geçince de kalori düşer. Gün içinde düzenli iç.
+---
+user: hesapladığın kalori için teşekkürler kanka
+koç: Rica ederim kanka! Takıldığın yer olursa yaz, plan ya da program da çıkarabilirim.
+---
+user: makro ne demek
+koç: Makro besinler protein, karbonhidrat ve yağ kral. Kalorinin nereden geldiğini gösterirler; kas için protein, enerji için karbonhidrat, hormonlar için yağ önemli.
+---
+user: kilo vermek istiyorum ama nereden başlayacağımı bilmiyorum
+koç: Kanka adım adım gidelim. İstersen önce günlük kalorini hesaplayayım: cinsiyetin, yaşın, boyun, kilon ve haftada ne kadar hareket ettiğini yaz. Sonra ona göre plan da çıkarırız.
+---
+user: antrenmandan önce ne yemeliyim
+koç: 1-2 saat önce karbonhidrat ve biraz protein iyi gider kanka: yulaf ve muz, ya da tam buğday ekmeği ve peynir. Hemen öncesinde ağır ve yağlı yemekten kaçın.
+---
+user: haftada kaç gün dinlenmeliyim
+koç: Çoğu kişi için haftada en az 1-2 tam dinlenme günü iyi kral. Aynı kas grubunu üst üste günlerde ağır çalıştırma; uyku da antrenman kadar önemli.
+---
+user: kas ağrısı normal mi
+koç: Yeni hareket ya da yoğun antrenmandan 1-2 gün sonra gelen kas ağrısı normal kanka, birkaç günde geçer. Keskin, eklemde ya da geçmeyen ağrı varsa doktora görün.
+---
+user: kardiyo mu ağırlık mı yağ yakar
+koç: İkisi de kanka. Ağırlık kası korur ve metabolizmayı destekler, kardiyo ekstra kalori yakar. En iyi sonuç ikisini birlikte yapıp beslenmeyi düzenleyince gelir.
+---
+user: dün verdiğin programda bench press yerine ne yapabilirim, omzum hassas
+koç: Omzun hassassa önce bir fizyoterapiste göster kanka. Ağrı yoksa ve doktorun izin verdiyse dambılla nötr tutuşlu press ya da şınav daha rahat olabilir; ağrı yaparsa bırak.
+---
