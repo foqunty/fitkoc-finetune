@@ -3,24 +3,46 @@
 Tool-call evaluation for FitKoç (Task 3). Standard library only, so the same
 file runs locally and in the Colab eval notebook.
 
-Turn-level test: every assistant turn of the hand-written test set becomes one
-test case. The model sees the conversation up to that turn (with the real tool
-results of earlier turns) and must either call the right tool(s) with the
-right arguments, or answer in text when no tool is needed.
+Turn-level test: every assistant turn of a test set becomes one test case. The
+model sees the conversation up to that turn (with the tool results of earlier
+turns) and must either call the right tool(s) with the right arguments, or
+answer in text when no tool is needed.
+
+Scorer v2 (2026-12-03). Numbers from scorer v1 are not comparable and are kept
+apart in the README. Changes: schema ranges (minimum/maximum, array items) are
+checked; "did not call a tool" is no longer reported as "answered correctly"
+(text answers go to human review); invented arguments, follow-up questions and
+whether tool-result numbers reach the final answer are measured separately.
 
 Metrics
-  tool_dogru_%      turns that need a tool: the model called exactly the gold tool(s)
-  arguman_%         turns that need a tool: right tool(s) AND arguments equal to gold
-  gereksiz_cagri    turns that need NO tool, but the model called one
-  kacan_cagri       turns that need a tool, but the model answered in text
-  format_hatasi     output could not be parsed: broken <tool_call> JSON, unknown
-                    tool, arguments that break the schema, or empty output
-                    (counted separately so "worse format" is not mistaken for
-                    "worse model")
+  tool_dogru_%           turns that need a tool: the model called exactly the gold tool(s)
+  arguman_%              ... AND every argument equals gold (strict: an extra or a missing
+                         optional field counts as wrong)
+  arguman_esnek_%        ... required arguments and the arguments both sides set are equal;
+                         leaving out an optional field is not an error
+  kacan_cagri            turns that need a tool, but the model answered in text
+  gereksiz_cagri         turns that need NO tool, but the model called one
+  arac_cagirmadi_%       turns that need no tool: the model answered in text without a
+                         format error. This only says "no tool", not "good answer".
+  metin_uygun_%          turns that need no tool: a person marked the text answer as fitting
+                         (None until a review file is given; see review_rows / load_review)
+  takip_sorusu_%         turns where the hand-written coach asks for missing info: the model
+                         answered in text and asked a question too
+  uydurma_arguman        model tool calls with a value nobody gave: a number that is not in
+                         any user message, earlier tool result or earlier coach message, or a
+                         list item (day, food) that is not in the conversation. A rough check:
+                         on the 21 hand-written gold calls it flags 4 (3x a default
+                         ogun_sayisi=4 nobody asked for, 1x days the coach described in words)
+  sonuc_aktarma_%        final answers right after kalori_hesapla: the answer contains the
+                         tool's daily calories and protein numbers
+  format_hatasi          output could not be used: broken <tool_call> JSON, unknown tool,
+                         arguments that break the schema, or empty output (counted separately
+                         so "worse format" is not mistaken for "worse model")
 """
 import json
 import re
 
+SCORER_VERSION = "v2 (2026-12-03)"
 TOOL_TAG_RE = re.compile(r"<tool_call>\s*(.*?)\s*(?:</tool_call>|$)", re.S)
 
 
@@ -103,7 +125,23 @@ def parse_output(text, tool_index):
     return calls, None
 
 
+def _type_ok(p, v):
+    t = p.get("type")
+    if t == "integer":
+        return isinstance(v, int) and not isinstance(v, bool)
+    if t == "number":
+        return isinstance(v, (int, float)) and not isinstance(v, bool)
+    if t == "string":
+        return isinstance(v, str)
+    if t == "array":
+        return isinstance(v, list)
+    if t == "boolean":
+        return isinstance(v, bool)
+    return True
+
+
 def schema_errors(name, args, tool_index):
+    """Required fields, unknown fields, enum, type, minimum/maximum and array item types."""
     params = tool_index[name]["parameters"]
     props, errs = params.get("properties", {}), []
     for r in params.get("required", []):
@@ -113,18 +151,27 @@ def schema_errors(name, args, tool_index):
         p = props.get(k)
         if p is None:
             errs.append(f"bilinmeyen:{k}")
+        elif not _type_ok(p, v):
+            errs.append(f"tip:{k}")
         elif "enum" in p and v not in p["enum"]:
             errs.append(f"enum:{k}")
-        elif p.get("type") == "integer" and (not isinstance(v, int) or isinstance(v, bool)):
-            errs.append(f"tip:{k}")
-        elif p.get("type") == "number" and (not isinstance(v, (int, float)) or isinstance(v, bool)):
-            errs.append(f"tip:{k}")
-        elif p.get("type") == "array" and not isinstance(v, list):
-            errs.append(f"tip:{k}")
+        elif "minimum" in p and v < p["minimum"]:
+            errs.append(f"aralik:{k}")
+        elif "maximum" in p and v > p["maximum"]:
+            errs.append(f"aralik:{k}")
+        elif p.get("type") == "array" and "items" in p and not all(_type_ok(p["items"], x) for x in v):
+            errs.append(f"tip:{k}[]")
     return errs
 
 
 # ---------------------------------------------------------------- scoring
+_TR = str.maketrans("ıişçğüöâIİŞÇĞÜÖ", "iiscguoaiiscguo")
+
+
+def _fold(s):
+    return s.lower().translate(_TR)
+
+
 def _norm(v):
     if isinstance(v, bool):
         return v
@@ -135,7 +182,7 @@ def _norm(v):
         try:
             return float(s)
         except ValueError:
-            return s.replace("ı", "i").replace("ş", "s").replace("ç", "c").replace("ğ", "g").replace("ü", "u").replace("ö", "o")
+            return _fold(s)
     if isinstance(v, list):
         return sorted(str(_norm(x)) for x in v)
     if isinstance(v, dict):
@@ -147,56 +194,211 @@ def args_equal(a, b):
     return _norm(a) == _norm(b)
 
 
-def score_turn(gold_msg, output_text, tool_index):
+def args_equal_lenient(pred, gold, required):
+    """Required fields equal and no conflict on fields both set; a left-out optional field is fine."""
+    for k in required:
+        if k not in pred or k not in gold or _norm(pred[k]) != _norm(gold[k]):
+            return False
+    return all(_norm(pred[k]) == _norm(gold[k]) for k in pred.keys() & gold.keys())
+
+
+_WORDS = {"bir": 1, "iki": 2, "uc": 3, "dort": 4, "bes": 5, "alti": 6, "yedi": 7, "sekiz": 8, "dokuz": 9, "on": 10,
+          "yarim": 0.5}
+_DAYS = ("pazartesi", "sali", "carsamba", "persembe", "cuma(?!rtesi)", "cumartesi", "pazar(?!tesi)")
+_NUM_RE = re.compile(r"\d+(?:[.,]\d+)?")
+
+
+def context_numbers(ctx):
+    """Numbers the conversation gave: user messages, earlier tool results and the coach's own
+    earlier text (a value the coach proposed and the user accepted). Adds 1,80 m -> 180 cm,
+    1 saat -> 60 dk and the number of weekdays named in one message ("salı ve cuma" -> 2)."""
+    nums = set()
+    for m in ctx:
+        if m["role"] not in ("user", "tool", "assistant"):
+            continue
+        text = _fold(m.get("content") or "")
+        days = {d for d in _DAYS if re.search(rf"\b{d}", text)}
+        if days:
+            nums.add(float(len(days)))
+        for tok in _NUM_RE.findall(text):
+            nums.add(float(tok.replace(",", ".")))
+            if re.fullmatch(r"\d+[.]\d{3}", tok):  # 2.350 written with a thousands dot
+                nums.add(float(tok.replace(".", "")))
+        for w in re.findall(r"[a-z]+", text):
+            if w in _WORDS:
+                nums.add(float(_WORDS[w]))
+        for n in list(nums):
+            if 1 < n < 2.5:
+                nums.add(round(n * 100))  # height in metres
+        for a, b in re.findall(r"(\d+(?:[.,]\d+)?|bir|iki|uc|yarim)\s*(bucuk)?\s*saat", text):
+            h = float(_WORDS.get(a, 0) or a.replace(",", ".")) + (0.5 if b else 0)
+            nums.add(round(h * 60))
+    return nums
+
+
+def _context_text(ctx):
+    return _fold(" ".join(m.get("content") or "" for m in ctx if m["role"] in ("user", "tool", "assistant")))
+
+
+def invented_args(name, args, ctx, tool_index):
+    """Argument values that do not come from the conversation: numbers and list items."""
+    props = tool_index[name]["parameters"].get("properties", {})
+    nums, text, bad = context_numbers(ctx), _context_text(ctx), []
+    for k, v in args.items():
+        t = props.get(k, {}).get("type")
+        if t in ("integer", "number") and isinstance(v, (int, float)) and not isinstance(v, bool):
+            ok = float(v) in nums or (v >= 100 and any(abs(n - v) <= 0.03 * v for n in nums))
+            if not ok:
+                bad.append(f"{k}={v}")
+        elif t == "array" and isinstance(v, list):
+            for x in v:
+                if isinstance(x, str) and _fold(x).strip()[:4] not in text:
+                    bad.append(f"{k}:{x}")
+    return bad
+
+
+def _last_tool_result(ctx):
+    """(tool name, parsed result) when the context ends with tool messages, else None."""
+    if not ctx or ctx[-1]["role"] != "tool":
+        return None
+    i = len(ctx) - 1
+    while i >= 0 and ctx[i]["role"] == "tool":
+        i -= 1
+    names = [c["function"]["name"] for c in ctx[i].get("tool_calls", [])] if i >= 0 else []
+    results = []
+    for m, n in zip(ctx[i + 1:], names):
+        try:
+            results.append((n, json.loads(m["content"])))
+        except (json.JSONDecodeError, TypeError):
+            pass
+    return results
+
+
+def _mentions(text, n):
+    n = int(round(n))
+    forms = {str(n), f"{n:,}".replace(",", "."), f"{n:,}"}
+    return any(re.search(rf"(?<![\d.,]){re.escape(f)}(?![\d])", text) for f in forms)
+
+
+def result_numbers_carried(ctx, output_text):
+    """For a final answer after kalori_hesapla: are gunluk_kalori and protein_g in the answer?
+    None when the turn is not such an answer."""
+    res = _last_tool_result(ctx)
+    if not res:
+        return None
+    for name, r in res:
+        if name == "kalori_hesapla" and isinstance(r, dict) and "gunluk_kalori" in r:
+            text = output_text or ""
+            return all(_mentions(text, r[k]) for k in ("gunluk_kalori", "protein_g") if k in r)
+    return None
+
+
+def score_turn(gold_msg, output_text, tool_index, ctx=None):
     gold = gold_calls(gold_msg)
     pred, ferr = parse_output(output_text, tool_index)
     r = {"gold_tool": bool(gold), "pred_tool": bool(pred), "format_hatasi": ferr,
          "gold": [n for n, _ in gold], "pred": [n for n, _ in pred]}
     if gold:
         r["tool_dogru"] = ferr is None and sorted(n for n, _ in pred) == sorted(n for n, _ in gold)
-        ok = r["tool_dogru"]
-        if ok:
-            remaining = list(pred)
+        strict = lenient = r["tool_dogru"]
+        if r["tool_dogru"]:
+            rem_s, rem_l = list(pred), list(pred)
             for n, a in gold:
-                match = next((p for p in remaining if p[0] == n and args_equal(p[1], a)), None)
-                if match is None:
-                    ok = False
-                    break
-                remaining.remove(match)
-        r["arguman_dogru"] = ok
+                req = tool_index[n]["parameters"].get("required", [])
+                ms = next((p for p in rem_s if p[0] == n and args_equal(p[1], a)), None)
+                ml = next((p for p in rem_l if p[0] == n and args_equal_lenient(p[1], a, req)), None)
+                strict = strict and ms is not None
+                lenient = lenient and ml is not None
+                if ms:
+                    rem_s.remove(ms)
+                if ml:
+                    rem_l.remove(ml)
+        r["arguman_dogru"] = strict
+        r["arguman_esnek"] = lenient
         r["kacan_cagri"] = not pred and ferr is None
     else:
         r["gereksiz_cagri"] = bool(pred)
+        r["arac_cagirmadi"] = not pred and ferr is None
         # follow-up question: the hand-written coach asks something here (e.g. "Cinsiyetin ne?").
-        # Rough check: did the model answer in text and also ask a question?
         r["gold_soru"] = "?" in (gold_msg.get("content") or "")
         if r["gold_soru"]:
             r["takip_sorusu"] = not pred and not ferr and "?" in (output_text or "")
+    if ctx is not None:
+        r["uydurma"] = [f"{n}:{x}" for n, a in pred if n in tool_index for x in invented_args(n, a, ctx, tool_index)]
+        if not gold and not pred and not ferr:
+            carried = result_numbers_carried(ctx, output_text)
+            if carried is not None:
+                r["sonuc_aktarma"] = carried
     return r
 
 
-def summarize(results):
+def summarize(results, review=None):
+    """review: {turn index: True/False} from a person, for text answers (see load_review)."""
     need = [r for r in results if r["gold_tool"]]
     free = [r for r in results if not r["gold_tool"]]
     pct = lambda xs: round(100 * sum(xs) / len(xs), 1) if xs else None  # noqa: E731
     fmt = [r["format_hatasi"] for r in results if r["format_hatasi"]]
+    calls = [r for r in results if r["pred_tool"] and "uydurma" in r]
+    review = review or {}
+    free_idx = [i for i, r in enumerate(results) if not r["gold_tool"]]
+    judged = [review[i] for i in free_idx if i in review]
     return {
+        "scorer": SCORER_VERSION,
         "turn_sayisi": len(results),
         "tool_gereken_turn": len(need),
         "tool_gerekmeyen_turn": len(free),
         "tool_dogru_%": pct([r["tool_dogru"] for r in need]),
         "arguman_%": pct([r["arguman_dogru"] for r in need]),
+        "arguman_esnek_%": pct([r["arguman_esnek"] for r in need]),
         "kacan_cagri": sum(r["kacan_cagri"] for r in need),
         "gereksiz_cagri": sum(r["gereksiz_cagri"] for r in free),
-        "dogru_metin_cevap_%": pct([not r["gereksiz_cagri"] and not r["format_hatasi"] for r in free]),
+        "arac_cagirmadi_%": pct([r["arac_cagirmadi"] for r in free]),
+        "metin_uygun_%": pct(judged) if len(judged) == len(free_idx) and judged else None,
+        "metin_incelenen": f"{len(judged)}/{len(free_idx)}",
         "takip_sorusu_gereken_turn": sum(r.get("gold_soru", False) for r in free),
         "takip_sorusu_%": pct([r["takip_sorusu"] for r in free if r.get("gold_soru")]),
+        "modelin_cagri_yaptigi_turn": len(calls),
+        "uydurma_arguman": sum(bool(r["uydurma"]) for r in calls),
+        "uydurma_arguman_%": pct([bool(r["uydurma"]) for r in calls]),
+        "sonuc_aktarma_turn": sum("sonuc_aktarma" in r for r in results),
+        "sonuc_aktarma_%": pct([r["sonuc_aktarma"] for r in results if "sonuc_aktarma" in r]),
         "format_hatasi": len(fmt),
         "format_hatasi_turleri": {k: fmt.count(k) for k in sorted(set(fmt))},
     }
 
 
-if __name__ == "__main__":  # self-test
+# ------------------------------------------------------------ human review
+def review_rows(turns, outputs, results):
+    """Rows for a person to judge the text answers (turns that need no tool)."""
+    rows = []
+    for i, ((ctx, gold), out, r) in enumerate(zip(turns, outputs, results)):
+        if r["gold_tool"]:
+            continue
+        last_user = next((m["content"] for m in reversed(ctx) if m["role"] == "user"), "")
+        rows.append({"turn": i, "user": last_user, "gold": gold.get("content") or "",
+                     "model": out, "otomatik": "tool cagirdi" if r["pred_tool"] else ("format hatasi" if r["format_hatasi"] else "metin"),
+                     "uygun": ""})
+    return rows
+
+
+def load_review(path):
+    """CSV/JSONL with columns turn, uygun (e/h, evet/hayir, 1/0, true/false) -> {turn: bool}."""
+    import csv
+    yes, no = {"e", "evet", "1", "true", "y", "yes"}, {"h", "hayir", "hayır", "0", "false", "n", "no"}
+    from pathlib import Path
+    text = Path(path).read_text(encoding="utf-8")
+    rows = [json.loads(l) for l in text.splitlines() if l.strip()] if path.endswith(".jsonl") else list(csv.DictReader(text.splitlines()))
+    out = {}
+    for row in rows:
+        v = str(row.get("uygun", "")).strip().lower()
+        if v in yes:
+            out[int(row["turn"])] = True
+        elif v in no:
+            out[int(row["turn"])] = False
+    return out
+
+
+if __name__ == "__main__":  # quick self-test; the full tests are in tests/test_eval_toolcall.py
     tools = json.load(open("data/tools.json", encoding="utf-8"))
     ti = {t["function"]["name"]: t["function"] for t in tools}
     gold = {"role": "assistant", "tool_calls": [{"type": "function", "function": {"name": "antrenman_programi_olustur", "arguments": {"gun_sayisi": 3, "ortam": "salon"}}}]}
@@ -211,11 +413,8 @@ if __name__ == "__main__":  # self-test
         (txt, '<tool_call>{"name": "egzersiz_ara", "arguments": {"kas_grubu": "gogus"}}</tool_call>'),
         (txt, '<tool_call>{"name": "uydurma_tool", "arguments": {}}</tool_call>'),
     ]
-    res = [score_turn(g, o, ti) for g, o in cases]
-    for r in res:
-        print(r)
-    s = summarize(res)
+    s = summarize([score_turn(g, o, ti) for g, o in cases])
     print(json.dumps(s, ensure_ascii=False, indent=1))
     assert s["tool_dogru_%"] == 40.0 and s["arguman_%"] == 20.0 and s["kacan_cagri"] == 1
-    assert s["gereksiz_cagri"] == 1 and s["format_hatasi"] == 3
+    assert s["gereksiz_cagri"] == 1 and s["format_hatasi"] == 3 and s["metin_uygun_%"] is None
     print("self-test ok")

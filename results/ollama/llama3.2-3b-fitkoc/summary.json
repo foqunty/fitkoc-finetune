@@ -50,5 +50,59 @@
   }
  },
  "tool_call_live_tools_mode": "hf",
- "tool_call_live_tools_test_file": "data/sohbetler_live_tools.jsonl"
+ "tool_call_live_tools_test_file": "data/sohbetler_live_tools.jsonl",
+ "tool_call_v2": {
+  "scorer": "v2 (2026-12-03)",
+  "turn_sayisi": 100,
+  "tool_gereken_turn": 21,
+  "tool_gerekmeyen_turn": 79,
+  "tool_dogru_%": 52.4,
+  "arguman_%": 9.5,
+  "arguman_esnek_%": 38.1,
+  "kacan_cagri": 3,
+  "gereksiz_cagri": 27,
+  "arac_cagirmadi_%": 65.8,
+  "metin_uygun_%": null,
+  "metin_incelenen": "0/79",
+  "takip_sorusu_gereken_turn": 43,
+  "takip_sorusu_%": 27.9,
+  "modelin_cagri_yaptigi_turn": 45,
+  "uydurma_arguman": 8,
+  "uydurma_arguman_%": 17.8,
+  "sonuc_aktarma_turn": 0,
+  "sonuc_aktarma_%": null,
+  "format_hatasi": 11,
+  "format_hatasi_turleri": {
+   "sema_disi_arguman": 11
+  }
+ },
+ "tool_call_v2_mode": "hf",
+ "tool_call_v2_test_file": "data/sohbetler.jsonl",
+ "tool_call_live_tools_v2": {
+  "scorer": "v2 (2026-12-03)",
+  "turn_sayisi": 100,
+  "tool_gereken_turn": 21,
+  "tool_gerekmeyen_turn": 79,
+  "tool_dogru_%": 52.4,
+  "arguman_%": 9.5,
+  "arguman_esnek_%": 38.1,
+  "kacan_cagri": 3,
+  "gereksiz_cagri": 28,
+  "arac_cagirmadi_%": 64.6,
+  "metin_uygun_%": null,
+  "metin_incelenen": "0/79",
+  "takip_sorusu_gereken_turn": 43,
+  "takip_sorusu_%": 27.9,
+  "modelin_cagri_yaptigi_turn": 46,
+  "uydurma_arguman": 7,
+  "uydurma_arguman_%": 15.2,
+  "sonuc_aktarma_turn": 0,
+  "sonuc_aktarma_%": null,
+  "format_hatasi": 11,
+  "format_hatasi_turleri": {
+   "sema_disi_arguman": 11
+  }
+ },
+ "tool_call_live_tools_v2_mode": "hf",
+ "tool_call_live_tools_v2_test_file": "data/sohbetler_live_tools.jsonl"
 }

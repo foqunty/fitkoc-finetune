@@ -174,12 +174,57 @@ def format_error(ans):
     return None
 
 
+def load_turns(test_file, limit=None):
+    convs = [json.loads(l) for l in (ROOT / test_file).read_text(encoding="utf-8").splitlines() if l]
+    return [t for c in convs for t in ET.build_turns(c)][:limit]
+
+
+def score_outputs(name, key, turns, outs, tool_index):
+    """Score with eval_toolcall (scorer v2) and write the human-review sheet for text answers.
+    A filled sheet (column "uygun": e/h) at results/ollama/review/<name>_<key>.csv is read back."""
+    res = [ET.score_turn(g, o, tool_index, ctx) for (ctx, g), o in zip(turns, outs)]
+    rev_dir = OUT / "private" / "review"
+    rev_dir.mkdir(parents=True, exist_ok=True)
+    filled = rev_dir / f"{name}_{key}_filled.csv"
+    review = ET.load_review(str(filled)) if filled.exists() else None
+    rows = ET.review_rows(turns, outs, res)
+    with (rev_dir / f"{name}_{key}.csv").open("w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
+        w.writeheader()
+        w.writerows(rows)
+    with (OUT / "private" / f"{name}_{key}_scores_v2.jsonl").open("w", encoding="utf-8") as f:
+        for r in res:
+            f.write(_j(r) + "\n")
+    return ET.summarize(res, review)
+
+
+def rescore():
+    """Score the saved raw outputs again with the current scorer, without running any model."""
+    tools = json.loads((ROOT / "data" / "tools.json").read_text(encoding="utf-8"))
+    tool_index = {t["function"]["name"]: t["function"] for t in tools}
+    for p in sorted(OUT.glob("*/summary.json")):
+        s = json.loads(p.read_text(encoding="utf-8"))
+        for key in ("tool_call", "tool_call_live_tools"):
+            raw = OUT / "private" / f"{s['name']}_{key}.jsonl"
+            if not raw.exists() or key not in s:
+                continue
+            rows = [json.loads(l) for l in raw.read_text(encoding="utf-8").splitlines() if l]
+            turns = load_turns(s.get(key + "_test_file", "data/sohbetler.jsonl"))
+            assert len(rows) == len(turns), (raw, len(rows), len(turns))
+            for r, (ctx, g) in zip(rows, turns):  # outputs are stored in turn order; check it
+                assert r["gold"] == g, raw
+            s[key + "_v2"] = score_outputs(s["name"], key, turns, [r["output"] for r in rows], tool_index)
+            s[key + "_v2_mode"] = s.get(key + "_mode", s.get("mode", "chatml"))
+            s[key + "_v2_test_file"] = s.get(key + "_test_file", "data/sohbetler.jsonl")
+            print(s["name"], key, "rescored")
+        p.write_text(json.dumps(s, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
 def run(name, model, limit=None, mode="chatml", template=None, tool_only=False,
         test_file="data/sohbetler.jsonl", key="tool_call"):
     tools = json.loads((ROOT / "data" / "tools.json").read_text(encoding="utf-8"))
     tool_index = {t["function"]["name"]: t["function"] for t in tools}
-    convs = [json.loads(l) for l in (ROOT / test_file).read_text(encoding="utf-8").splitlines() if l]
-    turns = [t for c in convs for t in ET.build_turns(c)][:limit]
+    turns = load_turns(test_file, limit)
 
     d, priv = OUT / name, OUT / "private"
     d.mkdir(parents=True, exist_ok=True)
@@ -196,18 +241,17 @@ def run(name, model, limit=None, mode="chatml", template=None, tool_only=False,
             outs.append(chat_tool(model, ctx, tools))
         print(f"\rtool {i}/{len(turns)}", end="", flush=True)
     print()
-    res = [ET.score_turn(g, o, tool_index) for (_, g), o in zip(turns, outs)]
-    tool_summary = ET.summarize(res)
     with (priv / f"{name}_{key}.jsonl").open("w", encoding="utf-8") as f:
-        for (ctx, g), o, r in zip(turns, outs, res):
-            f.write(_j({"user": next((m["content"] for m in reversed(ctx) if m["role"] == "user"), ""), "gold": g, "output": o, "score": r}) + "\n")
+        for (ctx, g), o in zip(turns, outs):
+            f.write(_j({"user": next((m["content"] for m in reversed(ctx) if m["role"] == "user"), ""), "gold": g, "output": o}) + "\n")
+    tool_summary = score_outputs(name, key, turns, outs, tool_index)
 
     if tool_only:  # keep the Week 4 benchmark part of an earlier run, if any
         f = d / "summary.json"
         old = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {"name": name, "model": model}
-        old[key] = tool_summary
-        old[key + "_mode"] = mode
-        old[key + "_test_file"] = test_file
+        old[key + "_v2"] = tool_summary
+        old[key + "_v2_mode"] = mode
+        old[key + "_v2_test_file"] = test_file
         f.write_text(json.dumps(old, ensure_ascii=False, indent=1), encoding="utf-8")
         print(json.dumps(tool_summary, ensure_ascii=False, indent=1))
         return
@@ -241,26 +285,45 @@ def run(name, model, limit=None, mode="chatml", template=None, tool_only=False,
         "dogruluk_format_haric_%": round(100 * sum(r["dogru_mu"] for r in rows if not r["format_hatasi"]) / max(1, n - len(fe)), 1),
     }
     summary = {"name": name, "model": model, "mode": mode, "runtime": "ollama (GGUF q4_k_m), temperature 0, seed 42",
-               "minutes": round((time.time() - t0) / 60, 1), "tool_call": tool_summary, "week4_benchmark": bench_summary}
+               "minutes": round((time.time() - t0) / 60, 1), "tool_call_v2": tool_summary, "week4_benchmark": bench_summary}
     (d / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1), encoding="utf-8")
     print(json.dumps(summary, ensure_ascii=False, indent=1))
 
 
 def table():
-    head = ("| model | Week 4 bench % | right tool % | right arguments % | unnecessary calls | missed calls "
-            "| follow-up question % | format errors (tool) |\n|---|---|---|---|---|---|---|---|")
-    out = []
-    for key, title in (("tool_call", "Hand-written test set (tool results as written)"),
-                       ("tool_call_live_tools", "Same conversations, tool results from the current tool code")):
-        rows = [head]
-        for p in sorted(OUT.glob("*/summary.json")):
-            s = json.loads(p.read_text(encoding="utf-8"))
+    """results/ollama/table.md: scorer v2 tables first, scorer v1 tables below as history.
+    The two scorers measure different things, so their numbers are never put in one table."""
+    sums = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(OUT.glob("*/summary.json"))]
+    sets = (("tool_call", "hand-written test set, tool results as written"),
+            ("tool_call_live_tools", "same conversations, tool results from the current tool code"))
+    out = ["## Scorer v2 (2026-12-03)\n\nText answers are not scored automatically (see metin_incelenen). "
+           "Lenient arguments: a left-out optional field is not an error. Invented: model calls with a value "
+           "nobody gave. Result carried: answers after kalori_hesapla that repeat its calories and protein."]
+    head2 = ("| model | right tool % | right args % (strict) | right args % (lenient) | missed calls | unnecessary calls "
+             "| no tool on text turns % | follow-up question % | calls with invented values | result carried % "
+             "| format errors |\n|---|---|---|---|---|---|---|---|---|---|---|")
+    for key, title in sets:
+        rows = [head2]
+        for s in sums:
+            t = s.get(key + "_v2")
+            if t:
+                rows.append(f"| {s['name']} | {t['tool_dogru_%']} | {t['arguman_%']} | {t['arguman_esnek_%']} | "
+                            f"{t['kacan_cagri']}/{t['tool_gereken_turn']} | {t['gereksiz_cagri']}/{t['tool_gerekmeyen_turn']} | "
+                            f"{t['arac_cagirmadi_%']} | {t['takip_sorusu_%']} | {t['uydurma_arguman']}/{t['modelin_cagri_yaptigi_turn']} | "
+                            f"{t['sonuc_aktarma_%']} ({t['sonuc_aktarma_turn']} turns) | {t['format_hatasi']} |")
+        out.append(f"**{title}**\n\n" + "\n".join(rows))
+    out.append("## Scorer v1 (history, as published on 2026-12-03 morning)\n\n"
+               "v1 did not check schema ranges and counted every text answer without a tool call as correct.")
+    head1 = ("| model | Week 4 bench % | right tool % | right arguments % | unnecessary calls | missed calls "
+             "| follow-up question % | format errors (tool) |\n|---|---|---|---|---|---|---|---|")
+    for key, title in sets:
+        rows = [head1]
+        for s in sums:
             t, b = s.get(key), s.get("week4_benchmark", {})
-            if not t:
-                continue
-            rows.append(f"| {s['name']} | {b.get('dogruluk_%', '–')} | {t['tool_dogru_%']} | {t['arguman_%']} | "
-                        f"{t['gereksiz_cagri']}/{t['tool_gerekmeyen_turn']} | {t['kacan_cagri']}/{t['tool_gereken_turn']} | "
-                        f"{t.get('takip_sorusu_%', '–')} | {t['format_hatasi']} |")
+            if t:
+                rows.append(f"| {s['name']} | {b.get('dogruluk_%', '–')} | {t['tool_dogru_%']} | {t['arguman_%']} | "
+                            f"{t['gereksiz_cagri']}/{t['tool_gerekmeyen_turn']} | {t['kacan_cagri']}/{t['tool_gereken_turn']} | "
+                            f"{t.get('takip_sorusu_%', '–')} | {t['format_hatasi']} |")
         out.append(f"**{title}**\n\n" + "\n".join(rows))
     text = "\n\n".join(out)
     (OUT / "table.md").write_text(text + "\n", encoding="utf-8")
@@ -273,6 +336,7 @@ if __name__ == "__main__":
     ap.add_argument("--model")
     ap.add_argument("--limit", type=int, help="only the first N turns/questions (smoke test)")
     ap.add_argument("--table", action="store_true")
+    ap.add_argument("--rescore", action="store_true", help="score saved raw outputs again with the current scorer")
     ap.add_argument("--mode", default="chatml", choices=["chatml", "chat", "hf"],
                     help="chatml: raw Qwen prompt; hf: raw prompt from the model's HF chat template (--template); "
                          "chat: Ollama chat API (benchmark part always uses the plain user prompt)")
@@ -281,7 +345,10 @@ if __name__ == "__main__":
     ap.add_argument("--test", default="data/sohbetler.jsonl", help="test conversations (JSONL)")
     ap.add_argument("--key", default="tool_call", help="summary.json key for this tool-call result")
     a = ap.parse_args()
-    if a.table:
+    if a.rescore:
+        rescore()
+        table()
+    elif a.table:
         table()
     else:
         run(a.name, a.model, a.limit, a.mode, a.template, a.tool_only, a.test, a.key)
