@@ -120,10 +120,15 @@ S += [
                                   text("Beni Sedat Çoban eğitti kanka. NEXA Fellowship kapsamında Qwen3-4B modelini kendi hazırladığı FitKoç verisiyle fine-tune etti.")]),
 ]
 
+# the required fields each "eksik" scenario leaves out (to check the question asks for them)
+EKSIK = {"egz-eksik-1": ["kas_grubu"], "egz-eksik-2": ["kas_grubu"], "ant-eksik-1": ["gun_sayisi"],
+         "ant-eksik-2": ["gun_sayisi"], "kal-eksik-1": ["cinsiyet", "yas", "boy_cm", "kilo_kg", "aktivite", "hedef"],
+         "kal-eksik-2": ["boy_cm", "kilo_kg", "aktivite"], "bes-eksik-1": ["gunluk_kalori"], "bes-eksik-2": ["gunluk_kalori"]}
+
 out = ROOT / "data" / "eval_senaryolar.jsonl"
 with out.open("w", encoding="utf-8") as f:
     for sid, tname, kind, msgs in S:
-        f.write(json.dumps({"id": sid, "tool": tname, "tur": kind, "kaynak": "ai_yazdi_sadece_eval", "sadece_son_turn": True,
+        f.write(json.dumps({"id": sid, "tool": tname, "tur": kind, "kaynak": "ai_yazdi_sadece_eval", "sadece_son_turn": True, **({"eksik_alanlar": EKSIK[sid]} if sid in EKSIK else {}),
                             "messages": [SYSTEM] + msgs}, ensure_ascii=False) + "\n")
 counts = {}
 for _, t, k, _ in S:

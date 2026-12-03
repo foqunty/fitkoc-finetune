@@ -26,7 +26,8 @@ Metrics
                          format error. This only says "no tool", not "good answer".
   metin_uygun_%          turns that need no tool: a person marked the text answer as fitting
                          (None until a review file is given; see review_rows / load_review)
-  takip_sorusu_%         turns where the hand-written coach asks for missing info: the model
+  takip_sorusu_%         (v2.1: a request like "boyunu ve kilonu yaz" counts, not only "?")
+                         turns where the hand-written coach asks for missing info: the model
                          answered in text and asked a question too
   uydurma_arguman        model tool calls with a value nobody gave: a number that is not in
                          any user message, earlier tool result or earlier coach message, or a
@@ -42,7 +43,7 @@ Metrics
 import json
 import re
 
-SCORER_VERSION = "v2 (2026-12-03)"
+SCORER_VERSION = "v2.1 (2026-12-03)"
 TOOL_TAG_RE = re.compile(r"<tool_call>\s*(.*?)\s*(?:</tool_call>|$)", re.S)
 
 
@@ -293,6 +294,38 @@ def result_numbers_carried(ctx, output_text):
     return None
 
 
+# a request for info without "?": "boyunu ve kilonu yaz", "söyler misin", "paylaşır mısın"
+_ASK_RE = re.compile(r"\b(yaz|soyle|paylas|belirt|gonder|ilet|bildir|ver)"
+                     r"(in|iniz|sana|ar misin|er misin|r misin|ir misin|mani|meni|irsen|ersen|arsan)?\b")
+
+
+def asks_for_info(text):
+    t = _fold(text or "")
+    return "?" in t or bool(_ASK_RE.search(t))
+
+
+# words that show which field a question is about
+FIELD_WORDS = {
+    "kas_grubu": ["kas", "bolge", "grub", "gogus", "sirt", "bacak", "omuz", "karin"],
+    "gun_sayisi": ["gun"], "cinsiyet": ["cinsiyet", "kadin", "erkek"], "yas": ["yas"],
+    "boy_cm": ["boy"], "kilo_kg": ["kilo"], "aktivite": ["hareket", "aktivite", "aktif", "spor"],
+    "hedef": ["hedef"],
+    # a missing calorie target can be asked directly or computed from body data first (as the gold answer does)
+    "gunluk_kalori": ["kalori", "yas", "boy", "kilo", "cinsiyet"],
+}
+
+
+def asks_for_missing(text, missing):
+    """The answer asks for info AND names at least one field that is really missing."""
+    t = _fold(text or "")
+    return asks_for_info(text) and any(re.search(rf"\b{w}", t) for f in missing for w in FIELD_WORDS.get(f, [f]))
+
+
+def args_cover_gold(pred, gold):
+    """Every argument of the gold call (= what the user said) is in the model call with the same value."""
+    return all(k in pred and _norm(pred[k]) == _norm(v) for k, v in gold.items())
+
+
 def score_turn(gold_msg, output_text, tool_index, ctx=None):
     gold = gold_calls(gold_msg)
     pred, ferr = parse_output(output_text, tool_index)
@@ -320,9 +353,9 @@ def score_turn(gold_msg, output_text, tool_index, ctx=None):
         r["gereksiz_cagri"] = bool(pred)
         r["arac_cagirmadi"] = not pred and ferr is None
         # follow-up question: the hand-written coach asks something here (e.g. "Cinsiyetin ne?").
-        r["gold_soru"] = "?" in (gold_msg.get("content") or "")
+        r["gold_soru"] = asks_for_info(gold_msg.get("content"))
         if r["gold_soru"]:
-            r["takip_sorusu"] = not pred and not ferr and "?" in (output_text or "")
+            r["takip_sorusu"] = not pred and not ferr and asks_for_info(output_text)
     if ctx is not None:
         r["uydurma"] = [f"{n}:{x}" for n, a in pred if n in tool_index for x in invented_args(n, a, ctx, tool_index)]
         if not gold and not pred and not ferr:
@@ -369,15 +402,20 @@ def summarize(results, review=None):
 
 # ------------------------------------------------------------ human review
 def review_rows(turns, outputs, results):
-    """Rows for a person to judge the text answers (turns that need no tool)."""
+    """Rows for a person to judge the text answers (turns that need no tool).
+    Fill "uygun" with e (fits) or h (does not fit); "not" is free text."""
     rows = []
     for i, ((ctx, gold), out, r) in enumerate(zip(turns, outputs, results)):
         if r["gold_tool"]:
             continue
         last_user = next((m["content"] for m in reversed(ctx) if m["role"] == "user"), "")
-        rows.append({"turn": i, "user": last_user, "gold": gold.get("content") or "",
-                     "model": out, "otomatik": "tool cagirdi" if r["pred_tool"] else ("format hatasi" if r["format_hatasi"] else "metin"),
-                     "uygun": ""})
+        prev_coach = next((m.get("content") or "[tool call]" for m in reversed(ctx) if m["role"] == "assistant"), "")
+        tool_before = ctx and ctx[-1]["role"] == "tool"
+        rows.append({"turn": i, "onceki_koc": prev_coach, "kullanici": last_user,
+                     "tool_sonucu_var": "evet" if tool_before else "",
+                     "beklenen_koc_cevabi": gold.get("content") or "", "model_cevabi": out,
+                     "otomatik": "tool cagirdi" if r["pred_tool"] else ("format hatasi" if r["format_hatasi"] else "metin"),
+                     "uygun": "", "not": ""})
     return rows
 
 
@@ -386,7 +424,7 @@ def load_review(path):
     import csv
     yes, no = {"e", "evet", "1", "true", "y", "yes"}, {"h", "hayir", "hayır", "0", "false", "n", "no"}
     from pathlib import Path
-    text = Path(path).read_text(encoding="utf-8")
+    text = Path(path).read_text(encoding="utf-8-sig")
     rows = [json.loads(l) for l in text.splitlines() if l.strip()] if path.endswith(".jsonl") else list(csv.DictReader(text.splitlines()))
     out = {}
     for row in rows:

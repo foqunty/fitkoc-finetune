@@ -10,10 +10,11 @@ Balanced scenario test + end-to-end check (Ollama, standard library only).
    eval_toolcall.py (scorer v2) and broken down by tool and by scenario type.
 2. End-to-end check: for every "tam"/"opsiyon" scenario the model's OWN tool call is
    executed with scripts/fitkoc_tools.py (the same code as the app), the result is fed
-   back, and the model writes the final answer. Checked: the call runs without an
-   error, the final answer is text, and after kalori_hesapla the answer repeats the
-   calories and protein; after beslenme_plani_olustur, whether the answer mentions it
-   when the plan's approximate calories differ from the target by more than 10 %.
+   back, and the model writes the final answer. Two results (see e2e_metrics):
+   "ran and wrote text" and "the user's request was met" (right tool, the user's own
+   arguments, nothing invented, a >10 % calorie gap in the nutrition plan is mentioned).
+
+  python3 scripts/eval_scenarios.py --rescore   # score the saved runs again, no model needed
 
 The scenarios are not secret, so all outputs are written to results/scenarios/<name>.json.
 """
@@ -52,11 +53,10 @@ def kcal_gap_mentioned(answer, result):
 
 
 def end_to_end(model, ctx, first_output, mode, template):
+    """Run the model's own call with the real tool code, feed the result back, get the final answer."""
     calls, ferr = E.parse_output(first_output, TI)
     row = {"calls": [{"name": n, "arguments": a} for n, a in calls], "format_hatasi": ferr}
     if ferr or not calls:
-        row["ok"] = False
-        row["neden"] = ferr or "tool cagirmadi"
         return row
     msgs = list(ctx) + [{"role": "assistant", "content": "",
                          "tool_calls": [{"type": "function", "function": {"name": n, "arguments": a}} for n, a in calls]}]
@@ -68,56 +68,140 @@ def end_to_end(model, ctx, first_output, mode, template):
             r = {"hata": f"{type(e).__name__}: {e}"}
         results.append(r)
         msgs.append({"role": "tool", "content": json.dumps(r, ensure_ascii=False)})
-    final = generate(model, msgs, mode, template, max_tokens=500)
-    fcalls, fferr = E.parse_output(final, TI)
-    row.update(results=results, final=final)
-    errors = [r for r in results if isinstance(r, dict) and "hata" in r]
-    row["tool_hatasi"] = bool(errors)
-    row["final_metin"] = not fcalls and not fferr
-    row["sonuc_aktarma"] = E.result_numbers_carried(msgs, final)
-    gaps = [kcal_gap_mentioned(final, r) for n, r in zip([c[0] for c in calls], results) if n == "beslenme_plani_olustur"]
-    row["kalori_farki_soylendi"] = next((g for g in gaps if g is not None), None)
-    row["ok"] = row["final_metin"] and not row["tool_hatasi"] and row["sonuc_aktarma"] is not False
+    row.update(results=results, final=generate(model, msgs, mode, template, max_tokens=500))
     return row
 
 
-def run(name, model, mode="chatml", template=None):
-    convs = [json.loads(l) for l in (ROOT / "data" / "eval_senaryolar.jsonl").read_text(encoding="utf-8").splitlines() if l]
-    t0, rows = time.time(), []
-    for i, c in enumerate(convs, 1):
-        ctx, gold = E.build_turns(c)[-1]
-        out = generate(model, ctx, mode, template)
-        r = E.score_turn(gold, out, TI, ctx)
-        row = {"id": c["id"], "tool": c["tool"], "tur": c["tur"], "user": ctx[-1]["content"] if ctx[-1]["role"] == "user" else "",
-               "output": out, "score": r}
-        if c["tur"] in ("tam", "opsiyon"):
-            row["e2e"] = end_to_end(model, ctx, out, mode, template)
-        rows.append(row)
-        print(f"\rscenario {i}/{len(convs)}", end="", flush=True)
-    print()
+def e2e_metrics(row, ctx, gold):
+    """Two separate results for one end-to-end run:
+    calisti_ve_metin   the call ran without an error and the model wrote a text answer (after
+                       kalori_hesapla: with the tool's calories and protein)
+    istek_karsilandi   the user's request was met: right tool, every argument the user gave is in
+                       the call with the right value, no invented values, and when the nutrition
+                       plan is more than 10 % off the asked calories the answer says so
+    """
+    calls = [(c["name"], c["arguments"]) for c in row["calls"]]
+    if row.get("format_hatasi") or not calls or "final" not in row:
+        row.update(calisti_ve_metin=False, istek_karsilandi=False,
+                   neden=row.get("format_hatasi") or "tool cagirmadi")
+        row.pop("ok", None)
+        return row
+    msgs = list(ctx) + [{"role": "assistant", "content": "", "tool_calls": [
+        {"type": "function", "function": {"name": n, "arguments": a}} for n, a in calls]}]
+    msgs += [{"role": "tool", "content": json.dumps(r, ensure_ascii=False)} for r in row["results"]]
+    final = row["final"]
+    fcalls, fferr = E.parse_output(final, TI)
+    row["tool_hatasi"] = any(isinstance(r, dict) and "hata" in r for r in row["results"])
+    row["final_metin"] = not fcalls and not fferr
+    row["sonuc_aktarma"] = E.result_numbers_carried(msgs, final)
+    gaps = [kcal_gap_mentioned(final, r) for (n, _), r in zip(calls, row["results"]) if n == "beslenme_plani_olustur"]
+    row["kalori_farki_soylendi"] = next((g for g in gaps if g is not None), None)
+    row["calisti_ve_metin"] = row["final_metin"] and not row["tool_hatasi"] and row["sonuc_aktarma"] is not False
+    gold_c = E.gold_calls(gold)
+    reasons = []
+    if sorted(n for n, _ in calls) != sorted(n for n, _ in gold_c):
+        reasons.append("yanlis tool")
+    else:
+        for n, a in gold_c:
+            p = next(pa for pn, pa in calls if pn == n)
+            if not E.args_cover_gold(p, a):
+                reasons.append("arguman: " + ", ".join(f"{k}={p.get(k, '-')} (istenen {v})" for k, v in a.items()
+                                                       if k not in p or E._norm(p[k]) != E._norm(v)))
+    inv = [x for n, a in calls for x in E.invented_args(n, a, ctx, TI)]
+    if inv:
+        reasons.append("uydurma: " + ", ".join(inv))
+    if row["kalori_farki_soylendi"] is False:
+        reasons.append("kalori farki soylenmedi")
+    if not row["calisti_ve_metin"]:
+        reasons.append("calismadi / metin yok")
+    row["istek_karsilandi"] = not reasons
+    row["karsilanmama_nedeni"] = reasons
+    row.pop("ok", None)
+    return row
 
+
+def score_rows(rows, convs):
+    """(Re)compute every score of a run from the saved outputs."""
+    by_id = {c["id"]: c for c in convs}
+    for row in rows:
+        c = by_id[row["id"]]
+        ctx, gold = E.build_turns(c)[-1]
+        row["score"] = E.score_turn(gold, row["output"], TI, ctx)
+        if "eksik_alanlar" in c:
+            row["score"]["eksik_bilgi_istendi"] = (not row["score"]["pred_tool"] and not row["score"]["format_hatasi"]
+                                                   and E.asks_for_missing(row["output"], c["eksik_alanlar"]))
+        if "e2e" in row:
+            e2e_metrics(row["e2e"], ctx, gold)
+    return rows
+
+
+def summarize_rows(rows):
     def group(key):
         g = {}
         for row in rows:
             g.setdefault(row[key] or "metin", []).append(row["score"])
         return {k: E.summarize(v) for k, v in g.items()}
-
     e2e = [r["e2e"] for r in rows if "e2e" in r]
+    eksik = [r["score"]["eksik_bilgi_istendi"] for r in rows if "eksik_bilgi_istendi" in r["score"]]
+    return {
+        "toplam": E.summarize([r["score"] for r in rows]),
+        "tool_bazinda": group("tool"),
+        "tur_bazinda": group("tur"),
+        "eksik_bilgi_istendi": f"{sum(eksik)}/{len(eksik)}",
+        "e2e": {
+            "n": len(e2e),
+            "calisti_ve_metin": sum(r["calisti_ve_metin"] for r in e2e),
+            "istek_karsilandi": sum(r["istek_karsilandi"] for r in e2e),
+            "karsilanmayanlar": {r_id: r["e2e"]["karsilanmama_nedeni"] if "karsilanmama_nedeni" in r["e2e"] else [r["e2e"].get("neden")]
+                                 for r_id, r in ((x["id"], x) for x in rows if "e2e" in x) if not r["e2e"]["istek_karsilandi"]},
+            "sonuc_aktarma": [r["sonuc_aktarma"] for r in e2e if r.get("sonuc_aktarma") is not None],
+            "kalori_farki_soylendi": [r["kalori_farki_soylendi"] for r in e2e if r.get("kalori_farki_soylendi") is not None],
+        },
+    }
+
+
+def load_convs():
+    return [json.loads(l) for l in (ROOT / "data" / "eval_senaryolar.jsonl").read_text(encoding="utf-8").splitlines() if l]
+
+
+def rescore():
+    """Score saved runs again with the current rules; the previous summary is kept under summary_history."""
+    convs = load_convs()
+    for p in sorted(OUT.glob("*.json")):
+        d = json.loads(p.read_text(encoding="utf-8"))
+        old = d["summary"]
+        hist = d.setdefault("summary_history", [])
+        if not any(h.get("scorer") == old.get("scorer") for h in hist):
+            hist.append({k: old[k] for k in ("scorer", "toplam", "tur_bazinda", "e2e") if k in old})
+        score_rows(d["rows"], convs)
+        d["summary"] = dict(old, scorer=E.SCORER_VERSION, rescored_from_saved_outputs=True, **summarize_rows(d["rows"]))
+        for k in ("tool_bazinda", "tur_bazinda"):
+            d["summary"][k] = summarize_rows(d["rows"])[k]
+        p.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
+        e = d["summary"]["e2e"]
+        print(f"{p.stem}: e2e ran {e['calisti_ve_metin']}/{e['n']}, request met {e['istek_karsilandi']}/{e['n']}, "
+              f"asked for missing info {d['summary']['eksik_bilgi_istendi']}")
+
+
+def run(name, model, mode="chatml", template=None):
+    convs = load_convs()
+    t0, rows = time.time(), []
+    for i, c in enumerate(convs, 1):
+        ctx, gold = E.build_turns(c)[-1]
+        out = generate(model, ctx, mode, template)
+        row = {"id": c["id"], "tool": c["tool"], "tur": c["tur"], "user": ctx[-1]["content"] if ctx[-1]["role"] == "user" else "",
+               "output": out}
+        if c["tur"] in ("tam", "opsiyon"):
+            row["e2e"] = end_to_end(model, ctx, out, mode, template)
+        rows.append(row)
+        print(f"\rscenario {i}/{len(convs)}", end="", flush=True)
+    print()
+    score_rows(rows, convs)
     summary = {
         "name": name, "model": model, "mode": mode, "scorer": E.SCORER_VERSION, "meta": eval_meta(model),
         "data": "data/eval_senaryolar.jsonl (AI-written, evaluation only)",
         "runtime": "ollama (GGUF q4_k_m), temperature 0, seed 42", "minutes": round((time.time() - t0) / 60, 1),
-        "toplam": E.summarize([r["score"] for r in rows]),
-        "tool_bazinda": group("tool"),
-        "tur_bazinda": group("tur"),
-        "e2e": {
-            "n": len(e2e),
-            "ok": sum(r["ok"] for r in e2e),
-            "tool_calisti": sum(not r.get("format_hatasi") and bool(r["calls"]) and not r.get("tool_hatasi") for r in e2e),
-            "final_metin": sum(bool(r.get("final_metin")) for r in e2e),
-            "sonuc_aktarma": [r["sonuc_aktarma"] for r in e2e if r.get("sonuc_aktarma") is not None],
-            "kalori_farki_soylendi": [r["kalori_farki_soylendi"] for r in e2e if r.get("kalori_farki_soylendi") is not None],
-        },
+        **summarize_rows(rows),
     }
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / f"{name}.json").write_text(json.dumps({"summary": summary, "rows": rows}, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -126,9 +210,13 @@ def run(name, model, mode="chatml", template=None):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--name", required=True)
-    ap.add_argument("--model", required=True)
+    ap.add_argument("--name")
+    ap.add_argument("--model")
+    ap.add_argument("--rescore", action="store_true", help="score saved runs in results/scenarios again")
     ap.add_argument("--mode", default="chatml", choices=["chatml", "hf"])
     ap.add_argument("--template")
     a = ap.parse_args()
-    run(a.name, a.model, a.mode, a.template)
+    if a.rescore:
+        rescore()
+    else:
+        run(a.name, a.model, a.mode, a.template)

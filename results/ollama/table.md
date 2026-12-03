@@ -1,24 +1,24 @@
-## Scorer v2 (2026-12-03)
+## Scorer v2.1 (2026-12-03)
 
-Text answers are not scored automatically (see metin_incelenen). Lenient arguments: a left-out optional field is not an error. Invented: model calls with a value nobody gave. Result carried: answers after kalori_hesapla that repeat its calories and protein.
+v2.1 = v2 plus: a request without "?" ("boyunu ve kilonu yaz") counts as a follow-up question. Only the follow-up column differs from v2; v2 numbers stay in summary.json (key *_v2). Text answers are not scored automatically (see metin_incelenen). Lenient arguments: a left-out optional field is not an error. Invented: model calls with a value nobody gave. Result carried: answers after kalori_hesapla that repeat its calories and protein.
 
 **hand-written test set, tool results as written**
 
 | model | right tool % | right args % (strict) | right args % (lenient) | missed calls | unnecessary calls | no tool on text turns % | follow-up question % | calls with invented values | result carried % | format errors |
 |---|---|---|---|---|---|---|---|---|---|---|
-| llama3.2-3b-base | 4.8 | 0.0 | 4.8 | 8/21 | 40/79 | 48.1 | 23.3 | 24/53 | None (0 turns) | 40 |
-| llama3.2-3b-fitkoc | 52.4 | 9.5 | 38.1 | 3/21 | 27/79 | 65.8 | 27.9 | 8/45 | None (0 turns) | 11 |
-| qwen3-4b-base | 71.4 | 0.0 | 42.9 | 6/21 | 4/79 | 94.9 | 88.4 | 15/19 | None (0 turns) | 0 |
-| qwen3-4b-fitkoc | 57.1 | 28.6 | 42.9 | 4/21 | 32/79 | 59.5 | 23.3 | 19/49 | None (0 turns) | 2 |
+| llama3.2-3b-base | 4.8 | 0.0 | 4.8 | 8/21 | 40/79 | 48.1 | 29.5 | 24/53 | None (0 turns) | 40 |
+| llama3.2-3b-fitkoc | 52.4 | 9.5 | 38.1 | 3/21 | 27/79 | 65.8 | 34.1 | 8/45 | None (0 turns) | 11 |
+| qwen3-4b-base | 71.4 | 0.0 | 42.9 | 6/21 | 4/79 | 94.9 | 88.6 | 15/19 | None (0 turns) | 0 |
+| qwen3-4b-fitkoc | 57.1 | 28.6 | 42.9 | 4/21 | 32/79 | 59.5 | 25.0 | 19/49 | None (0 turns) | 2 |
 
 **same conversations, tool results from the current tool code**
 
 | model | right tool % | right args % (strict) | right args % (lenient) | missed calls | unnecessary calls | no tool on text turns % | follow-up question % | calls with invented values | result carried % | format errors |
 |---|---|---|---|---|---|---|---|---|---|---|
-| llama3.2-3b-base | 4.8 | 0.0 | 4.8 | 8/21 | 37/79 | 51.9 | 23.3 | 24/50 | None (0 turns) | 38 |
-| llama3.2-3b-fitkoc | 52.4 | 9.5 | 38.1 | 3/21 | 28/79 | 64.6 | 27.9 | 7/46 | None (0 turns) | 11 |
-| qwen3-4b-base | 71.4 | 0.0 | 42.9 | 6/21 | 5/79 | 93.7 | 86.0 | 16/20 | None (0 turns) | 0 |
-| qwen3-4b-fitkoc | 57.1 | 28.6 | 42.9 | 4/21 | 32/79 | 59.5 | 25.6 | 19/49 | None (0 turns) | 2 |
+| llama3.2-3b-base | 4.8 | 0.0 | 4.8 | 8/21 | 37/79 | 51.9 | 29.5 | 24/50 | None (0 turns) | 38 |
+| llama3.2-3b-fitkoc | 52.4 | 9.5 | 38.1 | 3/21 | 28/79 | 64.6 | 34.1 | 7/46 | None (0 turns) | 11 |
+| qwen3-4b-base | 71.4 | 0.0 | 42.9 | 6/21 | 5/79 | 93.7 | 86.4 | 16/20 | None (0 turns) | 0 |
+| qwen3-4b-fitkoc | 57.1 | 28.6 | 42.9 | 4/21 | 32/79 | 59.5 | 25.0 | 19/49 | None (0 turns) | 2 |
 
 ## Scorer v1 (history, as published on 2026-12-03 morning)
 

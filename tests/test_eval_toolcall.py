@@ -73,13 +73,19 @@ class TextAnswers(unittest.TestCase):
         turns = [(GREETING_CTX, GREETING)]
         outs = ["Satrançta at L şeklinde gider."]
         rows = E.review_rows(turns, outs, [E.score_turn(GREETING, outs[0], TI, GREETING_CTX)])
-        self.assertEqual(rows[0]["user"], "selam")
+        self.assertEqual(rows[0]["kullanici"], "selam")
         rows[0]["uygun"] = "h"
         with tempfile.NamedTemporaryFile("w", suffix=".csv", delete=False, encoding="utf-8") as f:
             w = csv.DictWriter(f, fieldnames=list(rows[0]))
             w.writeheader()
             w.writerows(rows)
         self.assertEqual(E.load_review(f.name), {0: False})
+        # a sheet saved by Excel/Numbers with a BOM reads the same
+        with open(f.name, "w", newline="", encoding="utf-8-sig") as g:
+            w = csv.DictWriter(g, fieldnames=list(rows[0]))
+            w.writeheader()
+            w.writerows(rows)
+        self.assertEqual(E.load_review(g.name), {0: False})
 
     def test_follow_up_question(self):
         gold = {"role": "assistant", "content": "Haftada kaç gün gidebilirsin?"}

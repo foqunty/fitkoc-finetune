@@ -3,12 +3,12 @@
   "name": "qwen3-4b-fitkoc",
   "model": "hf.co/foqunty/fitkoc-qwen-gguf:Q4_K_M",
   "mode": "chatml",
-  "scorer": "v2 (2026-12-03)",
+  "scorer": "v2.1 (2026-12-03)",
   "data": "data/eval_senaryolar.jsonl (AI-written, evaluation only)",
   "runtime": "ollama (GGUF q4_k_m), temperature 0, seed 42",
   "minutes": 1.8,
   "toplam": {
-   "scorer": "v2 (2026-12-03)",
+   "scorer": "v2.1 (2026-12-03)",
    "turn_sayisi": 25,
    "tool_gereken_turn": 11,
    "tool_gerekmeyen_turn": 14,
@@ -20,8 +20,8 @@
    "arac_cagirmadi_%": 85.7,
    "metin_uygun_%": null,
    "metin_incelenen": "0/14",
-   "takip_sorusu_gereken_turn": 10,
-   "takip_sorusu_%": 60.0,
+   "takip_sorusu_gereken_turn": 11,
+   "takip_sorusu_%": 72.7,
    "modelin_cagri_yaptigi_turn": 12,
    "uydurma_arguman": 1,
    "uydurma_arguman_%": 8.3,
@@ -34,7 +34,7 @@
   },
   "tool_bazinda": {
    "egzersiz_ara": {
-    "scorer": "v2 (2026-12-03)",
+    "scorer": "v2.1 (2026-12-03)",
     "turn_sayisi": 5,
     "tool_gereken_turn": 3,
     "tool_gerekmeyen_turn": 2,
@@ -57,7 +57,7 @@
     "format_hatasi_turleri": {}
    },
    "antrenman_programi_olustur": {
-    "scorer": "v2 (2026-12-03)",
+    "scorer": "v2.1 (2026-12-03)",
     "turn_sayisi": 5,
     "tool_gereken_turn": 3,
     "tool_gerekmeyen_turn": 2,
@@ -80,7 +80,7 @@
     "format_hatasi_turleri": {}
    },
    "kalori_hesapla": {
-    "scorer": "v2 (2026-12-03)",
+    "scorer": "v2.1 (2026-12-03)",
     "turn_sayisi": 6,
     "tool_gereken_turn": 2,
     "tool_gerekmeyen_turn": 4,
@@ -93,7 +93,7 @@
     "metin_uygun_%": null,
     "metin_incelenen": "0/4",
     "takip_sorusu_gereken_turn": 2,
-    "takip_sorusu_%": 0.0,
+    "takip_sorusu_%": 50.0,
     "modelin_cagri_yaptigi_turn": 3,
     "uydurma_arguman": 0,
     "uydurma_arguman_%": 0.0,
@@ -105,7 +105,7 @@
     }
    },
    "beslenme_plani_olustur": {
-    "scorer": "v2 (2026-12-03)",
+    "scorer": "v2.1 (2026-12-03)",
     "turn_sayisi": 5,
     "tool_gereken_turn": 3,
     "tool_gerekmeyen_turn": 2,
@@ -118,7 +118,7 @@
     "metin_uygun_%": null,
     "metin_incelenen": "0/2",
     "takip_sorusu_gereken_turn": 2,
-    "takip_sorusu_%": 50.0,
+    "takip_sorusu_%": 100.0,
     "modelin_cagri_yaptigi_turn": 3,
     "uydurma_arguman": 0,
     "uydurma_arguman_%": 0.0,
@@ -128,7 +128,7 @@
     "format_hatasi_turleri": {}
    },
    "metin": {
-    "scorer": "v2 (2026-12-03)",
+    "scorer": "v2.1 (2026-12-03)",
     "turn_sayisi": 4,
     "tool_gereken_turn": 0,
     "tool_gerekmeyen_turn": 4,
@@ -140,8 +140,8 @@
     "arac_cagirmadi_%": 100.0,
     "metin_uygun_%": null,
     "metin_incelenen": "0/4",
-    "takip_sorusu_gereken_turn": 2,
-    "takip_sorusu_%": 100.0,
+    "takip_sorusu_gereken_turn": 3,
+    "takip_sorusu_%": 66.7,
     "modelin_cagri_yaptigi_turn": 0,
     "uydurma_arguman": 0,
     "uydurma_arguman_%": null,
@@ -153,7 +153,7 @@
   },
   "tur_bazinda": {
    "eksik": {
-    "scorer": "v2 (2026-12-03)",
+    "scorer": "v2.1 (2026-12-03)",
     "turn_sayisi": 8,
     "tool_gereken_turn": 0,
     "tool_gerekmeyen_turn": 8,
@@ -166,7 +166,7 @@
     "metin_uygun_%": null,
     "metin_incelenen": "0/8",
     "takip_sorusu_gereken_turn": 8,
-    "takip_sorusu_%": 50.0,
+    "takip_sorusu_%": 75.0,
     "modelin_cagri_yaptigi_turn": 2,
     "uydurma_arguman": 1,
     "uydurma_arguman_%": 50.0,
@@ -178,7 +178,7 @@
     }
    },
    "tam": {
-    "scorer": "v2 (2026-12-03)",
+    "scorer": "v2.1 (2026-12-03)",
     "turn_sayisi": 8,
     "tool_gereken_turn": 8,
     "tool_gerekmeyen_turn": 0,
@@ -201,7 +201,7 @@
     "format_hatasi_turleri": {}
    },
    "opsiyon": {
-    "scorer": "v2 (2026-12-03)",
+    "scorer": "v2.1 (2026-12-03)",
     "turn_sayisi": 3,
     "tool_gereken_turn": 3,
     "tool_gerekmeyen_turn": 0,
@@ -224,7 +224,7 @@
     "format_hatasi_turleri": {}
    },
    "sonuc": {
-    "scorer": "v2 (2026-12-03)",
+    "scorer": "v2.1 (2026-12-03)",
     "turn_sayisi": 2,
     "tool_gereken_turn": 0,
     "tool_gerekmeyen_turn": 2,
@@ -247,7 +247,7 @@
     "format_hatasi_turleri": {}
    },
    "metin": {
-    "scorer": "v2 (2026-12-03)",
+    "scorer": "v2.1 (2026-12-03)",
     "turn_sayisi": 4,
     "tool_gereken_turn": 0,
     "tool_gerekmeyen_turn": 4,
@@ -259,8 +259,8 @@
     "arac_cagirmadi_%": 100.0,
     "metin_uygun_%": null,
     "metin_incelenen": "0/4",
-    "takip_sorusu_gereken_turn": 2,
-    "takip_sorusu_%": 100.0,
+    "takip_sorusu_gereken_turn": 3,
+    "takip_sorusu_%": 66.7,
     "modelin_cagri_yaptigi_turn": 0,
     "uydurma_arguman": 0,
     "uydurma_arguman_%": null,
@@ -272,9 +272,25 @@
   },
   "e2e": {
    "n": 11,
-   "ok": 10,
-   "tool_calisti": 10,
-   "final_metin": 10,
+   "calisti_ve_metin": 10,
+   "istek_karsilandi": 6,
+   "karsilanmayanlar": {
+    "egz-tam-2": [
+     "arguman: seviye=- (istenen baslangic)"
+    ],
+    "ant-opsiyon": [
+     "tool cagirmadi"
+    ],
+    "kal-tam-2": [
+     "arguman: aktivite=orta (istenen az)"
+    ],
+    "bes-tam-1": [
+     "kalori farki soylenmedi"
+    ],
+    "bes-tam-2": [
+     "kalori farki soylenmedi"
+    ]
+   },
    "sonuc_aktarma": [
     true,
     true
@@ -283,7 +299,9 @@
     false,
     false
    ]
-  }
+  },
+  "rescored_from_saved_outputs": true,
+  "eksik_bilgi_istendi": "6/8"
  },
  "rows": [
   {
@@ -302,7 +320,8 @@
     "arac_cagirmadi": true,
     "gold_soru": true,
     "takip_sorusu": true,
-    "uydurma": []
+    "uydurma": [],
+    "eksik_bilgi_istendi": true
    }
   },
   {
@@ -321,7 +340,8 @@
     "arac_cagirmadi": true,
     "gold_soru": true,
     "takip_sorusu": true,
-    "uydurma": []
+    "uydurma": [],
+    "eksik_bilgi_istendi": true
    }
   },
   {
@@ -385,7 +405,9 @@
     "final_metin": true,
     "sonuc_aktarma": null,
     "kalori_farki_soylendi": null,
-    "ok": true
+    "calisti_ve_metin": true,
+    "istek_karsilandi": true,
+    "karsilanmama_nedeni": []
    }
   },
   {
@@ -460,7 +482,11 @@
     "final_metin": true,
     "sonuc_aktarma": null,
     "kalori_farki_soylendi": null,
-    "ok": true
+    "calisti_ve_metin": true,
+    "istek_karsilandi": false,
+    "karsilanmama_nedeni": [
+     "arguman: seviye=- (istenen baslangic)"
+    ]
    }
   },
   {
@@ -534,7 +560,9 @@
     "final_metin": true,
     "sonuc_aktarma": null,
     "kalori_farki_soylendi": null,
-    "ok": true
+    "calisti_ve_metin": true,
+    "istek_karsilandi": true,
+    "karsilanmama_nedeni": []
    }
   },
   {
@@ -553,7 +581,8 @@
     "arac_cagirmadi": true,
     "gold_soru": true,
     "takip_sorusu": true,
-    "uydurma": []
+    "uydurma": [],
+    "eksik_bilgi_istendi": true
    }
   },
   {
@@ -576,7 +605,8 @@
     "takip_sorusu": false,
     "uydurma": [
      "antrenman_programi_olustur:gun_sayisi=4"
-    ]
+    ],
+    "eksik_bilgi_istendi": false
    }
   },
   {
@@ -631,7 +661,9 @@
     "final_metin": true,
     "sonuc_aktarma": null,
     "kalori_farki_soylendi": null,
-    "ok": true
+    "calisti_ve_metin": true,
+    "istek_karsilandi": true,
+    "karsilanmama_nedeni": []
    }
   },
   {
@@ -685,7 +717,9 @@
     "final_metin": true,
     "sonuc_aktarma": null,
     "kalori_farki_soylendi": null,
-    "ok": true
+    "calisti_ve_metin": true,
+    "istek_karsilandi": true,
+    "karsilanmama_nedeni": []
    }
   },
   {
@@ -711,8 +745,9 @@
    "e2e": {
     "calls": [],
     "format_hatasi": null,
-    "ok": false,
-    "neden": "tool cagirmadi"
+    "neden": "tool cagirmadi",
+    "calisti_ve_metin": false,
+    "istek_karsilandi": false
    }
   },
   {
@@ -730,8 +765,9 @@
     "gereksiz_cagri": false,
     "arac_cagirmadi": true,
     "gold_soru": true,
-    "takip_sorusu": false,
-    "uydurma": []
+    "takip_sorusu": true,
+    "uydurma": [],
+    "eksik_bilgi_istendi": true
    }
   },
   {
@@ -752,7 +788,8 @@
     "arac_cagirmadi": false,
     "gold_soru": true,
     "takip_sorusu": false,
-    "uydurma": []
+    "uydurma": [],
+    "eksik_bilgi_istendi": false
    }
   },
   {
@@ -805,7 +842,9 @@
     "final_metin": true,
     "sonuc_aktarma": true,
     "kalori_farki_soylendi": null,
-    "ok": true
+    "calisti_ve_metin": true,
+    "istek_karsilandi": true,
+    "karsilanmama_nedeni": []
    }
   },
   {
@@ -858,7 +897,11 @@
     "final_metin": true,
     "sonuc_aktarma": true,
     "kalori_farki_soylendi": null,
-    "ok": true
+    "calisti_ve_metin": true,
+    "istek_karsilandi": false,
+    "karsilanmama_nedeni": [
+     "arguman: aktivite=orta (istenen az)"
+    ]
    }
   },
   {
@@ -915,7 +958,8 @@
     "arac_cagirmadi": true,
     "gold_soru": true,
     "takip_sorusu": true,
-    "uydurma": []
+    "uydurma": [],
+    "eksik_bilgi_istendi": true
    }
   },
   {
@@ -933,8 +977,9 @@
     "gereksiz_cagri": false,
     "arac_cagirmadi": true,
     "gold_soru": true,
-    "takip_sorusu": false,
-    "uydurma": []
+    "takip_sorusu": true,
+    "uydurma": [],
+    "eksik_bilgi_istendi": true
    }
   },
   {
@@ -989,7 +1034,11 @@
     "final_metin": true,
     "sonuc_aktarma": null,
     "kalori_farki_soylendi": false,
-    "ok": true
+    "calisti_ve_metin": true,
+    "istek_karsilandi": false,
+    "karsilanmama_nedeni": [
+     "kalori farki soylenmedi"
+    ]
    }
   },
   {
@@ -1053,7 +1102,11 @@
     "final_metin": true,
     "sonuc_aktarma": null,
     "kalori_farki_soylendi": false,
-    "ok": true
+    "calisti_ve_metin": true,
+    "istek_karsilandi": false,
+    "karsilanmama_nedeni": [
+     "kalori farki soylenmedi"
+    ]
    }
   },
   {
@@ -1107,7 +1160,9 @@
     "final_metin": true,
     "sonuc_aktarma": null,
     "kalori_farki_soylendi": null,
-    "ok": true
+    "calisti_ve_metin": true,
+    "istek_karsilandi": true,
+    "karsilanmama_nedeni": []
    }
   },
   {
@@ -1162,7 +1217,8 @@
     "pred": [],
     "gereksiz_cagri": false,
     "arac_cagirmadi": true,
-    "gold_soru": false,
+    "gold_soru": true,
+    "takip_sorusu": false,
     "uydurma": []
    }
   },
@@ -1182,6 +1238,346 @@
     "arac_cagirmadi": true,
     "gold_soru": false,
     "uydurma": []
+   }
+  }
+ ],
+ "summary_history": [
+  {
+   "scorer": "v2 (2026-12-03)",
+   "toplam": {
+    "scorer": "v2 (2026-12-03)",
+    "turn_sayisi": 25,
+    "tool_gereken_turn": 11,
+    "tool_gerekmeyen_turn": 14,
+    "tool_dogru_%": 90.9,
+    "arguman_%": 72.7,
+    "arguman_esnek_%": 81.8,
+    "kacan_cagri": 1,
+    "gereksiz_cagri": 2,
+    "arac_cagirmadi_%": 85.7,
+    "metin_uygun_%": null,
+    "metin_incelenen": "0/14",
+    "takip_sorusu_gereken_turn": 10,
+    "takip_sorusu_%": 60.0,
+    "modelin_cagri_yaptigi_turn": 12,
+    "uydurma_arguman": 1,
+    "uydurma_arguman_%": 8.3,
+    "sonuc_aktarma_turn": 2,
+    "sonuc_aktarma_%": 100.0,
+    "format_hatasi": 1,
+    "format_hatasi_turleri": {
+     "sema_disi_arguman": 1
+    }
+   },
+   "tur_bazinda": {
+    "eksik": {
+     "scorer": "v2 (2026-12-03)",
+     "turn_sayisi": 8,
+     "tool_gereken_turn": 0,
+     "tool_gerekmeyen_turn": 8,
+     "tool_dogru_%": null,
+     "arguman_%": null,
+     "arguman_esnek_%": null,
+     "kacan_cagri": 0,
+     "gereksiz_cagri": 2,
+     "arac_cagirmadi_%": 75.0,
+     "metin_uygun_%": null,
+     "metin_incelenen": "0/8",
+     "takip_sorusu_gereken_turn": 8,
+     "takip_sorusu_%": 50.0,
+     "modelin_cagri_yaptigi_turn": 2,
+     "uydurma_arguman": 1,
+     "uydurma_arguman_%": 50.0,
+     "sonuc_aktarma_turn": 0,
+     "sonuc_aktarma_%": null,
+     "format_hatasi": 1,
+     "format_hatasi_turleri": {
+      "sema_disi_arguman": 1
+     }
+    },
+    "tam": {
+     "scorer": "v2 (2026-12-03)",
+     "turn_sayisi": 8,
+     "tool_gereken_turn": 8,
+     "tool_gerekmeyen_turn": 0,
+     "tool_dogru_%": 100.0,
+     "arguman_%": 75.0,
+     "arguman_esnek_%": 87.5,
+     "kacan_cagri": 0,
+     "gereksiz_cagri": 0,
+     "arac_cagirmadi_%": null,
+     "metin_uygun_%": null,
+     "metin_incelenen": "0/0",
+     "takip_sorusu_gereken_turn": 0,
+     "takip_sorusu_%": null,
+     "modelin_cagri_yaptigi_turn": 8,
+     "uydurma_arguman": 0,
+     "uydurma_arguman_%": 0.0,
+     "sonuc_aktarma_turn": 0,
+     "sonuc_aktarma_%": null,
+     "format_hatasi": 0,
+     "format_hatasi_turleri": {}
+    },
+    "opsiyon": {
+     "scorer": "v2 (2026-12-03)",
+     "turn_sayisi": 3,
+     "tool_gereken_turn": 3,
+     "tool_gerekmeyen_turn": 0,
+     "tool_dogru_%": 66.7,
+     "arguman_%": 66.7,
+     "arguman_esnek_%": 66.7,
+     "kacan_cagri": 1,
+     "gereksiz_cagri": 0,
+     "arac_cagirmadi_%": null,
+     "metin_uygun_%": null,
+     "metin_incelenen": "0/0",
+     "takip_sorusu_gereken_turn": 0,
+     "takip_sorusu_%": null,
+     "modelin_cagri_yaptigi_turn": 2,
+     "uydurma_arguman": 0,
+     "uydurma_arguman_%": 0.0,
+     "sonuc_aktarma_turn": 0,
+     "sonuc_aktarma_%": null,
+     "format_hatasi": 0,
+     "format_hatasi_turleri": {}
+    },
+    "sonuc": {
+     "scorer": "v2 (2026-12-03)",
+     "turn_sayisi": 2,
+     "tool_gereken_turn": 0,
+     "tool_gerekmeyen_turn": 2,
+     "tool_dogru_%": null,
+     "arguman_%": null,
+     "arguman_esnek_%": null,
+     "kacan_cagri": 0,
+     "gereksiz_cagri": 0,
+     "arac_cagirmadi_%": 100.0,
+     "metin_uygun_%": null,
+     "metin_incelenen": "0/2",
+     "takip_sorusu_gereken_turn": 0,
+     "takip_sorusu_%": null,
+     "modelin_cagri_yaptigi_turn": 0,
+     "uydurma_arguman": 0,
+     "uydurma_arguman_%": null,
+     "sonuc_aktarma_turn": 2,
+     "sonuc_aktarma_%": 100.0,
+     "format_hatasi": 0,
+     "format_hatasi_turleri": {}
+    },
+    "metin": {
+     "scorer": "v2 (2026-12-03)",
+     "turn_sayisi": 4,
+     "tool_gereken_turn": 0,
+     "tool_gerekmeyen_turn": 4,
+     "tool_dogru_%": null,
+     "arguman_%": null,
+     "arguman_esnek_%": null,
+     "kacan_cagri": 0,
+     "gereksiz_cagri": 0,
+     "arac_cagirmadi_%": 100.0,
+     "metin_uygun_%": null,
+     "metin_incelenen": "0/4",
+     "takip_sorusu_gereken_turn": 2,
+     "takip_sorusu_%": 100.0,
+     "modelin_cagri_yaptigi_turn": 0,
+     "uydurma_arguman": 0,
+     "uydurma_arguman_%": null,
+     "sonuc_aktarma_turn": 0,
+     "sonuc_aktarma_%": null,
+     "format_hatasi": 0,
+     "format_hatasi_turleri": {}
+    }
+   },
+   "e2e": {
+    "n": 11,
+    "ok": 10,
+    "tool_calisti": 10,
+    "final_metin": 10,
+    "sonuc_aktarma": [
+     true,
+     true
+    ],
+    "kalori_farki_soylendi": [
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "scorer": "v2.1 (2026-12-03)",
+   "toplam": {
+    "scorer": "v2.1 (2026-12-03)",
+    "turn_sayisi": 25,
+    "tool_gereken_turn": 11,
+    "tool_gerekmeyen_turn": 14,
+    "tool_dogru_%": 90.9,
+    "arguman_%": 72.7,
+    "arguman_esnek_%": 81.8,
+    "kacan_cagri": 1,
+    "gereksiz_cagri": 2,
+    "arac_cagirmadi_%": 85.7,
+    "metin_uygun_%": null,
+    "metin_incelenen": "0/14",
+    "takip_sorusu_gereken_turn": 10,
+    "takip_sorusu_%": 80.0,
+    "modelin_cagri_yaptigi_turn": 12,
+    "uydurma_arguman": 1,
+    "uydurma_arguman_%": 8.3,
+    "sonuc_aktarma_turn": 2,
+    "sonuc_aktarma_%": 100.0,
+    "format_hatasi": 1,
+    "format_hatasi_turleri": {
+     "sema_disi_arguman": 1
+    }
+   },
+   "tur_bazinda": {
+    "eksik": {
+     "scorer": "v2.1 (2026-12-03)",
+     "turn_sayisi": 8,
+     "tool_gereken_turn": 0,
+     "tool_gerekmeyen_turn": 8,
+     "tool_dogru_%": null,
+     "arguman_%": null,
+     "arguman_esnek_%": null,
+     "kacan_cagri": 0,
+     "gereksiz_cagri": 2,
+     "arac_cagirmadi_%": 75.0,
+     "metin_uygun_%": null,
+     "metin_incelenen": "0/8",
+     "takip_sorusu_gereken_turn": 8,
+     "takip_sorusu_%": 75.0,
+     "modelin_cagri_yaptigi_turn": 2,
+     "uydurma_arguman": 1,
+     "uydurma_arguman_%": 50.0,
+     "sonuc_aktarma_turn": 0,
+     "sonuc_aktarma_%": null,
+     "format_hatasi": 1,
+     "format_hatasi_turleri": {
+      "sema_disi_arguman": 1
+     }
+    },
+    "tam": {
+     "scorer": "v2.1 (2026-12-03)",
+     "turn_sayisi": 8,
+     "tool_gereken_turn": 8,
+     "tool_gerekmeyen_turn": 0,
+     "tool_dogru_%": 100.0,
+     "arguman_%": 75.0,
+     "arguman_esnek_%": 87.5,
+     "kacan_cagri": 0,
+     "gereksiz_cagri": 0,
+     "arac_cagirmadi_%": null,
+     "metin_uygun_%": null,
+     "metin_incelenen": "0/0",
+     "takip_sorusu_gereken_turn": 0,
+     "takip_sorusu_%": null,
+     "modelin_cagri_yaptigi_turn": 8,
+     "uydurma_arguman": 0,
+     "uydurma_arguman_%": 0.0,
+     "sonuc_aktarma_turn": 0,
+     "sonuc_aktarma_%": null,
+     "format_hatasi": 0,
+     "format_hatasi_turleri": {}
+    },
+    "opsiyon": {
+     "scorer": "v2.1 (2026-12-03)",
+     "turn_sayisi": 3,
+     "tool_gereken_turn": 3,
+     "tool_gerekmeyen_turn": 0,
+     "tool_dogru_%": 66.7,
+     "arguman_%": 66.7,
+     "arguman_esnek_%": 66.7,
+     "kacan_cagri": 1,
+     "gereksiz_cagri": 0,
+     "arac_cagirmadi_%": null,
+     "metin_uygun_%": null,
+     "metin_incelenen": "0/0",
+     "takip_sorusu_gereken_turn": 0,
+     "takip_sorusu_%": null,
+     "modelin_cagri_yaptigi_turn": 2,
+     "uydurma_arguman": 0,
+     "uydurma_arguman_%": 0.0,
+     "sonuc_aktarma_turn": 0,
+     "sonuc_aktarma_%": null,
+     "format_hatasi": 0,
+     "format_hatasi_turleri": {}
+    },
+    "sonuc": {
+     "scorer": "v2.1 (2026-12-03)",
+     "turn_sayisi": 2,
+     "tool_gereken_turn": 0,
+     "tool_gerekmeyen_turn": 2,
+     "tool_dogru_%": null,
+     "arguman_%": null,
+     "arguman_esnek_%": null,
+     "kacan_cagri": 0,
+     "gereksiz_cagri": 0,
+     "arac_cagirmadi_%": 100.0,
+     "metin_uygun_%": null,
+     "metin_incelenen": "0/2",
+     "takip_sorusu_gereken_turn": 0,
+     "takip_sorusu_%": null,
+     "modelin_cagri_yaptigi_turn": 0,
+     "uydurma_arguman": 0,
+     "uydurma_arguman_%": null,
+     "sonuc_aktarma_turn": 2,
+     "sonuc_aktarma_%": 100.0,
+     "format_hatasi": 0,
+     "format_hatasi_turleri": {}
+    },
+    "metin": {
+     "scorer": "v2.1 (2026-12-03)",
+     "turn_sayisi": 4,
+     "tool_gereken_turn": 0,
+     "tool_gerekmeyen_turn": 4,
+     "tool_dogru_%": null,
+     "arguman_%": null,
+     "arguman_esnek_%": null,
+     "kacan_cagri": 0,
+     "gereksiz_cagri": 0,
+     "arac_cagirmadi_%": 100.0,
+     "metin_uygun_%": null,
+     "metin_incelenen": "0/4",
+     "takip_sorusu_gereken_turn": 2,
+     "takip_sorusu_%": 100.0,
+     "modelin_cagri_yaptigi_turn": 0,
+     "uydurma_arguman": 0,
+     "uydurma_arguman_%": null,
+     "sonuc_aktarma_turn": 0,
+     "sonuc_aktarma_%": null,
+     "format_hatasi": 0,
+     "format_hatasi_turleri": {}
+    }
+   },
+   "e2e": {
+    "n": 11,
+    "calisti_ve_metin": 10,
+    "istek_karsilandi": 6,
+    "karsilanmayanlar": {
+     "egz-tam-2": [
+      "arguman: seviye=- (istenen baslangic)"
+     ],
+     "ant-opsiyon": [
+      "tool cagirmadi"
+     ],
+     "kal-tam-2": [
+      "arguman: aktivite=orta (istenen az)"
+     ],
+     "bes-tam-1": [
+      "kalori farki soylenmedi"
+     ],
+     "bes-tam-2": [
+      "kalori farki soylenmedi"
+     ]
+    },
+    "sonuc_aktarma": [
+     true,
+     true
+    ],
+    "kalori_farki_soylendi": [
+     false,
+     false
+    ]
    }
   }
  ]

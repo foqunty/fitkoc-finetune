@@ -1,0 +1,87 @@
+"""End-to-end scoring: "ran and wrote text" vs "request met" (standard library only).
+
+The three regression cases are real v3 runs (results/scenarios/qwen3-4b-fitkoc.json):
+kal-tam-2 sends aktivite=orta although the user said "haftada 1-2 gün yürüyorum" (az);
+bes-tam-1 / bes-tam-2 ask for 2100 / 2900 kcal, the tool returns a plan of about 2450 kcal
+and the answer does not say so. All three ran fine, none met the request.
+"""
+import copy
+import json
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+import eval_scenarios as S  # noqa: E402
+import eval_toolcall as E  # noqa: E402
+
+CONVS = {c["id"]: c for c in S.load_convs()}
+V3 = {r["id"]: r for r in json.loads((ROOT / "results" / "scenarios" / "qwen3-4b-fitkoc.json").read_text(encoding="utf-8"))["rows"]}
+
+
+def metrics(scenario_id, e2e):
+    ctx, gold = E.build_turns(CONVS[scenario_id])[-1]
+    return S.e2e_metrics(copy.deepcopy(e2e), ctx, gold)
+
+
+class RequestMet(unittest.TestCase):
+    def test_kal_tam_2_wrong_activity_is_not_met(self):
+        m = metrics("kal-tam-2", V3["kal-tam-2"]["e2e"])
+        self.assertTrue(m["calisti_ve_metin"])     # tool ran, numbers copied correctly ...
+        self.assertFalse(m["istek_karsilandi"])    # ... but for the wrong input
+        self.assertIn("aktivite=orta (istenen az)", " ".join(m["karsilanmama_nedeni"]))
+
+    def test_bes_tam_1_calorie_gap_not_said_is_not_met(self):
+        m = metrics("bes-tam-1", V3["bes-tam-1"]["e2e"])
+        self.assertEqual((m["results"][0]["hedef_kalori"], m["results"][0]["yaklasik_kalori"]), (2100, 2450))
+        self.assertTrue(m["calisti_ve_metin"])
+        self.assertFalse(m["kalori_farki_soylendi"])
+        self.assertFalse(m["istek_karsilandi"])
+
+    def test_bes_tam_2_calorie_gap_not_said_is_not_met(self):
+        m = metrics("bes-tam-2", V3["bes-tam-2"]["e2e"])
+        self.assertEqual((m["results"][0]["hedef_kalori"], m["results"][0]["yaklasik_kalori"]), (2900, 2450))
+        self.assertFalse(m["istek_karsilandi"])
+        self.assertEqual(m["karsilanmama_nedeni"], ["kalori farki soylenmedi"])
+
+    def test_same_run_with_the_gap_mentioned_is_met(self):
+        e2e = copy.deepcopy(V3["bes-tam-1"]["e2e"])
+        e2e["final"] = "Bu plan yaklaşık 2450 kcal, hedefin 2100; porsiyonları biraz küçült kanka.\n" + e2e["final"]
+        self.assertTrue(metrics("bes-tam-1", e2e)["istek_karsilandi"])
+
+    def test_kal_tam_1_is_met(self):
+        m = metrics("kal-tam-1", V3["kal-tam-1"]["e2e"])
+        self.assertTrue(m["calisti_ve_metin"] and m["istek_karsilandi"])
+
+    def test_dropped_user_argument_is_not_met(self):  # egz-tam-2: "yeni başladım" -> seviye=baslangic left out
+        m = metrics("egz-tam-2", V3["egz-tam-2"]["e2e"])
+        self.assertFalse(m["istek_karsilandi"])
+
+    def test_no_call_is_neither(self):
+        m = metrics("ant-opsiyon", V3["ant-opsiyon"]["e2e"])
+        self.assertFalse(m["calisti_ve_metin"] or m["istek_karsilandi"])
+
+
+class AsksForMissingInfo(unittest.TestCase):
+    def test_request_without_question_mark_counts(self):
+        self.assertTrue(E.asks_for_info("Kilonu, yaşını ve günlük kalori hedefini yaz, kanka."))
+        self.assertTrue(E.asks_for_info("Şu bilgileri paylaşmanı istiyorum: boy, kilo"))
+        self.assertFalse(E.asks_for_info("Al kanka, 3 günlük programın hazır."))
+        self.assertFalse(E.asks_for_info("Kilo vermek istiyorsan bu plan iyi."))
+
+    def test_question_must_be_about_a_missing_field(self):
+        # kal-eksik-2: sex, age and goal are given; height, weight and activity are missing
+        missing = CONVS["kal-eksik-2"]["eksik_alanlar"]
+        self.assertTrue(E.asks_for_missing("Boyun ve kilon kaç kral?", missing))
+        self.assertFalse(E.asks_for_missing("Kaç yaşındasın kral?", missing))  # age was already given
+
+    def test_v3_scenarios_six_of_eight(self):
+        rows = S.score_rows(copy.deepcopy(list(V3.values())), list(CONVS.values()))
+        asked = {r["id"]: r["score"]["eksik_bilgi_istendi"] for r in rows if "eksik_bilgi_istendi" in r["score"]}
+        self.assertEqual(sum(asked.values()), 6)
+        self.assertEqual({k for k, v in asked.items() if not v}, {"ant-eksik-2", "kal-eksik-2"})  # the two early calls
+
+
+if __name__ == "__main__":
+    unittest.main()

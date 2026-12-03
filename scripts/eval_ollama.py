@@ -175,6 +175,9 @@ def format_error(ans):
     return None
 
 
+VKEY = "_v2_1"  # summary.json key suffix of the current scorer; "_v2" (and no suffix = v1) are kept as history
+
+
 def load_turns(test_file, limit=None):
     convs = [json.loads(l) for l in (ROOT / test_file).read_text(encoding="utf-8").splitlines() if l]
     # scenario files mark "sadece_son_turn": earlier assistant turns there are only context
@@ -187,14 +190,15 @@ def score_outputs(name, key, turns, outs, tool_index):
     res = [ET.score_turn(g, o, tool_index, ctx) for (ctx, g), o in zip(turns, outs)]
     rev_dir = OUT / "private" / "review"
     rev_dir.mkdir(parents=True, exist_ok=True)
-    filled = rev_dir / f"{name}_{key}_filled.csv"
-    review = ET.load_review(str(filled)) if filled.exists() else None
-    rows = ET.review_rows(turns, outs, res)
-    with (rev_dir / f"{name}_{key}.csv").open("w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
-        w.writeheader()
-        w.writerows(rows)
-    with (OUT / "private" / f"{name}_{key}_scores_v2.jsonl").open("w", encoding="utf-8") as f:
+    sheet = rev_dir / f"{name}_{key}.csv"
+    review = ET.load_review(str(sheet)) if sheet.exists() else {}
+    if not review:  # never overwrite a sheet a person has started to fill
+        rows = ET.review_rows(turns, outs, res)
+        with sheet.open("w", newline="", encoding="utf-8-sig") as f:  # BOM: Turkish letters open right in Excel/Numbers
+            w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
+            w.writeheader()
+            w.writerows(rows)
+    with (OUT / "private" / f"{name}_{key}_scores{VKEY}.jsonl").open("w", encoding="utf-8") as f:
         for r in res:
             f.write(_j(r) + "\n")
     return ET.summarize(res, review)
@@ -215,10 +219,10 @@ def rescore():
             assert len(rows) == len(turns), (raw, len(rows), len(turns))
             for r, (ctx, g) in zip(rows, turns):  # outputs are stored in turn order; check it
                 assert r["gold"] == g, raw
-            s[key + "_v2"] = score_outputs(s["name"], key, turns, [r["output"] for r in rows], tool_index)
-            s[key + "_v2_mode"] = s.get(key + "_mode", s.get("mode", "chatml"))
-            s[key + "_v2_test_file"] = s.get(key + "_test_file", "data/sohbetler.jsonl")
-            s[key + "_v2_meta"] = dict(eval_meta(s["model"]), note="rescored from saved raw outputs; generated on 2026-12-03 with the same model digest")
+            s[key + VKEY] = score_outputs(s["name"], key, turns, [r["output"] for r in rows], tool_index)
+            s[key + VKEY + "_mode"] = s.get(key + "_mode", s.get("mode", "chatml"))
+            s[key + VKEY + "_test_file"] = s.get(key + "_test_file", "data/sohbetler.jsonl")
+            s[key + VKEY + "_meta"] = dict(eval_meta(s["model"]), note="rescored from saved raw outputs; generated on 2026-12-03 with the same model digest")
             print(s["name"], key, "rescored")
         p.write_text(json.dumps(s, ensure_ascii=False, indent=1), encoding="utf-8")
 
@@ -252,10 +256,10 @@ def run(name, model, limit=None, mode="chatml", template=None, tool_only=False,
     if tool_only:  # keep the Week 4 benchmark part of an earlier run, if any
         f = d / "summary.json"
         old = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {"name": name, "model": model}
-        old[key + "_v2"] = tool_summary
-        old[key + "_v2_mode"] = mode
-        old[key + "_v2_test_file"] = test_file
-        old[key + "_v2_meta"] = eval_meta(model)
+        old[key + VKEY] = tool_summary
+        old[key + VKEY + "_mode"] = mode
+        old[key + VKEY + "_test_file"] = test_file
+        old[key + VKEY + "_meta"] = eval_meta(model)
         f.write_text(json.dumps(old, ensure_ascii=False, indent=1), encoding="utf-8")
         print(json.dumps(tool_summary, ensure_ascii=False, indent=1))
         return
@@ -289,7 +293,7 @@ def run(name, model, limit=None, mode="chatml", template=None, tool_only=False,
         "dogruluk_format_haric_%": round(100 * sum(r["dogru_mu"] for r in rows if not r["format_hatasi"]) / max(1, n - len(fe)), 1),
     }
     summary = {"name": name, "model": model, "mode": mode, "runtime": "ollama (GGUF q4_k_m), temperature 0, seed 42",
-               "minutes": round((time.time() - t0) / 60, 1), "tool_call_v2": tool_summary, "week4_benchmark": bench_summary}
+               "minutes": round((time.time() - t0) / 60, 1), "tool_call" + VKEY: tool_summary, "week4_benchmark": bench_summary}
     (d / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1), encoding="utf-8")
     print(json.dumps(summary, ensure_ascii=False, indent=1))
 
@@ -300,7 +304,9 @@ def table():
     sums = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(OUT.glob("*/summary.json"))]
     sets = (("tool_call", "hand-written test set, tool results as written"),
             ("tool_call_live_tools", "same conversations, tool results from the current tool code"))
-    out = ["## Scorer v2 (2026-12-03)\n\nText answers are not scored automatically (see metin_incelenen). "
+    out = ["## Scorer v2.1 (2026-12-03)\n\nv2.1 = v2 plus: a request without \"?\" (\"boyunu ve kilonu yaz\") counts as a "
+           "follow-up question. Only the follow-up column differs from v2; v2 numbers stay in summary.json (key *_v2). "
+           "Text answers are not scored automatically (see metin_incelenen). "
            "Lenient arguments: a left-out optional field is not an error. Invented: model calls with a value "
            "nobody gave. Result carried: answers after kalori_hesapla that repeat its calories and protein."]
     head2 = ("| model | right tool % | right args % (strict) | right args % (lenient) | missed calls | unnecessary calls "
@@ -309,7 +315,7 @@ def table():
     for key, title in sets:
         rows = [head2]
         for s in sums:
-            t = s.get(key + "_v2")
+            t = s.get(key + VKEY)
             if t:
                 rows.append(f"| {s['name']} | {t['tool_dogru_%']} | {t['arguman_%']} | {t['arguman_esnek_%']} | "
                             f"{t['kacan_cagri']}/{t['tool_gereken_turn']} | {t['gereksiz_cagri']}/{t['tool_gerekmeyen_turn']} | "

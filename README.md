@@ -44,33 +44,37 @@ Base and fine-tuned models were run the same way: GGUF q4_k_m in Ollama on an Ap
 - **Week 4 benchmark**: my [Turkish summary + hallucination benchmark](https://github.com/foqunty/turkce-ozet-halusinasyon-benchmark), 150 questions, Week 4 prompt and scoring code. It checks whether fine-tuning broke a general skill.
 - **Format errors** are counted separately: broken tool-call JSON, unknown tool, arguments outside the schema, empty answers.
 
-### Scorer v2 (current, 2026-12-03)
+### Scorer v2.1 (current, 2026-12-03)
 
-An outside review found two bugs in the first scorer: it accepted `gun_sayisi: 9` (the schema allows 1–7) and it counted any text answer without a tool call as "correct", even "Satrançta at L şeklinde gider" as a reply to "selam". [Scorer v2](scripts/eval_toolcall.py) checks schema ranges, no longer grades text answers automatically (they go to a [review sheet](scripts/eval_ollama.py) for a person), and adds three measures: **lenient arguments** (leaving out an optional field is not an error), **invented values** (a number, day or food in a call that nobody gave) and **result carried** (after `kalori_hesapla`, the answer repeats its calories and protein). Regression tests for both bugs: [`tests/`](tests/). The raw model outputs were scored again; no model was re-run for this table.
+An outside review found two bugs in the first scorer: it accepted `gun_sayisi: 9` (the schema allows 1–7) and it counted any text answer without a tool call as "correct", even "Satrançta at L şeklinde gider" as a reply to "selam". [Scorer v2](scripts/eval_toolcall.py) checks schema ranges, no longer grades text answers automatically (they go to a [review sheet](scripts/eval_ollama.py) for a person), and adds three measures: **lenient arguments** (leaving out an optional field is not an error), **invented values** (a number, day or food in a call that nobody gave) and **result carried** (after `kalori_hesapla`, the answer repeats its calories and protein). Regression tests for both bugs: [`tests/`](tests/). v2.1, after a second review: a request without "?" ("boyunu ve kilonu yaz") also counts as asking for info, and the end-to-end result is split in two (below). The saved raw model outputs were scored again; no model was re-run for these tables. Earlier v2 numbers stay in the result files and in the git history.
 
 **Hand-written test set** (100 turns, tool results recomputed with the current tool code so they match the app):
 
 | Model | Right tool | Right args (strict) | Right args (lenient) | Missed calls | Unnecessary calls | Follow-up question | Calls with invented values | Format errors |
 |---|---|---|---|---|---|---|---|---|
-| Qwen3-4B base | **71.4%** | 0% | 42.9% | 6 / 21 | **5 / 79** | **86.0%** | 16 / 20 | **0** |
-| Qwen3-4B + LoRA (v3) | 57.1% | **28.6%** | 42.9% | **4 / 21** | 32 / 79 | 25.6% | 19 / 49 | 2 |
-| Llama-3.2-3B base | 4.8% | 0% | 4.8% | 8 / 21 | 37 / 79 | 23.3% | 24 / 50 | 38 |
-| Llama-3.2-3B + LoRA | **52.4%** | **9.5%** | **38.1%** | **3 / 21** | **28 / 79** | **27.9%** | **7 / 46** | **11** |
+| Qwen3-4B base | **71.4%** | 0% | 42.9% | 6 / 21 | **5 / 79** | **86.4%** | 16 / 20 | **0** |
+| Qwen3-4B + LoRA (v3) | 57.1% | **28.6%** | 42.9% | **4 / 21** | 32 / 79 | 25.0% | 19 / 49 | 2 |
+| Llama-3.2-3B base | 4.8% | 0% | 4.8% | 8 / 21 | 37 / 79 | 29.5% | 24 / 50 | 38 |
+| Llama-3.2-3B + LoRA | **52.4%** | **9.5%** | **38.1%** | **3 / 21** | **28 / 79** | **34.1%** | **7 / 46** | **11** |
 
-The test set is unbalanced: 14 of its 21 tool turns are `antrenman_programi_olustur` and only 1 is `egzersiz_ara`. So there is a second set.
+Text answers on the 79 turns that need no tool are not graded yet: the review sheet is ready, 0 of 79 are judged by a person so far. The test set is also unbalanced: 14 of its 21 tool turns are `antrenman_programi_olustur` and only 1 is `egzersiz_ara`. So there is a second set.
 
 **Balanced scenarios** ([25 scenarios](data/eval_senaryolar.jsonl), written by an AI assistant for evaluation only and never trained on; every tool gets "info missing", "info complete" and "only the required field" cases, plus text-only turns). The end-to-end check runs the model's **own** tool call with the real tool code, feeds the result back and checks the final answer ([`scripts/eval_scenarios.py`](scripts/eval_scenarios.py), outputs in [`results/scenarios/`](results/scenarios/)):
 
-| Model | Right tool (11 calls) | Right args (lenient) | Missed calls | Unnecessary calls (14) | Asks a question when info is missing (8) | Calls with invented values | End-to-end OK (11) |
-|---|---|---|---|---|---|---|---|
-| Qwen3-4B base | 27.3% | 27.3% | 8 / 11 | **0 / 14** | **7 / 8** | 0 / 3 | 3 / 11 |
-| Qwen3-4B + LoRA (v3) | **90.9%** | **81.8%** | **1 / 11** | 2 / 14 | 4 / 8 | 1 / 12 | **10 / 11** |
-| Llama-3.2-3B base | 36.4% | 27.3% | 2 / 11 | 11 / 14 | 0 / 8 | 7 / 20 | 3 / 11 |
-| Llama-3.2-3B + LoRA | **81.8%** | **72.7%** | **0 / 11** | **5 / 14** | **1 / 8** | **3 / 16** | **8 / 11** |
+| Model | Right tool (11 calls) | Right args (lenient) | Missed calls | Unnecessary calls (14) | Asks for the missing info (8) | Calls with invented values | End-to-end: tool ran + text answer (11) | End-to-end: request met (11) |
+|---|---|---|---|---|---|---|---|---|
+| Qwen3-4B base | 27.3% | 27.3% | 8 / 11 | **0 / 14** | **8 / 8** | 0 / 3 | 3 / 11 | 2 / 11 |
+| Qwen3-4B + LoRA (v3) | **90.9%** | **81.8%** | **1 / 11** | 2 / 14 | 6 / 8 | 1 / 12 | **10 / 11** | **6 / 11** |
+| Llama-3.2-3B base | 36.4% | 27.3% | 2 / 11 | 11 / 14 | 0 / 8 | 7 / 20 | 3 / 11 | 2 / 11 |
+| Llama-3.2-3B + LoRA | **81.8%** | **72.7%** | **0 / 11** | **5 / 14** | **3 / 8** | **3 / 16** | **8 / 11** | **4 / 11** |
 
-"Asks a question" counts answers with a "?"; two v3 answers ask in the imperative ("Kilonu, yaşını ... yaz") and are not counted. Both nutrition plans in the scenarios (targets 2100 and 2900 kcal) come back from the tool as a plan of about 2450 kcal, and no fine-tuned model mentions the gap. This is planned for v4, see [`docs/v4_data_plan.md`](docs/v4_data_plan.md).
+- **Asks for the missing info**: the model answers in text, asks something ("?" or a request like "boyunu ve kilonu yaz"), and the question is about a field that is really missing (age is not counted when the user already gave it).
+- **Tool ran + text answer**: the model's call ran without an error, the model wrote a text answer, and after `kalori_hesapla` the answer repeats the tool's calories and protein. This does not say the user got what they asked for.
+- **Request met**: also the right tool, every argument the user gave is in the call with the right value, nothing invented, and if the nutrition plan is more than 10 % off the calories the user asked for, the answer says so.
 
-**What the two sets say together.** Base Qwen is careful: it asks a question when info is missing, but it also asks when everything is already given ("Cinsiyet: Erkek (zaten vermişsin, güzel) ..."), so it misses 8 of 11 calls in the scenarios. v3 makes the call when the info is there (8/8 on "info complete") and copies the tool's numbers into the answer, but it calls too early when info is missing. 30 of its 32 unnecessary calls on the test set are on turns where the coach should ask a question, and it fills the gap with invented values (days, calorie targets, age/height/weight). The cause is in the training data: only 45 of 510 coach turns there are questions. The fix is in the v4 data plan; v4 has not been trained.
+v3 goes from 10/11 to 6/11 on "request met". The four runs that ran but failed: `kal-tam-2` sends `aktivite: orta` for "haftada 1-2 gün yürüyorum" (gold `az`), the tool computes from that, and the answer copies the wrong number correctly. `egz-tam-2` leaves out `seviye: baslangic` although the user said "yeni başladım". `bes-tam-1` / `bes-tam-2` ask for 2100 / 2900 kcal, the tool returns a plan of about 2450 kcal for both, and the answer does not mention the gap. Regression tests: [`tests/test_scenarios_e2e.py`](tests/test_scenarios_e2e.py). The calorie gap is planned for v4, see [`docs/v4_data_plan.md`](docs/v4_data_plan.md). Under the same rule base Qwen meets 2 of 11, so v3 still leads.
+
+**What the two sets say together.** Base Qwen is careful: it asks for the missing info (8/8), but it also asks when everything is already given ("Cinsiyet: Erkek (zaten vermişsin, güzel) ..."), so it misses 8 of 11 calls in the scenarios. v3 picks the right tool when the info is there (8/8 on "info complete") and copies the tool's numbers into the answer, but it calls too early when info is missing. 31 of its 32 unnecessary calls on the test set are on turns where the coach asks for info, and it fills the gap with invented values (days, calorie targets, age/height/weight). The cause is in the training data: only 45 of 510 coach turns there are questions. The fix is in the v4 data plan; v4 has not been trained.
 
 **Base vs v3, same scenario** (full outputs in `results/scenarios/`):
 

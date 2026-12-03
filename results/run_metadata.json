@@ -1,6 +1,6 @@
 {
  "read_at": "2026-12-03",
- "code_commit": "5be78697c678a46ae6f60292775f7ff52e4078b9-dirty",
+ "code_commit": "32c2054852183aea555060db2bf263752fe8c669-dirty",
  "dataset_revision": "ff535258140366a52d045b4c82de661d6a59fa82",
  "runs": {
   "qwen v3": {
@@ -20,7 +20,7 @@
     "final_loss": 0.46074384450912476
    },
    "method": "QLoRA (4-bit base) with Unsloth on Colab, SFT, loss only on assistant turns, no packing, empty <think> block removed (Qwen)",
-   "lora_repo_revision": "cefc14ac82a816dc8cdff0d44ef30519c4a936a4",
+   "lora_repo_revision": "4f98dd7becc1cbb500013cc499c76a9f13e9522a",
    "gguf_repo_revision": "ea7b535aa28c2c3d77fac3bdfb321c13e190eb52",
    "base_model_revision_now": "992063681dc2f7de4ee976110199552935cad284",
    "note": "revisions read on the date below; the training notebook of v1-v3 did not record the base/data revision at training time (the v4 notebook does)"
