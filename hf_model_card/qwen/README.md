@@ -22,7 +22,7 @@ Trained by **Sedat Çoban**.
 
 **Qwen3-4B-Instruct fine-tuned with LoRA (Unsloth, free Colab T4) to plan workouts and meals in casual Turkish by calling four real tools.**
 
-**In one sentence:** when the user gives all the information, base Qwen picks the right tool in 3 of 8 balanced scenarios and FitCoach in 8 of 8, and the stricter "request met" check goes from 2/11 to 6/11. The price, on the hand-written test set: 32 unnecessary calls on 79 text turns (base 5/79, more than six times as many), mostly by guessing information the user has not given yet; lenient argument accuracy did not improve (42.9% for both) and the right tool dropped from 71.4% to 57.1%. Details in [Results](#results).
+**In one sentence:** FitCoach v4 (the model the app runs) raises end-to-end "request met" from 2/11 (base Qwen) to 7/11 and picks the right tool in 8 of 8 balanced scenarios when the user gives all the information (base 3/8). The price, on the hand-written test set: 26 unnecessary calls on 79 text turns (base 5/79), mostly by guessing information the user has not given yet; the right tool is at base level (71.4% for both) and lenient argument accuracy is 47.6% (base 42.9%). Details in [Results](#results).
 
 **What this project shows:** fine-tuning taught a 4B model to call Turkish tools when the information is complete, and the gain and its cost are measured on two sets with a scorer that was fixed after four outside reviews. The app adds checks that catch some of the model's mistakes (made-up values, dropped allergies); that is app code, not something the model learned.
 
