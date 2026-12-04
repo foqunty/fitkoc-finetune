@@ -12,7 +12,7 @@
   <a href="#license"><img alt="License" src="https://img.shields.io/badge/license-MIT-green"></a>
 </p>
 
-<p align="center"><b><a href="https://dragon-euros-oem-incidence.trycloudflare.com">Live demo</a></b> · <a href="https://foqunty.github.io/#/fine-tune">Portfolio page</a> · <a href="docs/evaluation_details.md">Evaluation details</a></p>
+<p align="center"><b><a href="https://bills-gamecube-char-cluster.trycloudflare.com">Live demo</a></b> · <a href="https://foqunty.github.io/#/fine-tune">Portfolio page</a> · <a href="docs/evaluation_details.md">Evaluation details</a></p>
 
 ## Overview
 
