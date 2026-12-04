@@ -1,0 +1,5 @@
+# The data scripts, validator, evaluation and tests use only the Python standard library.
+# These two are optional: they turn on the chat-template and loss-mask tests.
+jinja2>=3.1
+tokenizers>=0.20
+# Training runs in Colab; the notebook installs Unsloth itself (notebooks/fitkoc_finetune_unsloth.ipynb).

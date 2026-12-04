@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this data or model, please cite it as below."
+title: "FitCoach: a Turkish gym and nutrition coach with tool calling (Qwen3-4B LoRA)"
+type: software
+authors:
+  - given-names: Sedat
+    family-names: Çoban
+repository-code: "https://github.com/foqunty/fitkoc-finetune"
+url: "https://huggingface.co/foqunty/fitkoc-qwen-v4-lora"
+license: MIT
+date-released: 2026-12-04
+keywords:
+  - fine-tuning
+  - lora
+  - tool-calling
+  - turkish
+  - qwen3

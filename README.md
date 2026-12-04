@@ -8,6 +8,7 @@
   <a href="https://huggingface.co/foqunty/fitkoc-qwen-v4-gguf"><img alt="Model" src="https://img.shields.io/badge/Model-fitkoc--qwen--v4-yellow?logo=huggingface"></a>
   <a href="https://huggingface.co/datasets/foqunty/fitkoc-tool-calling-tr"><img alt="Dataset" src="https://img.shields.io/badge/Dataset-fitkoc--tool--calling--tr-yellow?logo=huggingface"></a>
   <a href="https://github.com/foqunty/fitkoc-app"><img alt="App" src="https://img.shields.io/badge/app-fitkoc--app-blue"></a>
+  <a href="https://github.com/foqunty/fitkoc-finetune/actions/workflows/tests.yml"><img alt="Tests" src="https://github.com/foqunty/fitkoc-finetune/actions/workflows/tests.yml/badge.svg"></a>
   <a href="#license"><img alt="License" src="https://img.shields.io/badge/license-MIT-green"></a>
 </p>
 
@@ -160,6 +161,8 @@ v1 and v2 called tools on everything: the Qwen3 template adds an empty `<think>`
 ## Reproduce
 
 ```bash
+pip install -r requirements.txt                               # optional: turns on the template and mask tests
+python3 scripts/txt2jsonl.py --check data/sentetik.jsonl      # data validator (also runs in CI)
 python3 scripts/build_v4.py                                   # build the v4 training set
 python3 scripts/eval_ollama.py --name v4 --model hf.co/foqunty/fitkoc-qwen-v4-gguf:Q4_K_M --tool-only --system-file data/templates/system_prompt_app.txt
 python3 scripts/eval_scenarios.py --name v4 --model hf.co/foqunty/fitkoc-qwen-v4-gguf:Q4_K_M
