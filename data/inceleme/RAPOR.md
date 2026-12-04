@@ -28,9 +28,9 @@ Result: **0 errors**. During generation the script caught and I fixed: placehold
 
 Notes: the reviewer suggested a few coach lines with insults ("salak mısın") and swearing; these were softened to keep the casual tone without teaching the model to insult users.
 
-## Second round (04.12.2026, 9 more conversations)
+## Second round (04.12.2026, 10 more conversations)
 
-Read by hand for the shared NEXA dataset ([nexa-lab-ai/nexa-bench](https://github.com/nexa-lab-ai/nexa-bench), `chats/foqunty.jsonl`): 5 `ok`, 4 fixed. Total reviewed there: 59/277 (21%).
+Read by hand for the shared NEXA dataset ([nexa-lab-ai/nexa-bench](https://github.com/nexa-lab-ai/nexa-bench), `chats/foqunty.jsonl`): 6 `ok`, 4 fixed. Total reviewed there: 60/277 (22%).
 
 | Line in `sentetik.jsonl` | Decision | Fix |
 |---|---|---|
@@ -38,6 +38,7 @@ Read by hand for the shared NEXA dataset ([nexa-lab-ai/nexa-bench](https://githu
 | 84 | fixed | coach advises against intermittent fasting, suggests a calorie cut instead; plan re-run with the real tool (2000 kcal, 4 meals) |
 | 113 | fixed | coach says what the calorie target is based on (age, height, weight, training days, cut), without the formula |
 | 166, 197, 205, 230, 247 | ok | |
+| 261 | ok | the plan uses lor instead of egg, because the user said no eggs |
 | 216 | fixed | coach adds that the best split is the one you enjoy and stick with |
 
 The fixes are in the nexa-bench file only. `data/sentetik.jsonl` here stays as it was, because v1–v4 were trained on it.
