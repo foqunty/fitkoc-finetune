@@ -3,7 +3,7 @@
 <h3 align="center">A Turkish gym and nutrition coach that calls real tools — Qwen3-4B fine-tuned with LoRA</h3>
 
 <p align="center">
-  <a href="https://youtu.be/xyB6iJ6Rgkw"><img alt="Demo video" src="https://img.shields.io/badge/Demo-video-FF0000?logo=youtube&logoColor=white"></a>
+  <a href="https://youtu.be/qjAQ2P7TH50"><img alt="Demo video" src="https://img.shields.io/badge/Demo-video-FF0000?logo=youtube&logoColor=white"></a>
   <a href="https://colab.research.google.com/github/foqunty/fitkoc-finetune/blob/main/notebooks/fitkoc_finetune_unsloth.ipynb"><img alt="Open in Colab" src="https://colab.research.google.com/assets/colab-badge.svg"></a>
   <a href="https://huggingface.co/foqunty/fitkoc-qwen-v4-gguf"><img alt="Model" src="https://img.shields.io/badge/Model-fitkoc--qwen--v4-yellow?logo=huggingface"></a>
   <a href="https://huggingface.co/datasets/foqunty/fitkoc-tool-calling-tr"><img alt="Dataset" src="https://img.shields.io/badge/Dataset-fitkoc--tool--calling--tr-yellow?logo=huggingface"></a>
