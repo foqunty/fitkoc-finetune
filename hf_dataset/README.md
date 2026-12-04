@@ -47,6 +47,7 @@ Gold set statistics: 17/30 conversations (57%) contain tool calls, 3 use two too
 | Model | LoRA | GGUF (Ollama) |
 |---|---|---|
 | Qwen3-4B-Instruct-2507 | [fitkoc-qwen-lora](https://huggingface.co/foqunty/fitkoc-qwen-lora) | [fitkoc-qwen-gguf](https://huggingface.co/foqunty/fitkoc-qwen-gguf) |
+| Qwen3-4B-Instruct-2507, **v4** (this train split + 84 ask-first conversations from [`build_v4.py`](https://github.com/foqunty/fitkoc-finetune/blob/main/scripts/build_v4.py)) | [fitkoc-qwen-v4-lora](https://huggingface.co/foqunty/fitkoc-qwen-v4-lora) | [fitkoc-qwen-v4-gguf](https://huggingface.co/foqunty/fitkoc-qwen-v4-gguf) |
 | Llama-3.2-3B-Instruct | [fitkoc-llama-lora](https://huggingface.co/foqunty/fitkoc-llama-lora) | [fitkoc-llama-gguf](https://huggingface.co/foqunty/fitkoc-llama-gguf) |
 
 Base vs fine-tuned results on the test split are in the [repo README](https://github.com/foqunty/fitkoc-finetune#results).
@@ -84,6 +85,16 @@ Schemas in [`tools.json`](tools.json).
 ## Coverage
 
 Program requests for 2–6 days (gym, home, machines only, dumbbells, bodyweight), schedule constraints (fixed days, shift work, A/B days, users changing their mind), calorie and meal planning for weight loss and maintenance, vegan / vegetarian / dairy-allergy / celiac users, and tool-free turns.
+
+## Intended use
+
+Fine-tuning and evaluating small models for Turkish tool calling in one narrow domain (gym and nutrition). Train on `train`, evaluate on `test` only. Not meant as a source of medical or dietary advice.
+
+## Known biases
+
+- Only 45 of 510 coach turns in `train` ask a question before calling a tool, so models trained on it tend to call too early (see the v4 fix in the repo).
+- Users are mostly young adults who want to lose weight or build muscle; older users, pregnancy and medical conditions are barely covered.
+- Meal plans follow a Turkish menu (menemen, bulgur, köfte, kefir) built from a small food table.
 
 ## Limitations
 

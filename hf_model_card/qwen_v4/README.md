@@ -43,6 +43,30 @@ ollama run hf.co/foqunty/fitkoc-qwen-v4-gguf:Q4_K_M
 
 For tool calling, use the [app](https://github.com/foqunty/fitkoc-app) or the [Modelfile](https://github.com/foqunty/fitkoc-finetune/blob/main/Modelfile) with the tool schemas in [`data/tools.json`](https://github.com/foqunty/fitkoc-finetune/blob/main/data/tools.json).
 
+With transformers + PEFT. The prompt is Qwen's own chat template with `tools=`, the same text the model was trained on. The model answers with `<tool_call>{"name": ..., "arguments": {...}}</tool_call>`; send the tool result back as a `tool` message.
+
+```python
+import json
+from transformers import AutoModelForCausalLM, AutoTokenizer
+from peft import PeftModel
+
+base = "Qwen/Qwen3-4B-Instruct-2507"
+tok = AutoTokenizer.from_pretrained(base)
+model = PeftModel.from_pretrained(AutoModelForCausalLM.from_pretrained(base, device_map="auto"), "foqunty/fitkoc-qwen-v4-lora")
+tools = json.load(open("tools.json"))            # from the GitHub repo: data/tools.json
+msgs = [{"role": "user", "content": "Erkeğim, 25 yaşındayım, boyum 180, kilom 80. Haftada 3-4 gün spor yapıyorum, kilo vermek istiyorum. Günlük kalorim ne?"}]
+ids = tok.apply_chat_template(msgs, tools=tools, add_generation_prompt=True, return_tensors="pt").to(model.device)
+print(tok.decode(model.generate(ids, max_new_tokens=300, do_sample=False)[0][ids.shape[1]:]))
+```
+
+My own runs use the GGUF in Ollama; the app adds the system prompt from [`system_prompt_app.txt`](https://github.com/foqunty/fitkoc-finetune/blob/main/data/templates/system_prompt_app.txt).
+
+## Intended use
+
+- Casual Turkish chat about workouts, calories and meal plans, with the four FitCoach tools run by your code.
+- A small example of tool-calling fine-tuning on a free GPU.
+- Out of scope: medical, injury or medication advice; other languages; tools other than these four.
+
 ## Results
 
 Ollama, GGUF q4_k_m, temperature 0.
@@ -64,3 +88,15 @@ Full evaluation: [GitHub](https://github.com/foqunty/fitkoc-finetune#results).
 - With only the required field given, it sometimes asks for optional info instead of calling.
 - Lower than v3 on the Week 4 summary benchmark.
 - Not medical advice: injury, medication and illness questions go to a doctor.
+
+## Citation
+
+```bibtex
+@misc{coban2026fitcoach,
+  author       = {Sedat Çoban},
+  title        = {FitCoach: a Turkish gym and nutrition coach with tool calling (Qwen3-4B LoRA)},
+  year         = {2026},
+  howpublished = {\url{https://github.com/foqunty/fitkoc-finetune}},
+  note         = {Model: https://huggingface.co/foqunty/fitkoc-qwen-v4-lora}
+}
+```

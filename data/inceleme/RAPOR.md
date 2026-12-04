@@ -27,3 +27,17 @@ Result: **0 errors**. During generation the script caught and I fixed: placehold
 3. **Missing practical detail (`diger` / quantities) — 2.** The coach told a first-timer to read the picture on the machine instead of explaining how to use it; meal plans gave portions like "1 large baked potato" without grams. Fixed: machine-use instructions added; grams/ml added to the meal-plan database.
 
 Notes: the reviewer suggested a few coach lines with insults ("salak mısın") and swearing; these were softened to keep the casual tone without teaching the model to insult users.
+
+## Second round (04.12.2026, 9 more conversations)
+
+Read by hand for the shared NEXA dataset ([nexa-lab-ai/nexa-bench](https://github.com/nexa-lab-ai/nexa-bench), `chats/foqunty.jsonl`): 5 `ok`, 4 fixed. Total reviewed there: 59/277 (21%).
+
+| Line in `sentetik.jsonl` | Decision | Fix |
+|---|---|---|
+| 12 | fixed | coach explains there is no need to fear free weights before giving the machine program |
+| 84 | fixed | coach advises against intermittent fasting, suggests a calorie cut instead; plan re-run with the real tool (2000 kcal, 4 meals) |
+| 113 | fixed | coach says what the calorie target is based on (age, height, weight, training days, cut), without the formula |
+| 166, 197, 205, 230, 247 | ok | |
+| 216 | fixed | coach adds that the best split is the one you enjoy and stick with |
+
+The fixes are in the nexa-bench file only. `data/sentetik.jsonl` here stays as it was, because v1–v4 were trained on it.

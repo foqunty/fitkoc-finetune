@@ -44,6 +44,58 @@ python3 scripts/demo_toolcall.py "Erkeğim, 25 yaşındayım, boyum 180 cm, kilo
 | `kalori_hesapla` | daily calories and macros (Mifflin–St Jeor) |
 | `beslenme_plani_olustur` | meal plan, 2–6 meals, vegan / vegetarian, allergies |
 
+### Prompt and tool-call format
+
+Qwen's own chat template with `tools=` (checked: it gives the same prompt text, byte for byte, as the training and eval scripts). Tool schemas: [`data/tools.json`](data/tools.json).
+
+```text
+<|im_start|>system
+{system prompt}
+
+# Tools
+...
+<tools>
+{"type": "function", "function": {"name": "kalori_hesapla", ...}}
+</tools>
+...<|im_end|>
+<|im_start|>user
+Erkeğim, 25 yaşındayım, boyum 180 cm, kilom 80...<|im_end|>
+<|im_start|>assistant
+<tool_call>
+{"name": "kalori_hesapla", "arguments": {"cinsiyet": "erkek", "yas": 25, "boy_cm": 180, "kilo_kg": 80, "aktivite": "orta", "hedef": "kilo_ver"}}
+</tool_call><|im_end|>
+<|im_start|>user
+<tool_response>
+{"gunluk_kalori": 2300, "protein_g": 128, "karbonhidrat_g": 303, "yag_g": 64}
+</tool_response><|im_end|>
+<|im_start|>assistant
+Günde yaklaşık 2300 kalori ile kilo verirsin kanka, protein 128 g olsun.
+```
+
+<details>
+<summary>With transformers + PEFT (LoRA on the base model)</summary>
+
+```python
+import json
+from transformers import AutoModelForCausalLM, AutoTokenizer
+from peft import PeftModel
+
+base = "Qwen/Qwen3-4B-Instruct-2507"
+tok = AutoTokenizer.from_pretrained(base)
+model = PeftModel.from_pretrained(AutoModelForCausalLM.from_pretrained(base, device_map="auto"),
+                                  "foqunty/fitkoc-qwen-v4-lora")
+tools = json.load(open("data/tools.json"))
+system = open("data/templates/system_prompt_app.txt").read()
+msgs = [{"role": "system", "content": system},
+        {"role": "user", "content": "Erkeğim, 25 yaşındayım, boyum 180, kilom 80. Haftada 3-4 gün spor yapıyorum, kilo vermek istiyorum. Günlük kalorim ne?"}]
+ids = tok.apply_chat_template(msgs, tools=tools, add_generation_prompt=True, return_tensors="pt").to(model.device)
+out = model.generate(ids, max_new_tokens=300, do_sample=False)
+print(tok.decode(out[0][ids.shape[1]:], skip_special_tokens=False))   # -> <tool_call>{...}</tool_call>
+```
+
+Run the tool, add `{"role": "tool", "content": result}` and generate again for the answer ([`scripts/demo_toolcall.py`](scripts/demo_toolcall.py) does this loop with Ollama). My own runs use Ollama; this snippet uses the same template.
+</details>
+
 ## Results
 
 Ollama, GGUF q4_k_m, temperature 0, same prompt format for base and fine-tuned.
@@ -119,6 +171,18 @@ python3 -m unittest discover -s tests
 - v4 still calls too early when information is missing. The app blocks calls with invented required values, but that only cuts unnecessary calls 26 → 23/79 (base 5 → 3) and blocks 0/18 needed calls: most early calls skip a question about days or experience, which the app leaves to defaults ([`eval_app_checks.py`](scripts/eval_app_checks.py)).
 - Small, unbalanced test set; the scenarios are AI-written.
 - Not medical advice: injuries and medication go to a doctor.
+
+## Citation
+
+```bibtex
+@misc{coban2026fitcoach,
+  author       = {Sedat Çoban},
+  title        = {FitCoach: a Turkish gym and nutrition coach with tool calling (Qwen3-4B LoRA)},
+  year         = {2026},
+  howpublished = {\url{https://github.com/foqunty/fitkoc-finetune}},
+  note         = {Model: https://huggingface.co/foqunty/fitkoc-qwen-v4-lora}
+}
+```
 
 ## License
 
