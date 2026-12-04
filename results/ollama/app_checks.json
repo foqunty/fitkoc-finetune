@@ -1,0 +1,64 @@
+{
+ "base": {
+  "text_turns": 79,
+  "unnecessary_model": 5,
+  "unnecessary_app": 3,
+  "call_turns": 21,
+  "needed_called": 15,
+  "needed_blocked": 0,
+  "examples_blocked": [
+   {
+    "user": "{\"program\": \"push_pull_legs\", \"gunler\": {\"pazartesi (push)\": \"Bench press 3x6-10",
+    "call": "kalori_hesapla"
+   },
+   {
+    "user": "İyiymiş. Çıkışta evde nohutlu bulgur yesem olur mu?",
+    "call": "kalori_hesapla"
+   }
+  ]
+ },
+ "v3": {
+  "text_turns": 79,
+  "unnecessary_model": 32,
+  "unnecessary_app": 28,
+  "call_turns": 21,
+  "needed_called": 17,
+  "needed_blocked": 0,
+  "examples_blocked": [
+   {
+    "user": "Zayıflamak istiyorum",
+    "call": "kalori_hesapla"
+   },
+   {
+    "user": "Zayıflamak istiyorum",
+    "call": "kalori_hesapla"
+   },
+   {
+    "user": "Kral veganım, her tarifte tofu yazıyor. Evde mercimek var, makarna var. Bunlarla",
+    "call": "beslenme_plani_olustur"
+   }
+  ]
+ },
+ "v4": {
+  "text_turns": 79,
+  "unnecessary_model": 26,
+  "unnecessary_app": 23,
+  "call_turns": 21,
+  "needed_called": 18,
+  "needed_blocked": 0,
+  "examples_blocked": [
+   {
+    "user": "Yumurta, patates, domates var.",
+    "call": "beslenme_plani_olustur"
+   },
+   {
+    "user": "Kral veganım, her tarifte tofu yazıyor. Evde mercimek var, makarna var. Bunlarla",
+    "call": "beslenme_plani_olustur"
+   },
+   {
+    "user": "Yeşil, hatta dünden haşlanmış var.",
+    "call": "beslenme_plani_olustur"
+   }
+  ]
+ }
+}

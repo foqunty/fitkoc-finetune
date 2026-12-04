@@ -1,0 +1,31 @@
+{
+  "run": "v4",
+  "method": "QLoRA (4-bit base) with Unsloth, SFT, loss only on assistant turns (train_on_responses_only), empty <think> removed",
+  "base_model_revision": "992063681dc2f7de4ee976110199552935cad284",
+  "data_revision": "8db2f384c6a3608c4d2fd7191a8ea52fab7dc55f",
+  "train_data": "https://raw.githubusercontent.com/foqunty/fitkoc-finetune/main/data/sentetik_v4.jsonl",
+  "code_commit": "78cdb3440bc832f832f50b4b2ffda591fca08a8c",
+  "packages": {
+    "unsloth": "2026.11.13",
+    "transformers": "5.17.0",
+    "trl": "1.15.0",
+    "peft": "0.22.0",
+    "torch": "2.14.1+cu130",
+    "datasets": "4.8.5"
+  },
+  "val_conversations": 27,
+  "final_eval_loss": 0.9234665036201477,
+  "base_model": "unsloth/Qwen3-4B-Instruct-2507",
+  "r": 16,
+  "lora_alpha": 32,
+  "learning_rate": 0.0002,
+  "epochs": 2,
+  "packing": false,
+  "max_seq_length": 4096,
+  "batch_size": 2,
+  "grad_accum": 4,
+  "train_conversations": 334,
+  "minutes": 27.8,
+  "gpu": "Tesla T4",
+  "final_loss": 0.3925727307796478
+}
